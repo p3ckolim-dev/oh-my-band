@@ -1,0 +1,29 @@
+2026-12-19 KST follow-up verification
+Tested product head: 4d3c35a435bc355b7af8e8feac23c332ff5a3230
+Executed: python3 docs/verification/mobile-drums/verify-followup.py
+Runner exit: 0 (both sizes completed)
+
+844x390: PASS direct completion / 45 PERFECT / S / 100% / 45 of 45 / score 4500 / combo 45
+  46 trusted mouse pad inputs = 1 sandbox (+0) + 45 song hits (+1 each); no keyboard; MIDI/mic calls 0
+  PASS trusted retry button + immediate and delayed zeroed HUD / all 45 notes unplayed and unrated
+  Result score/combo visible: False (known landscape CSS display limitation)
+  PNG playing-844x390.png: 844x390 / SHA256 d6e1e996fc04502251b0cf6e344447db1b166565746bf1ffa9f0cb957e9ce2fc
+  PNG result-top-844x390.png: 844x390 / SHA256 19bfde2f93f8c33f7388636da19a4b3a37311e09561dbcf326f94f64f85303e7
+  PNG result-844x390.png: 844x390 / SHA256 46f3713048e7a3307d0cbcb8349e2a2363702db0d1c033373262918073e6ebd9
+  PNG retry-844x390.png: 844x390 / SHA256 58376ee546f0610308e0c574a210702e3744eb7fcf532d3e49371842e9991a24
+  JSON SHA256 c63be186b74226f9dcb4ce8f2cf775124bc2331d8dc1c76d798075338b5dacb4
+1280x800: PASS direct completion / 45 PERFECT / S / 100% / 45 of 45 / score 4500 / combo 45
+  46 trusted mouse pad inputs = 1 sandbox (+0) + 45 song hits (+1 each); no keyboard; MIDI/mic calls 0
+  PASS trusted retry button + immediate and delayed zeroed HUD / all 45 notes unplayed and unrated
+  Result score/combo visible: True
+  PNG playing-1280x800.png: 1280x800 / SHA256 9287007be298a9c2564aa960ceb41a94df9187dfb50a337396adec1dce560e33
+  PNG result-top-1280x800.png: 1280x800 / SHA256 38de56905c9f25c62b2a25a613ebecfe48c31f31b69b43c388dd551935775cc2
+  PNG result-1280x800.png: 1280x800 / SHA256 c8477e0213e6d7f62db72ded7eb775addeb3554e9e9a94c46f483143083cb784
+  PNG retry-1280x800.png: 1280x800 / SHA256 5e9c0fa5dbc3bc56aafa93679278412dce4eeaf2cfb8346116c2dbb629ced40e
+  JSON SHA256 d25dd70f0acd73c75772de43052b8c6a826aba4e49581505eae0f255310e6325
+
+Product files unchanged from tested head: PASS
+npm build / engine tests: not rerun for this documentation and evidence change; prior results remain in checks.txt
+Initial runner attempt stopped before song start due to the sandbox KICK feedback expectation; corrected verifier expectation and reran both sizes successfully.
+Evidence integrity: PASS (input-to-judgment correspondence, result/reset state and 8 PNG dimensions)
+git diff --check: PASS (see command run after staging)

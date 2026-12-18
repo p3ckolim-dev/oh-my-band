@@ -1,0 +1,412 @@
+{
+  "id": "8ad63adf-8e20-4bb3-b65b-e9105379e8d6",
+  "ok": true,
+  "result": {
+    "entries": [
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 62"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: staffsArray count= 1"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: voices count= 1"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 149, endChar: 151, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 0, name: \"C\", verticalPos: 0, highestVert: 6}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 60"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 151, endChar: 153, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 0, name: \"C\", verticalPos: 0, highestVert: 6}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 60"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 153, endChar: 155, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 4, name: \"G\", verticalPos: 4, highestVert: 10}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 67"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 155, endChar: 157, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 4, name: \"G\", verticalPos: 4, highestVert: 10}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 67"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 158, endChar: 161, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 5, name: \"A\", verticalPos: 5, highestVert: 11}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 69"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 161, endChar: 163, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 5, name: \"A\", verticalPos: 5, highestVert: 11}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 69"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.5, el_type: \"note\", startChar: 163, endChar: 166, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 4, name: \"G\", verticalPos: 4, highestVert: 10}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 67"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 167, endChar: 170, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 3, name: \"F\", verticalPos: 3, highestVert: 9}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 65"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 170, endChar: 172, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 3, name: \"F\", verticalPos: 3, highestVert: 9}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 65"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 172, endChar: 174, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 2, name: \"E\", verticalPos: 2, highestVert: 8}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 64"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 174, endChar: 176, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 2, name: \"E\", verticalPos: 2, highestVert: 8}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 64"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 177, endChar: 180, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 1, name: \"D\", verticalPos: 1, highestVert: 7}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 62"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.25, el_type: \"note\", startChar: 180, endChar: 182, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 1, name: \"D\", verticalPos: 1, highestVert: 7}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 62"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: found note el= {pitches: Array(1), duration: 0.5, el_type: \"note\", startChar: 182, endChar: 185, ...}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pitchObj= {pitch: 0, name: \"C\", verticalPos: 0, highestVert: 6}"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes: pushing note with calculated midi= 60"
+      },
+      {
+        "level": "log",
+        "text": "parseNotes final: parsed notes count= 42"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "log",
+        "text": "[vite] server connection lost. Polling for restart..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [hihat]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [tom]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [crash]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      }
+    ],
+    "truncated": true
+  },
+  "_meta": {
+    "runtimeId": "7446112c-ffc3-4f02-ad2a-39866a3c7882"
+  }
+}
