@@ -168,6 +168,8 @@
 
             <!-- 드럼 전용 팁 가이드 (드럼 모드일 때 활성화) -->
             <div class="control-group" id="drum-tips-group" style="display: none;">
+              <p>화면 패드와 키보드는 연결 허가 없이 바로 사용할 수 있어요. 두 패드를 함께 눌러 동시 타격하세요.</p>
+              <button id="btn-drum-midi" class="btn btn-secondary" type="button">전자드럼 MIDI 연결 (선택)</button>
               <span class="control-label">드럼 연주 가이드</span>
               <div class="calib-tips" style="line-height: 1.6; font-size: 12.5px; background: rgba(255, 51, 102, 0.05); border-color: rgba(255, 51, 102, 0.2);">
                 🥁 <strong>키보드 연주 키 안내</strong>:<br>
@@ -228,7 +230,7 @@
               <span id="target-note-info" style="color: var(--text-secondary); font-size: 12px;">(키보드 안내를 보세요)</span>
             </div>
             <div class="feedback-right">
-              <span>🎹 현재 연주한 음:</span>
+              <span id="played-note-caption">🎹 현재 연주한 음:</span>
               <span id="played-note-name" class="played-note-label">연주 대기</span>
             </div>
           </div>
@@ -285,6 +287,12 @@
         <div id="drum-practice-area" class="drum-practice-area">
           <!-- 드럼용 레인 카드 -->
           <div class="glass-card drum-canvas-card">
+            <div class="drum-stats" aria-live="off">
+              <span>진행 <b id="drum-stat-progress">0/0</b></span>
+              <span>정확도 <b id="drum-stat-accuracy">0%</b></span>
+              <span>점수 <b id="drum-stat-score">0</b></span>
+              <span>콤보 <b id="drum-stat-combo">0</b></span>
+            </div>
             <div class="panel-title" style="margin-bottom: 12px; font-size: 14px; display: flex; justify-content: space-between;">
               <span>실시간 5레인 드럼 악보</span>
               <span style="font-size: 12px; color: var(--text-secondary);">판정선(좌측)에 맞춰 키보드나 화면 패드를 쳐보세요!</span>
@@ -305,28 +313,29 @@
             <div class="panel-title" style="margin-bottom: 12px; font-size: 14px;">
               <span>가상 리얼 드럼 세트</span>
             </div>
+            <p class="drum-pad-help">밝게 빛나는 패드가 다음 음이에요. 같은 박자의 패드는 함께 치거나, 대기 모드에서 하나씩 쳐보세요.</p>
             
             <div class="drum-kit-outer" id="interactive-drum-kit">
-              <div class="drum-pad pad-crash" data-drum="crash">
+              <button type="button" aria-label="크래시 (K)" class="drum-pad pad-crash" data-drum="crash">
                 <span class="pad-name">CRASH</span>
                 <span class="pad-key">K</span>
-              </div>
-              <div class="drum-pad pad-hihat" data-drum="hihat">
+              </button>
+              <button type="button" aria-label="하이햇 (S)" class="drum-pad pad-hihat" data-drum="hihat">
                 <span class="pad-name">HI-HAT</span>
                 <span class="pad-key">S</span>
-              </div>
-              <div class="drum-pad pad-tom" data-drum="tom">
-                <span class="pad-name">TOM-TOM</span>
+              </button>
+              <button type="button" aria-label="탐 (J)" class="drum-pad pad-tom" data-drum="tom">
+                <span class="pad-name">TOM</span>
                 <span class="pad-key">J</span>
-              </div>
-              <div class="drum-pad pad-snare" data-drum="snare">
+              </button>
+              <button type="button" aria-label="스네어 (D)" class="drum-pad pad-snare" data-drum="snare">
                 <span class="pad-name">SNARE</span>
                 <span class="pad-key">D</span>
-              </div>
-              <div class="drum-pad pad-kick" data-drum="kick">
-                <span class="pad-name">BASS/KICK</span>
+              </button>
+              <button type="button" aria-label="킥 (Space)" class="drum-pad pad-kick" data-drum="kick">
+                <span class="pad-name">KICK</span>
                 <span class="pad-key">Space</span>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -367,7 +376,9 @@
             </div>
           </div>
         </div>
+        <p id="modal-drum-review" class="drum-pad-help" hidden></p>
         <div class="modal-actions">
+          <button id="btn-modal-wait-retry" class="btn btn-secondary" hidden>틀린 마디 확인 · 대기 모드로 재도전</button>
           <button id="btn-modal-retry" class="btn btn-primary">🔄 다시 연습</button>
           <button id="btn-modal-lobby" class="btn btn-secondary">🏠 로비로 이동</button>
         </div>

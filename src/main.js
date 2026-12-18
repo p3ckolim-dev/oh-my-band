@@ -86,8 +86,7 @@ class App {
       (devices) => this.handleMidiDevicesChanged(devices)
     );
     
-    // Prompt MIDI connection on load (non-intrusive)
-    this.midiInterface.requestAccess();
+    // Hardware access is requested only by an explicit source/connection action.
   }
 
   cacheElements() {
@@ -198,11 +197,18 @@ class App {
     if (drumKit) {
       drumKit.addEventListener("pointerdown", (e) => {
         const pad = e.target.closest(".drum-pad");
-        if (!pad) return;
+        if (!pad || (e.pointerType === "mouse" && e.button !== 0)) return;
+        e.preventDefault();
         const type = pad.dataset.drum;
         this.handleDrumHit(type);
       });
+      // Native keyboard activation is a click without a pointerdown.
+      drumKit.addEventListener("click", (e) => {
+        const pad = e.target.closest(".drum-pad");
+        if (pad && e.detail === 0) this.handleDrumHit(pad.dataset.drum);
+      });
     }
+    document.getElementById("btn-drum-midi").addEventListener("click", () => this.setupMidi());
 
     // Mode switcher (Wait vs Tempo)
     this.modeSelector.addEventListener("click", (e) => {
@@ -214,12 +220,7 @@ class App {
       
       this.practiceMode = option.dataset.mode;
       
-      const desc = document.getElementById("mode-desc");
-      if (this.practiceMode === "wait") {
-        desc.innerHTML = "* **대기 연습**: 올바른 건반을 연주할 때까지 악보가 멈추고 기다려줍니다. 초보자에게 완벽합니다.";
-      } else {
-        desc.innerHTML = "* **템포 연습**: 메트로놈 템포 속도에 맞춰 실시간으로 악보가 흘러갑니다. 정확한 타이밍 연주를 연습합니다.";
-      }
+      this.updateModeDescription();
       
       // Update text on play button dynamically
       if (!this.sheetController?.isMetronomePlaying) {
@@ -364,6 +365,10 @@ class App {
       }
 
       if (this.currentInstrument === "drum") {
+        if (e.repeat) return;
+        // Let focused buttons keep their native Enter/Space activation.
+        if (e.target.closest("input, textarea, select")) return;
+        if (e.target.closest("button") && ["Enter", "Space"].includes(e.code)) return;
         // Drum keys map
         const drumKeys = {
           "Space": "kick",
@@ -400,6 +405,15 @@ class App {
     this.btnModalLobby.addEventListener("click", () => {
       this.resultModal.classList.add("hidden");
       this.stopPractice();
+    });
+    document.getElementById("btn-modal-wait-retry").addEventListener("click", () => {
+      this.practiceMode = "wait";
+      this.modeSelector.querySelectorAll(".selector-option").forEach(el => {
+        el.classList.toggle("active", el.dataset.mode === "wait");
+      });
+      this.updateModeDescription();
+      this.resultModal.classList.add("hidden");
+      this.startPractice(this.currentSong);
     });
 
     // Changelog Modal Toggle
@@ -458,6 +472,7 @@ class App {
     
     // Rebuild songs list
     this.loadPresetSongsList();
+    this.updateModeDescription();
 
     const lobbyView = document.getElementById("lobby-view");
     if (this.currentInstrument === "piano") {
@@ -489,7 +504,7 @@ class App {
       if (this.inputSource === "mic") {
         this.micConfigGroup.style.display = "flex";
         this.midiConfigGroup.style.display = "none";
-        this.setupMicrophone(true);
+        this.setupMicrophone(false);
       } else {
         this.micConfigGroup.style.display = "none";
         this.midiConfigGroup.style.display = "flex";
@@ -509,15 +524,30 @@ class App {
       // Initialize/Preload Drum Samples
       this.drumAudio.preloadSamples();
       
-      // Keep MIDI connection active for Electronic Drums!
-      this.setupMidi();
+      this.showScreenDrumStatus();
     }
   }
 
+  updateModeDescription() {
+    const input = this.currentInstrument === "drum" ? "패드" : "건반";
+    document.getElementById("mode-desc").textContent = this.practiceMode === "wait"
+      ? `대기 연습: 올바른 ${input}를 칠 때까지 기다립니다. 같은 박자의 음을 모두 치면 다음으로 진행합니다.`
+      : "템포 연습: 정한 BPM에 맞춰 악보가 흐릅니다. 판정선에 맞춰 연주하세요.";
+  }
+
+  showScreenDrumStatus() {
+    this.stopMicrophone();
+    this.statusDot.className = "status-dot";
+    this.statusText.textContent = "🥁 화면 패드 · 키보드 준비 완료";
+  }
+
   handleDrumHit(type) {
+    if (this.currentInstrument !== "drum" || !this.practiceView.classList.contains("active") ||
+        !this.resultModal.classList.contains("hidden")) return;
     if (this.drumEngine) {
       this.drumEngine.hit(type);
     }
+    this.playedNoteName.textContent = type.toUpperCase();
     
     // Trigger visual highlight on the virtual pad
     const pad = document.querySelector(`.drum-pad.pad-${type}`);
@@ -709,9 +739,12 @@ class App {
 
   handleTargetNoteChanged(targetNote) {
     if (this.currentInstrument === "drum") {
+      document.querySelectorAll(".drum-pad").forEach(pad => {
+        pad.classList.toggle("target", !!targetNote?.types?.includes(pad.dataset.drum));
+      });
       if (targetNote) {
         this.targetNoteName.textContent = targetNote.name;
-        this.targetNoteInfo.textContent = "(단축키 연주)";
+        this.targetNoteInfo.textContent = "(화면 패드 또는 단축키)";
       } else {
         this.targetNoteName.textContent = "곡 완료! 🎉";
         this.targetNoteInfo.textContent = "";
@@ -733,6 +766,12 @@ class App {
     this.statAccuracy.textContent = `${accuracy}%`;
     this.statProgress.textContent = progressString;
     this.progressBar.style.width = `${progressPercent}%`;
+    if (this.currentInstrument === "drum") {
+      document.getElementById("drum-stat-progress").textContent = progressString;
+      document.getElementById("drum-stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("drum-stat-score").textContent = this.drumEngine?.score || 0;
+      document.getElementById("drum-stat-combo").textContent = this.drumEngine?.combo || 0;
+    }
     
     if (accuracy >= 90) {
       this.statAccuracy.className = "stat-val text-green";
@@ -751,7 +790,7 @@ class App {
       this.btnDemoAutoplay.style.color = "var(--accent-cyan)";
       this.btnDemoAutoplay.style.borderColor = "var(--accent-cyan)";
     } else {
-      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 연습 시작 (Space)" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연습 시작 (Enter)" : "▶ 연습 시작 (Space)";
       this.btnPlayPauseTempo.className = "btn btn-primary";
     }
 
@@ -825,8 +864,16 @@ class App {
     this.modalAccuracy.className = accuracyColorClass;
 
     // Correct hit note mapping
-    const correctCount = Math.round((accuracy / 100) * totalNotes);
+    const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
+    const isDrum = this.currentInstrument === "drum";
+    document.getElementById("btn-modal-wait-retry").hidden = !isDrum;
+    document.getElementById("modal-drum-review").hidden = !isDrum;
+    if (isDrum) {
+      document.getElementById("modal-drum-review").textContent =
+        `점수 ${stats.score} · 최대 콤보 ${stats.maxCombo} · ` +
+        (stats.mistakeMeasures.length ? `다시 볼 마디: ${stats.mistakeMeasures.join(", ")}. 대기 연습에서 빛나는 패드를 모두 쳐보세요.` : "모든 노트를 연주했어요!");
+    }
 
     // Mode specific display
     const modeText = this.practiceMode === "wait" ? "대기 연습 (Wait)" : "템포 연습 (Tempo)";
@@ -877,7 +924,9 @@ class App {
   startPractice(song) {
     this.currentSong = song;
     
-    if (this.currentInstrument === "piano" && this.inputSource === "mic") {
+    if (this.currentInstrument === "drum") {
+      this.showScreenDrumStatus();
+    } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
     } else {
       this.setupMidi();
@@ -902,6 +951,8 @@ class App {
     
     this.tempoBPM.value = song.tempo;
     this.bpmVal.textContent = `${song.tempo} BPM`;
+    this.playedNoteName.textContent = "연주 대기";
+    document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "🥁 현재 타격:" : "🎹 현재 연주한 음:";
     
     if (this.currentInstrument === "drum") {
       // Hide Piano, Show Drum Practice Area
@@ -911,7 +962,7 @@ class App {
       if (this.btnDemoAutoplay) this.btnDemoAutoplay.style.display = "none";
 
       // Set play buttons text appropriately (Enter is used for drums instead of Space)
-      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Enter)" : "▶ 연습 시작 (Enter)";
+      this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
       this.btnPlayPauseTempo.className = "btn btn-primary";
 
       // Start drum rendering
@@ -984,7 +1035,7 @@ class App {
         this.setupMidi();
       }
     } else {
-      this.setupMidi(); // Keep MIDI listening active in Lobby
+      this.showScreenDrumStatus();
     }
   }
 
@@ -992,13 +1043,13 @@ class App {
     if (this.currentInstrument === "drum") {
       if (this.drumEngine.isPlaying) {
         this.drumEngine.pause();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Enter)" : "▶ 연습 시작 (Enter)";
+        this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
         this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
         // Resume AudioContext in case of browser restrictions
         this.drumAudio.resume();
         this.drumEngine.start();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "⏸ 메트로놈 정지 (Enter)" : "⏸ 연습 정지 (Enter)";
+        this.btnPlayPauseTempo.textContent = "⏸ 연습 일시정지 (Enter)";
         this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     } else {

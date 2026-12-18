@@ -49,6 +49,7 @@ export class DrumEngine {
     // Ratings DOM cache
     this.ratingTextEl = document.getElementById("drum-rating-text");
     this.ratingTimeout = null;
+    this.frameId = null;
 
     // Handle high DPI displays
     this.resizeCanvas();
@@ -59,14 +60,20 @@ export class DrumEngine {
     if (!this.canvas) return;
     const rect = this.canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
+    const height = parseFloat(getComputedStyle(this.canvas).getPropertyValue("--drum-track-height")) || 240;
     this.canvas.width = rect.width * dpr;
-    this.canvas.height = 240 * dpr;
+    this.canvas.height = height * dpr;
     this.ctx.scale(dpr, dpr);
     this.canvas.style.width = `${rect.width}px`;
-    this.canvas.style.height = `240px`;
+    this.canvas.style.height = `${height}px`;
+    this.draw();
   }
 
   loadSong(song, practiceMode, bpm, isMetronomeSoundOn) {
+    this.stop();
+    clearTimeout(this.ratingTimeout);
+    this.ratingTextEl.textContent = "";
+    this.ratingTextEl.className = "drum-rating-text";
     this.resizeCanvas(); // Synchronize canvas size before drawing/playing
     this.song = song;
     this.practiceMode = practiceMode;
@@ -77,6 +84,10 @@ export class DrumEngine {
     this.lastMetronomeBeat = -4;
     this.playedNotesCount = 0;
     this.accuracySum = 0;
+    this.score = 0;
+    this.combo = 0;
+    this.maxCombo = 0;
+    this.mistakeMeasures = new Set();
     this.isPlaying = false;
 
     // Build notes list from song
@@ -90,6 +101,7 @@ export class DrumEngine {
     }));
     
     this.totalNotesCount = this.notesList.length;
+    this.updateTarget();
     this.updateStatsHUD();
     this.draw();
   }
@@ -103,7 +115,7 @@ export class DrumEngine {
     // Update Play Button State
     const btnPlay = document.getElementById("btn-play-pause-tempo");
     if (btnPlay) {
-      btnPlay.textContent = "⏸ 연습 일시정지 (Space)";
+      btnPlay.textContent = "⏸ 연습 일시정지 (Enter)";
       btnPlay.className = "btn btn-primary btn-play active";
     }
 
@@ -112,12 +124,12 @@ export class DrumEngine {
 
   pause() {
     if (!this.isPlaying) return;
-    this.isPlaying = false;
+    this.stop();
     
     // Update Play Button State
     const btnPlay = document.getElementById("btn-play-pause-tempo");
     if (btnPlay) {
-      btnPlay.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+      btnPlay.textContent = "▶ 연습 시작 (Enter)";
       btnPlay.className = "btn btn-primary btn-play";
     }
   }
@@ -132,7 +144,7 @@ export class DrumEngine {
     this.update(dt);
     this.draw();
     
-    requestAnimationFrame(() => this.gameLoop());
+    if (this.isPlaying) this.frameId = requestAnimationFrame(() => this.gameLoop());
   }
 
   update(dt) {
@@ -143,7 +155,7 @@ export class DrumEngine {
       
       if (firstUnplayed) {
         // Broadcast the currently expected drum hit
-        this.onTargetChanged({ name: firstUnplayed.type.toUpperCase(), midi: firstUnplayed.type });
+        this.updateTarget();
 
         // Scroll forward toward the note's beat
         if (this.currentBeat < firstUnplayed.beat) {
@@ -174,17 +186,14 @@ export class DrumEngine {
           n.rating = "miss";
           this.triggerRating("miss");
           this.playedNotesCount++;
+          this.combo = 0;
+          this.mistakeMeasures.add(Math.floor((n.beat - 1) / 4) + 1);
           this.updateStatsHUD();
         }
       });
 
       // Update next expected notes
-      const nextNote = this.notesList.find(n => !n.played);
-      if (nextNote) {
-        this.onTargetChanged({ name: nextNote.type.toUpperCase(), midi: nextNote.type });
-      } else {
-        this.onTargetChanged(null);
-      }
+      this.updateTarget();
 
       // Check if song has completed
       if (this.currentBeat >= this.song.maxBeat) {
@@ -225,7 +234,10 @@ export class DrumEngine {
           this.triggerRating("perfect");
           this.playedNotesCount++;
           this.accuracySum += 100;
+          this.recordHit(100);
           this.updateStatsHUD();
+          this.updateTarget();
+          return;
         }
       }
     } else {
@@ -255,11 +267,32 @@ export class DrumEngine {
           }
           
           this.accuracySum += scorePercent;
+          this.recordHit(scorePercent);
           this.triggerRating(closestNote.rating);
           this.updateStatsHUD();
+          this.updateTarget();
+          return;
         }
       }
     }
+    // An unmatched strike never consumes a different instrument's note.
+    this.combo = 0;
+    const next = this.notesList.find(n => !n.played);
+    if (next) this.mistakeMeasures.add(Math.floor((next.beat - 1) / 4) + 1);
+    this.triggerRating("wrong");
+    this.updateStatsHUD();
+  }
+
+  recordHit(points) {
+    this.score += points;
+    this.combo++;
+    this.maxCombo = Math.max(this.maxCombo, this.combo);
+  }
+
+  updateTarget() {
+    const next = this.notesList.find(n => !n.played);
+    const types = next ? this.notesList.filter(n => !n.played && n.beat === next.beat).map(n => n.type) : [];
+    this.onTargetChanged(next ? { name: types.map(t => t.toUpperCase()).join(" + "), types } : null);
   }
 
   triggerRating(rating) {
@@ -269,7 +302,7 @@ export class DrumEngine {
     this.ratingTextEl.className = "drum-rating-text";
     void this.ratingTextEl.offsetWidth; // Reflow to reset animation
     
-    this.ratingTextEl.textContent = rating.toUpperCase();
+    this.ratingTextEl.textContent = rating === "wrong" ? "박자와 패드를 확인하세요" : rating.toUpperCase();
     this.ratingTextEl.classList.add(`rating-${rating}`, "show");
     
     if (this.ratingTimeout) clearTimeout(this.ratingTimeout);
@@ -279,7 +312,7 @@ export class DrumEngine {
   }
 
   getOverallAccuracy() {
-    if (this.playedNotesCount === 0) return 100;
+    if (this.playedNotesCount === 0) return 0;
     // Calculate accuracy including auto-misses
     const played = this.notesList.filter(n => n.played);
     if (played.length === 0) return 100;
@@ -403,7 +436,8 @@ export class DrumEngine {
   }
 
   finish() {
-    this.isPlaying = false;
+    this.stop();
+    this.onTargetChanged(null);
     
     const accuracy = this.getOverallAccuracy();
     let rank = "D";
@@ -418,11 +452,17 @@ export class DrumEngine {
       rank: rank,
       progressString: `${this.playedNotesCount} / ${this.totalNotesCount}`,
       playedCount: this.playedNotesCount,
-      totalCount: this.totalNotesCount
+      totalNotes: this.totalNotesCount,
+      hitCount: this.notesList.filter(n => n.played && n.rating !== "miss").length,
+      score: this.score,
+      maxCombo: this.maxCombo,
+      mistakeMeasures: [...this.mistakeMeasures].sort((a, b) => a - b)
     });
   }
 
   stop() {
     this.isPlaying = false;
+    cancelAnimationFrame(this.frameId);
+    this.frameId = null;
   }
 }
