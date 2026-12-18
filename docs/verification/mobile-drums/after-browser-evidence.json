@@ -1,0 +1,1016 @@
+[
+  {
+    "name": "after-390x844",
+    "layout": {
+      "boxes": [
+        {
+          "height": 64,
+          "name": "in-practice",
+          "width": 390,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 206,
+          "name": "practice-side-controls",
+          "width": 366,
+          "x": 12,
+          "y": 76
+        },
+        {
+          "height": 254.5,
+          "name": "glass-card drum-canvas-card",
+          "width": 366,
+          "x": 12,
+          "y": 294
+        },
+        {
+          "height": 272,
+          "name": "glass-card drum-kit-card",
+          "width": 366,
+          "x": 12,
+          "y": 560.5
+        },
+        {
+          "height": 80,
+          "name": "crash",
+          "width": 80,
+          "x": 39,
+          "y": 651.5
+        },
+        {
+          "height": 80,
+          "name": "hihat",
+          "width": 80,
+          "x": 155,
+          "y": 651.5
+        },
+        {
+          "height": 80,
+          "name": "tom",
+          "width": 80,
+          "x": 271,
+          "y": 651.5
+        },
+        {
+          "height": 80,
+          "name": "snare",
+          "width": 80,
+          "x": 97,
+          "y": 739.5
+        },
+        {
+          "height": 80,
+          "name": "kick",
+          "width": 80,
+          "x": 213,
+          "y": 739.5
+        }
+      ],
+      "documentWidth": 390,
+      "overflow": [],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "centerClicks": [
+      {
+        "intended": "crash",
+        "center": [
+          79,
+          691.5
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "crash"
+          }
+        ]
+      },
+      {
+        "intended": "hihat",
+        "center": [
+          195,
+          690.5
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "hihat"
+          }
+        ]
+      },
+      {
+        "intended": "tom",
+        "center": [
+          311,
+          690.5
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "tom"
+          }
+        ]
+      },
+      {
+        "intended": "snare",
+        "center": [
+          137,
+          778.5
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "snare"
+          }
+        ]
+      },
+      {
+        "intended": "kick",
+        "center": [
+          253,
+          778.5
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "kick"
+          }
+        ]
+      }
+    ],
+    "supplementalEllipseHitTest": [
+      {
+        "owned": 1224,
+        "pad": "crash",
+        "samples": 1224
+      },
+      {
+        "owned": 1224,
+        "pad": "hihat",
+        "samples": 1224
+      },
+      {
+        "owned": 1224,
+        "pad": "tom",
+        "samples": 1224
+      },
+      {
+        "owned": 1224,
+        "pad": "snare",
+        "samples": 1224
+      },
+      {
+        "owned": 1224,
+        "pad": "kick",
+        "samples": 1224
+      }
+    ],
+    "syntheticSimultaneousTouch": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ],
+    "pointerEvents": [
+      {
+        "at": 3830.2999997138977,
+        "pad": "crash",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 5056.89999961853,
+        "pad": "hihat",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 6289.89999961853,
+        "pad": "tom",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 7508,
+        "pad": "snare",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 8726.099999904633,
+        "pad": "kick",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 9173.099999904633,
+        "pad": "snare",
+        "pointerId": 41,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      },
+      {
+        "at": 9173.5,
+        "pad": "hihat",
+        "pointerId": 42,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      }
+    ],
+    "hits": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "crash"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "tom"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "kick"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ]
+  },
+  {
+    "name": "after-844x390",
+    "layout": {
+      "boxes": [
+        {
+          "height": 64,
+          "name": "in-practice",
+          "width": 844,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 96.5,
+          "name": "practice-side-controls",
+          "width": 820,
+          "x": 12,
+          "y": 60.5
+        },
+        {
+          "height": 205,
+          "name": "glass-card drum-canvas-card",
+          "width": 404,
+          "x": 12,
+          "y": 169
+        },
+        {
+          "height": 205,
+          "name": "glass-card drum-kit-card",
+          "width": 404,
+          "x": 428,
+          "y": 169
+        },
+        {
+          "height": 60,
+          "name": "crash",
+          "width": 60,
+          "x": 484.6640625,
+          "y": 212
+        },
+        {
+          "height": 60,
+          "name": "hihat",
+          "width": 60,
+          "x": 599.9921875,
+          "y": 212
+        },
+        {
+          "height": 60,
+          "name": "tom",
+          "width": 60,
+          "x": 715.328125,
+          "y": 212
+        },
+        {
+          "height": 60,
+          "name": "snare",
+          "width": 60,
+          "x": 542.328125,
+          "y": 278
+        },
+        {
+          "height": 60,
+          "name": "kick",
+          "width": 60,
+          "x": 657.6640625,
+          "y": 278
+        }
+      ],
+      "documentWidth": 844,
+      "overflow": [],
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    "centerClicks": [
+      {
+        "intended": "crash",
+        "center": [
+          514.6640625,
+          242
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "crash"
+          }
+        ]
+      },
+      {
+        "intended": "hihat",
+        "center": [
+          629.9921875,
+          242
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "hihat"
+          }
+        ]
+      },
+      {
+        "intended": "tom",
+        "center": [
+          745.328125,
+          242
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "tom"
+          }
+        ]
+      },
+      {
+        "intended": "snare",
+        "center": [
+          572.328125,
+          308
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "snare"
+          }
+        ]
+      },
+      {
+        "intended": "kick",
+        "center": [
+          687.6640625,
+          308
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "kick"
+          }
+        ]
+      }
+    ],
+    "supplementalEllipseHitTest": [
+      {
+        "owned": 692,
+        "pad": "crash",
+        "samples": 692
+      },
+      {
+        "owned": 692,
+        "pad": "hihat",
+        "samples": 692
+      },
+      {
+        "owned": 692,
+        "pad": "tom",
+        "samples": 692
+      },
+      {
+        "owned": 692,
+        "pad": "snare",
+        "samples": 692
+      },
+      {
+        "owned": 692,
+        "pad": "kick",
+        "samples": 692
+      }
+    ],
+    "syntheticSimultaneousTouch": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ],
+    "pointerEvents": [
+      {
+        "at": 2627.3999996185303,
+        "pad": "crash",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 3841.5999999046326,
+        "pad": "hihat",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 5077,
+        "pad": "tom",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 6294.5,
+        "pad": "snare",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 7525.099999904633,
+        "pad": "kick",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 7992.799999713898,
+        "pad": "snare",
+        "pointerId": 41,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      },
+      {
+        "at": 7993,
+        "pad": "hihat",
+        "pointerId": 42,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      }
+    ],
+    "hits": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "crash"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "tom"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "kick"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ]
+  },
+  {
+    "name": "after-1280x800",
+    "layout": {
+      "boxes": [
+        {
+          "height": 64,
+          "name": "in-practice",
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 350,
+          "name": "practice-side-controls",
+          "width": 402.6640625,
+          "x": 853.328125,
+          "y": 88
+        },
+        {
+          "height": 350,
+          "name": "glass-card drum-canvas-card",
+          "width": 805.328125,
+          "x": 24,
+          "y": 88
+        },
+        {
+          "height": 314,
+          "name": "glass-card drum-kit-card",
+          "width": 1231.9921875,
+          "x": 24,
+          "y": 462
+        },
+        {
+          "height": 100,
+          "name": "crash",
+          "width": 100,
+          "x": 359.3203125,
+          "y": 543
+        },
+        {
+          "height": 100,
+          "name": "hihat",
+          "width": 100,
+          "x": 589.984375,
+          "y": 543
+        },
+        {
+          "height": 100,
+          "name": "tom",
+          "width": 100,
+          "x": 820.65625,
+          "y": 543
+        },
+        {
+          "height": 100,
+          "name": "snare",
+          "width": 100,
+          "x": 474.65625,
+          "y": 655
+        },
+        {
+          "height": 100,
+          "name": "kick",
+          "width": 100,
+          "x": 705.3203125,
+          "y": 655
+        }
+      ],
+      "documentWidth": 1280,
+      "overflow": [],
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "centerClicks": [
+      {
+        "intended": "crash",
+        "center": [
+          409.3203125,
+          593
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "crash"
+          }
+        ]
+      },
+      {
+        "intended": "hihat",
+        "center": [
+          639.984375,
+          593
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "hihat"
+          }
+        ]
+      },
+      {
+        "intended": "tom",
+        "center": [
+          870.65625,
+          593
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "tom"
+          }
+        ]
+      },
+      {
+        "intended": "snare",
+        "center": [
+          524.65625,
+          705
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "snare"
+          }
+        ]
+      },
+      {
+        "intended": "kick",
+        "center": [
+          755.3203125,
+          705
+        ],
+        "actual": [
+          {
+            "beat": -3,
+            "combo": 0,
+            "delta": 0,
+            "progress": 0,
+            "ratings": [],
+            "score": 0,
+            "type": "kick"
+          }
+        ]
+      }
+    ],
+    "supplementalEllipseHitTest": [
+      {
+        "owned": 1928,
+        "pad": "crash",
+        "samples": 1928
+      },
+      {
+        "owned": 1928,
+        "pad": "hihat",
+        "samples": 1928
+      },
+      {
+        "owned": 1928,
+        "pad": "tom",
+        "samples": 1928
+      },
+      {
+        "owned": 1928,
+        "pad": "snare",
+        "samples": 1928
+      },
+      {
+        "owned": 1928,
+        "pad": "kick",
+        "samples": 1928
+      }
+    ],
+    "syntheticSimultaneousTouch": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ],
+    "pointerEvents": [
+      {
+        "at": 3304.5,
+        "pad": "crash",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 4535,
+        "pad": "hihat",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 5745.10000038147,
+        "pad": "tom",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 6962.5,
+        "pad": "snare",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 8179.300000190735,
+        "pad": "kick",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 8672,
+        "pad": "snare",
+        "pointerId": 41,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      },
+      {
+        "at": 8672.200000286102,
+        "pad": "hihat",
+        "pointerId": 42,
+        "pointerType": "touch",
+        "trusted": false,
+        "type": "pointerdown"
+      }
+    ],
+    "hits": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "crash"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "tom"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "kick"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      }
+    ]
+  }
+]

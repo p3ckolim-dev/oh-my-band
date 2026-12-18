@@ -1,0 +1,410 @@
+{
+  "keyboard": {
+    "hits": [
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "hihat"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "snare"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "tom"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "crash"
+      },
+      {
+        "beat": -3,
+        "combo": 0,
+        "delta": 0,
+        "progress": 0,
+        "ratings": [],
+        "score": 0,
+        "type": "kick"
+      }
+    ],
+    "keys": [
+      {
+        "code": "KeyS",
+        "repeat": false,
+        "trusted": true
+      },
+      {
+        "code": "KeyD",
+        "repeat": false,
+        "trusted": true
+      },
+      {
+        "code": "KeyJ",
+        "repeat": false,
+        "trusted": true
+      },
+      {
+        "code": "KeyK",
+        "repeat": false,
+        "trusted": true
+      },
+      {
+        "code": "Space",
+        "repeat": false,
+        "trusted": true
+      }
+    ]
+  },
+  "paused": {
+    "beat": -2.057100000143051,
+    "combo": 0,
+    "modal": false,
+    "next": {
+      "beat": 1,
+      "color": "#00f0ff",
+      "id": 0,
+      "played": false,
+      "rating": null,
+      "type": "kick"
+    },
+    "played": "KICK",
+    "playing": false,
+    "progress": 0,
+    "ratingText": "",
+    "ratings": [],
+    "result": "",
+    "score": 0,
+    "target": "KICK + HIHAT"
+  },
+  "tempo": {
+    "beat": 16.505249999999993,
+    "combo": 0,
+    "modal": true,
+    "played": "KICK",
+    "playing": false,
+    "progress": 45,
+    "ratingText": "MISS",
+    "ratings": [
+      {
+        "id": 0,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 1,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 2,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 3,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 4,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 5,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 6,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 7,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 8,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 9,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 10,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 11,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 12,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 13,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 14,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 15,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 16,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 17,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 18,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 19,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 20,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 21,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 22,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 23,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 24,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 25,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 26,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 27,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 28,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 29,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 30,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 31,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 32,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 33,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 34,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 35,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 36,
+        "rating": "miss",
+        "type": "kick"
+      },
+      {
+        "id": 37,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 38,
+        "rating": "miss",
+        "type": "hihat"
+      },
+      {
+        "id": 39,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 40,
+        "rating": "miss",
+        "type": "snare"
+      },
+      {
+        "id": 41,
+        "rating": "miss",
+        "type": "tom"
+      },
+      {
+        "id": 42,
+        "rating": "miss",
+        "type": "tom"
+      },
+      {
+        "id": 43,
+        "rating": "miss",
+        "type": "crash"
+      },
+      {
+        "id": 44,
+        "rating": "miss",
+        "type": "kick"
+      }
+    ],
+    "result": "연습 완료! 🎉\n\nComposer: Oh My Band\n\nD\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n0%\n진행도\n0 / 45\n연습 모드\n템포 연습 (Tempo)\n\n점수 0 · 최대 콤보 0 · 다시 볼 마디: 1, 2, 3, 4. 대기 연습에서 빛나는 패드를 모두 쳐보세요.\n\n틀린 마디 확인 · 대기 모드로 재도전\n🔄 다시 연습\n🏠 로비로 이동",
+    "score": 0,
+    "target": "곡 완료! 🎉"
+  },
+  "waitRetry": {
+    "beat": -3,
+    "combo": 0,
+    "modal": false,
+    "next": {
+      "beat": 1,
+      "color": "#00f0ff",
+      "id": 0,
+      "played": false,
+      "rating": null,
+      "type": "kick"
+    },
+    "played": "연주 대기",
+    "playing": false,
+    "progress": 0,
+    "ratingText": "",
+    "ratings": [],
+    "result": "연습 완료! 🎉\n\nComposer: Oh My Band\n\nD\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n0%\n진행도\n0 / 45\n연습 모드\n템포 연습 (Tempo)\n틀린 마디 확인 · 대기 모드로 재도전\n🔄 다시 연습\n🏠 로비로 이동",
+    "score": 0,
+    "target": "KICK + HIHAT"
+  },
+  "syntheticChordJudgment": [
+    {
+      "beat": 1,
+      "combo": 1,
+      "delta": 1,
+      "progress": 1,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 100,
+      "type": "kick"
+    },
+    {
+      "beat": 1,
+      "combo": 2,
+      "delta": 1,
+      "progress": 2,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 200,
+      "type": "hihat"
+    }
+  ],
+  "permissionCalls": [],
+  "piano": {
+    "before": {
+      "progress": "0 / 42",
+      "target": "60"
+    },
+    "after": {
+      "played": "C4",
+      "progress": "1 / 42",
+      "svg": true
+    },
+    "spaceMetronome": "⏸ 메트로놈 정지 (Space)",
+    "demo": "⏸ 자동 연주 정지"
+  }
+}
