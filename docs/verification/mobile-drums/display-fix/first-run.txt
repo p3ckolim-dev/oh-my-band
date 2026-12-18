@@ -1,0 +1,60 @@
+Traceback paths normalized to repository-relative paths; other output unchanged.
+display-fix trusted pad note 1
+display-fix trusted pad note 2
+display-fix trusted pad note 3
+display-fix trusted pad note 4
+display-fix trusted pad note 5
+display-fix trusted pad note 6
+display-fix trusted pad note 7
+display-fix trusted pad note 8
+display-fix trusted pad note 9
+display-fix trusted pad note 10
+display-fix trusted pad note 11
+display-fix trusted pad note 12
+display-fix trusted pad note 13
+display-fix trusted pad note 14
+display-fix trusted pad note 15
+display-fix trusted pad note 16
+display-fix trusted pad note 17
+display-fix trusted pad note 18
+display-fix trusted pad note 19
+display-fix trusted pad note 20
+display-fix trusted pad note 21
+display-fix trusted pad note 22
+display-fix trusted pad note 23
+display-fix trusted pad note 24
+display-fix trusted pad note 25
+display-fix trusted pad note 26
+display-fix trusted pad note 27
+display-fix trusted pad note 28
+display-fix trusted pad note 29
+display-fix trusted pad note 30
+display-fix trusted pad note 31
+display-fix trusted pad note 32
+display-fix trusted pad note 33
+display-fix trusted pad note 34
+display-fix trusted pad note 35
+display-fix trusted pad note 36
+display-fix trusted pad note 37
+display-fix trusted pad note 38
+display-fix trusted pad note 39
+display-fix trusted pad note 40
+display-fix trusted pad note 41
+display-fix trusted pad note 42
+display-fix trusted pad note 43
+display-fix trusted pad note 44
+display-fix trusted pad note 45
+Traceback (most recent call last):
+  File "docs/verification/mobile-drums/verify-result-display.py", line 178, in <module>
+    main()
+    ~~~~^^
+  File "docs/verification/mobile-drums/verify-result-display.py", line 147, in main
+    collect(wait)
+    ~~~~~~~^^^^^^
+  File "docs/verification/mobile-drums/verify-result-display.py", line 104, in collect
+    assert log['wheelLog'] and any(e['scrollTop']>0 for e in log['scrollLog']),log
+                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "docs/verification/mobile-drums/verify-result-display.py", line 104, in <genexpr>
+    assert log['wheelLog'] and any(e['scrollTop']>0 for e in log['scrollLog']),log
+                                   ~^^^^^^^^^^^^^
+KeyError: 'scrollTop'
