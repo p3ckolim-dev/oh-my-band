@@ -2263,7 +2263,7 @@ body.light-theme #drum-canvas {
   body.drum-mode .practice-action-group { width: auto; }
   body.drum-mode .practice-control-bar #btn-back-lobby { white-space: nowrap; }
   body.drum-mode .practice-side-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  body.drum-mode .drum-canvas-card .panel-title > span + span, body.drum-mode .drum-pad-help { display: none; }
+  body.drum-mode .drum-canvas-card .panel-title > span + span, body.drum-mode .drum-kit-card .drum-pad-help { display: none; }
   body.drum-mode .drum-pad { max-width: 60px; }
   body.drum-mode .drum-kit-outer { gap: 6px; }
 }
