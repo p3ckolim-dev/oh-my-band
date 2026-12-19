@@ -1,0 +1,80 @@
+{
+  "title": "Salamander Drumkit",
+  "author": "Alexander Holm (Rytmenpinne)",
+  "license": "CC-BY-SA-3.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "authorURL": "https://rytmenpinne.wordpress.com/sounds-and-such/salamander-drumkit/",
+  "sourceRevision": "8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33",
+  "samples": [
+    {
+      "instrument": "crash",
+      "file": "audio/drums/crash.wav",
+      "sourceURL": "https://raw.githubusercontent.com/studiorack/salamander-drumkit/8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33/Samples/crash1_OH_FF_1.flac",
+      "sourceBytes": 1770483,
+      "sourceSHA256": "3408d5895e9e8365613190b9d80255cdf1e7fdadb63fe20a2195635bfc440f61",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+      "channels": 2,
+      "sampleRate": 48000,
+      "frames": 552096,
+      "sampleWidth": 2,
+      "conversion": "macOS afconvert -f WAVE -d LEI16 INPUT.flac OUTPUT.wav; full duration, original channels and sample rate; no trim, normalization or synthesis"
+    },
+    {
+      "instrument": "hihat",
+      "file": "audio/drums/hihat.wav",
+      "sourceURL": "https://raw.githubusercontent.com/studiorack/salamander-drumkit/8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33/Samples/hihatClosed_OH_F_1.flac",
+      "sourceBytes": 106834,
+      "sourceSHA256": "1fce7fa94f58fbc05467d90adfb0491db19679e89d941577af51cf6ee3dad09a",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+      "channels": 2,
+      "sampleRate": 48000,
+      "frames": 27119,
+      "sampleWidth": 2,
+      "conversion": "macOS afconvert -f WAVE -d LEI16 INPUT.flac OUTPUT.wav; full duration, original channels and sample rate; no trim, normalization or synthesis"
+    },
+    {
+      "instrument": "tom",
+      "file": "audio/drums/tom.wav",
+      "sourceURL": "https://raw.githubusercontent.com/studiorack/salamander-drumkit/8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33/Samples/hiTom_OH_F_1.flac",
+      "sourceBytes": 349435,
+      "sourceSHA256": "972d65d323278463924763c948280081baf0d39bb48f462ad2683e2ca6f328b4",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+      "channels": 2,
+      "sampleRate": 48000,
+      "frames": 131630,
+      "sampleWidth": 2,
+      "conversion": "macOS afconvert -f WAVE -d LEI16 INPUT.flac OUTPUT.wav; full duration, original channels and sample rate; no trim, normalization or synthesis"
+    },
+    {
+      "instrument": "snare",
+      "file": "audio/drums/snare.wav",
+      "sourceURL": "https://raw.githubusercontent.com/studiorack/salamander-drumkit/8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33/Samples/snare_OH_F_1.flac",
+      "sourceBytes": 235814,
+      "sourceSHA256": "d6611c9a1b3a72cfee2b2fe30112e4d075d5f43dce0d28094bbe576783431a97",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c",
+      "channels": 2,
+      "sampleRate": 48000,
+      "frames": 79843,
+      "sampleWidth": 2,
+      "conversion": "macOS afconvert -f WAVE -d LEI16 INPUT.flac OUTPUT.wav; full duration, original channels and sample rate; no trim, normalization or synthesis"
+    },
+    {
+      "instrument": "kick",
+      "file": "audio/drums/kick.wav",
+      "sourceURL": "https://raw.githubusercontent.com/studiorack/salamander-drumkit/8b6faa8847b4c02f4b5dd42c1836c28ffbe89d33/Samples/kick_OH_F_1.flac",
+      "sourceBytes": 31779,
+      "sourceSHA256": "30e96e67b1ce2714a7212c3056f8e44c86f012a3a79d18c27dd1c09a9e3d19fd",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+      "channels": 2,
+      "sampleRate": 44100,
+      "frames": 20812,
+      "sampleWidth": 2,
+      "conversion": "macOS afconvert -f WAVE -d LEI16 INPUT.flac OUTPUT.wav; full duration, original channels and sample rate; no trim, normalization or synthesis"
+    }
+  ]
+}
