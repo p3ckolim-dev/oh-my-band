@@ -1,0 +1,109 @@
+{
+  "decodes": [
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false
+    },
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false
+    },
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false
+    },
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false
+    },
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false
+    }
+  ],
+  "errors": [],
+  "inputs": [],
+  "permissions": [],
+  "responses": [
+    {
+      "length": 14,
+      "request": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/kick.wav",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "signature": "3430343a204e6f7420466f756e64",
+      "status": 404,
+      "textPrefix": "404: Not Found",
+      "type": "text/plain; charset=utf-8",
+      "url": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/kick.wav"
+    },
+    {
+      "length": 14,
+      "request": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/snare.wav",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "signature": "3430343a204e6f7420466f756e64",
+      "status": 404,
+      "textPrefix": "404: Not Found",
+      "type": "text/plain; charset=utf-8",
+      "url": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/snare.wav"
+    },
+    {
+      "length": 14,
+      "request": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/hihat.wav",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "signature": "3430343a204e6f7420466f756e64",
+      "status": 404,
+      "textPrefix": "404: Not Found",
+      "type": "text/plain; charset=utf-8",
+      "url": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/hihat.wav"
+    },
+    {
+      "length": 14,
+      "request": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/tom.wav",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "signature": "3430343a204e6f7420466f756e64",
+      "status": 404,
+      "textPrefix": "404: Not Found",
+      "type": "text/plain; charset=utf-8",
+      "url": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/tom.wav"
+    },
+    {
+      "length": 14,
+      "request": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/ride.wav",
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "signature": "3430343a204e6f7420466f756e64",
+      "status": 404,
+      "textPrefix": "404: Not Found",
+      "type": "text/plain; charset=utf-8",
+      "url": "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/ride.wav"
+    }
+  ],
+  "sources": [],
+  "startedAt": "2026-12-19T04:53:15.857Z",
+  "url": "http://127.0.0.1:5173/oh-my-band/",
+  "warnings": [
+    [
+      "Failed to load drum sample [kick]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ],
+    [
+      "Failed to load drum sample [snare]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ],
+    [
+      "Failed to load drum sample [tom]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ],
+    [
+      "Failed to load drum sample [crash]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ],
+    [
+      "Failed to load drum sample [hihat]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ]
+  ]
+}

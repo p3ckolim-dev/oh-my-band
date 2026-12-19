@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "path": "assets/index-BCcIKChN.js",
+      "bytes": 569662,
+      "sha256": "d608b696d7f97a3ebd82915d4533cdb080f910eb9a43f8578d0032d8180dc1f7"
+    },
+    {
+      "path": "assets/index-BQ3Dzaop.css",
+      "bytes": 39940,
+      "sha256": "58aace1802a7d85495e0ff1a0697e613c8b1566c5016d65eac8d08ae582a280d"
+    },
+    {
+      "path": "audio/drums/ATTRIBUTION.md",
+      "bytes": 2083,
+      "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9"
+    },
+    {
+      "path": "audio/drums/LICENSE.txt",
+      "bytes": 22239,
+      "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74"
+    },
+    {
+      "path": "audio/drums/crash.wav",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1"
+    },
+    {
+      "path": "audio/drums/hihat.wav",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a"
+    },
+    {
+      "path": "audio/drums/kick.wav",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713"
+    },
+    {
+      "path": "audio/drums/manifest.json",
+      "bytes": 3945,
+      "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5"
+    },
+    {
+      "path": "audio/drums/snare.wav",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c"
+    },
+    {
+      "path": "audio/drums/tom.wav",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 35000,
+      "sha256": "1a577c570ad3629f86332a9eacf2d440d0cc07bd19cb95371d44772c8739291a"
+    }
+  ],
+  "scannedEvidenceFiles": [
+    "dist/assets/index-BCcIKChN.js",
+    "dist/assets/index-BQ3Dzaop.css",
+    "dist/audio/drums/ATTRIBUTION.md",
+    "dist/audio/drums/LICENSE.txt",
+    "dist/audio/drums/crash.wav",
+    "dist/audio/drums/hihat.wav",
+    "dist/audio/drums/kick.wav",
+    "dist/audio/drums/manifest.json",
+    "dist/audio/drums/snare.wav",
+    "dist/audio/drums/tom.wav",
+    "dist/favicon.svg",
+    "dist/icons.svg",
+    "dist/index.html",
+    "docs/verification/mobile-drums/audio-fix/piano-autoplay.json",
+    "docs/verification/mobile-drums/audio-fix/before-prod.json",
+    "docs/verification/mobile-drums/audio-fix/before-dev.json",
+    "docs/verification/mobile-drums/audio-fix/REPORT.ko.md",
+    "docs/verification/mobile-drums/audio-fix/DEPLOYMENT.ko.md",
+    "docs/verification/mobile-drums/audio-fix/verification-summary.json",
+    "docs/verification/mobile-drums/audio-fix/song-audio.json",
+    "docs/verification/mobile-drums/audio-fix/build.txt",
+    "docs/verification/mobile-drums/audio-fix/engine-tests.txt",
+    "docs/verification/mobile-drums/audio-fix/after-prod.json",
+    "docs/verification/mobile-drums/audio-fix/fault-snare-dev.json",
+    "docs/verification/mobile-drums/audio-fix/restored-dev.json",
+    "docs/verification/mobile-drums/audio-fix/song-evidence.json",
+    "docs/verification/mobile-drums/audio-fix/after-dev.json",
+    "docs/verification/mobile-drums/audio-fix/regression-evidence.json"
+  ],
+  "excluded": "docs, reports, screenshots, logs, tests, source maps, source modules, node_modules, originals",
+  "privacyCheck": "Personal home paths and common private-key/token formats absent; no credentials were read"
+}

@@ -1,0 +1,43 @@
+"""Audit the actual dist allowlist, sample hashes, paths and common secret formats."""
+import hashlib
+import json
+from pathlib import Path
+import re
+
+OUT = Path('docs/verification/mobile-drums/audio-fix')
+manifest = json.loads(Path('public/audio/drums/manifest.json').read_text())
+expected = {'index.html','favicon.svg','icons.svg',
+            'audio/drums/ATTRIBUTION.md','audio/drums/LICENSE.txt','audio/drums/manifest.json'}
+expected.update(s['file'] for s in manifest['samples'])
+files = sorted(p for p in Path('dist').rglob('*') if p.is_file())
+assets = [p for p in files if p.parent == Path('dist/assets')]
+assert len(assets)==2 and {p.suffix for p in assets}=={'.js','.css'}, assets
+expected.update(str(p.relative_to('dist')) for p in assets)
+assert {str(p.relative_to('dist')) for p in files}==expected
+for sample in manifest['samples']:
+    for folder in ['public','dist']:
+        data=(Path(folder)/sample['file']).read_bytes()
+        assert len(data)==sample['bytes'] and hashlib.sha256(data).hexdigest()==sample['sha256']
+
+patterns = [rb'/Users/',rb'/home/',rb'/opt/homebrew/',rb'[A-Za-z]:\\Users\\',
+            rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
+            rb'gh[pousr]_[A-Za-z0-9]{30,}',rb'sk-[A-Za-z0-9]{30,}',
+            rb'AKIA[0-9A-Z]{16}']
+scanned=[]
+for path in files + [p for p in OUT.rglob('*') if p.is_file() and p.suffix!='.png' and p.name!='public-build-audit.json']:
+    data=path.read_bytes()
+    assert not any(re.search(pattern,data) for pattern in patterns), str(path)
+    scanned.append(str(path))
+html=Path('dist/index.html').read_text()
+assert '/oh-my-band/audio/drums/ATTRIBUTION.md' in html and '%BASE_URL%' not in html
+bundle=next(p for p in assets if p.suffix=='.js').read_text()
+assert 'raw.githubusercontent.com/ArunMichaelDsouza' not in bundle
+for sample in manifest['samples']:
+    assert '/oh-my-band/'+sample['file'] in bundle
+result={'passed':True,'files':[{'path':str(p.relative_to('dist')),'bytes':p.stat().st_size,
+        'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files],
+        'scannedEvidenceFiles':scanned,
+        'excluded':'docs, reports, screenshots, logs, tests, source maps, source modules, node_modules, originals',
+        'privacyCheck':'Personal home paths and common private-key/token formats absent; no credentials were read'}
+(OUT/'public-build-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print('PASS: exact production file allowlist, all sample hashes, base paths, privacy patterns')
