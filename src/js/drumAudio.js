@@ -1,12 +1,13 @@
 // Oh My Band - Drum Audio Sampler & Synthesizer
-// Loads high-quality sample files or falls back to Web Audio synthesis if offline.
+// Bundled Salamander Drumkit samples; see public/audio/drums/ATTRIBUTION.md.
+// Synthesis remains a per-instrument fallback when a sample cannot be loaded.
 
 const SAMPLE_URLS = {
-  kick: "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/kick.wav",
-  snare: "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/snare.wav",
-  hihat: "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/hihat.wav",
-  tom: "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/tom.wav",
-  crash: "https://raw.githubusercontent.com/ArunMichaelDsouza/javascript-30-drum-kit/master/sounds/ride.wav"
+  kick: `${import.meta.env.BASE_URL}audio/drums/kick.wav`,
+  snare: `${import.meta.env.BASE_URL}audio/drums/snare.wav`,
+  hihat: `${import.meta.env.BASE_URL}audio/drums/hihat.wav`,
+  tom: `${import.meta.env.BASE_URL}audio/drums/tom.wav`,
+  crash: `${import.meta.env.BASE_URL}audio/drums/crash.wav`
 };
 
 export class DrumAudio {
@@ -40,11 +41,15 @@ export class DrumAudio {
     const promises = Object.keys(SAMPLE_URLS).map(async (key) => {
       try {
         const response = await fetch(SAMPLE_URLS[key]);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} loading ${SAMPLE_URLS[key]}`);
+        }
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
         this.buffers[key] = audioBuffer;
         console.log(`Drum sample [${key}] loaded successfully.`);
       } catch (err) {
+        delete this.buffers[key];
         console.warn(`Failed to load drum sample [${key}]. Synthesizer fallback will be used.`, err);
       }
     });

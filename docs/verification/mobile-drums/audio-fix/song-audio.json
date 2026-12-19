@@ -1,0 +1,1295 @@
+{
+  "decodes": [
+    {
+      "channels": 2,
+      "duration": 0.47191666666666665,
+      "length": 22652,
+      "nonzero": 44855,
+      "ok": true,
+      "peak": 1.0002822875976562,
+      "rms": 0.14610596814305182,
+      "sampleRate": 48000,
+      "type": "kick"
+    },
+    {
+      "channels": 2,
+      "duration": 1.6633958333333334,
+      "length": 79843,
+      "nonzero": 151611,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.04573287071144792,
+      "sampleRate": 48000,
+      "type": "snare"
+    },
+    {
+      "channels": 2,
+      "duration": 0.5649791666666667,
+      "length": 27119,
+      "nonzero": 51087,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.059830294243766284,
+      "sampleRate": 48000,
+      "type": "hihat"
+    },
+    {
+      "channels": 2,
+      "duration": 2.7422916666666666,
+      "length": 131630,
+      "nonzero": 255177,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.09390345057929342,
+      "sampleRate": 48000,
+      "type": "tom"
+    },
+    {
+      "channels": 2,
+      "duration": 11.502,
+      "length": 552096,
+      "nonzero": 1040457,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.03300866189133011,
+      "sampleRate": 48000,
+      "type": "crash"
+    }
+  ],
+  "errors": [],
+  "inputs": [
+    {
+      "at": 1817.5999999046326,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 5232.599999904633,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 6485.799999713898,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 7651.599999904633,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 9316.799999713898,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 10486.400000095367,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 11736.099999904633,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 12901.599999904633,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 14070.400000095367,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 15239.199999809265,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 16403.5,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 17572.599999904633,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 18738.5,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 19886.799999713898,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 21055.099999904633,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 22223,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 23389.400000095367,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 24556.199999809265,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 25723.699999809265,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 26889.099999904633,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 28054.799999713898,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 29226.900000095367,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 30392.799999713898,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 31559.599999904633,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 32725.5,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 33893.90000009537,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 35062.2999997139,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 36228.199999809265,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 37394.59999990463,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 38560,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 39730,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 40894.90000009537,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 42065,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 43227.5,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 44396.7999997139,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 45562.7999997139,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 46731.699999809265,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 47898.199999809265,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 49066.09999990463,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 50229.7999997139,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 51397.40000009537,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 52561,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 53728.90000009537,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 54899.7999997139,
+      "pad": "tom",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 56314.59999990463,
+      "pad": "tom",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 57734.59999990463,
+      "pad": "crash",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 58980.699999809265,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    }
+  ],
+  "permissions": [],
+  "responses": [
+    {
+      "length": 87344,
+      "request": "/oh-my-band/audio/drums/kick.wav",
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+      "signature": "524946462855010057415645666d742028000000feff020044ac000010b10200",
+      "status": 200,
+      "textPrefix": "RIFF(U\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000D�\u0000\u0000\u0010�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/kick.wav"
+    },
+    {
+      "length": 323468,
+      "request": "/oh-my-band/audio/drums/snare.wav",
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c",
+      "signature": "5249464684ef040057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF��\u0004\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/snare.wav"
+    },
+    {
+      "length": 112572,
+      "request": "/oh-my-band/audio/drums/hihat.wav",
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+      "signature": "52494646b4b7010057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF��\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/hihat.wav"
+    },
+    {
+      "length": 530616,
+      "request": "/oh-my-band/audio/drums/tom.wav",
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+      "signature": "52494646b018080057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF�\u0018\b\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/tom.wav"
+    },
+    {
+      "length": 2212480,
+      "request": "/oh-my-band/audio/drums/crash.wav",
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+      "signature": "5249464678c2210057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFFx�!\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/crash.wav"
+    }
+  ],
+  "sources": [
+    {
+      "at": 1818,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 5,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 5232.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.26578569412231445,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 6485.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 7651.699999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 9316.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 10486.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.382732629776001,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 11736.299999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 12901.799999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 14070.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 15239.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 16404.099999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 17572.799999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.382732629776001,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 18738.5,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 19886.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.2574310302734375,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 21055.199999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 22223,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 23389.5,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 24556.400000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.382732629776001,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 25723.799999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 26889.199999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 28054.799999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.5918996334075928,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 29226.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 30392.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 31559.799999713898,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.382732629776001,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 32725.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 33894,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 35062.59999990463,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 36228.40000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 37394.7999997139,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 38560.199999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.26578569412231445,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 39730.09999990463,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 40894.90000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 42065.09999990463,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 43227.699999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 44396.90000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 45562.90000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.26578569412231445,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 46731.7999997139,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 47898.40000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.5056306719779968,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 49066.199999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    },
+    {
+      "at": 50230,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 51397.40000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 7,
+      "outputPeak": 0.3664357364177704,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 52561,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 21,
+      "outputNonzeroFrames": 21,
+      "outputPeak": 0.26578569412231445,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 53728.90000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 21,
+      "outputNonzeroFrames": 21,
+      "outputPeak": 0.9245887994766235,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 54899.90000009537,
+      "buffer": {
+        "channels": 2,
+        "duration": 2.7422916666666666,
+        "length": 131630,
+        "nonzero": 255177,
+        "peak": 1,
+        "rms": 0.09390345057929342,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 26,
+      "outputNonzeroFrames": 26,
+      "outputPeak": 0.638427734375,
+      "pad": "tom",
+      "sampleType": "tom"
+    },
+    {
+      "at": 56314.699999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 2.7422916666666666,
+        "length": 131630,
+        "nonzero": 255177,
+        "peak": 1,
+        "rms": 0.09390345057929342,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 23,
+      "outputNonzeroFrames": 23,
+      "outputPeak": 0.638427734375,
+      "pad": "tom",
+      "sampleType": "tom"
+    },
+    {
+      "at": 57734.7999997139,
+      "buffer": {
+        "channels": 2,
+        "duration": 11.502,
+        "length": 552096,
+        "nonzero": 1040457,
+        "peak": 1,
+        "rms": 0.03300866189133011,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 20,
+      "outputNonzeroFrames": 20,
+      "outputPeak": 0.4150516986846924,
+      "pad": "crash",
+      "sampleType": "crash"
+    },
+    {
+      "at": 58980.699999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    }
+  ],
+  "startedAt": "2026-12-19T04:56:35.973Z",
+  "url": "http://127.0.0.1:5173/oh-my-band/",
+  "warnings": []
+}

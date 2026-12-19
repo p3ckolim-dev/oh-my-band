@@ -1162,6 +1162,7 @@ body.light-theme .btn-header-action:hover {
 }
 
 @media (max-width: 900px) {
+  #drum-canvas { --drum-track-height: 150; }
   .practice-control-bar {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1994,6 +1995,8 @@ body.light-theme .changelog-item::before {
 }
 
 .drum-canvas-card {
+  grid-area: main-play;
+  min-width: 0;
   position: relative;
   overflow: hidden;
   padding: 16px;
@@ -2078,6 +2081,8 @@ body.light-theme #drum-canvas {
 
 /* Interactive Visual Drum Kit Card */
 .drum-kit-card {
+  grid-area: instrument;
+  min-width: 0;
   padding: 20px;
   background: var(--glass-bg);
 }
@@ -2086,14 +2091,24 @@ body.light-theme #drum-canvas {
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
-  position: relative;
-  height: 280px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+  justify-items: center;
   user-select: none;
 }
 
 /* Base styles for individual drum pads */
 .drum-pad {
-  position: absolute;
+  position: relative;
+  grid-column: span 2;
+  width: 100%;
+  max-width: 100px;
+  aspect-ratio: 1;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -2121,11 +2136,7 @@ body.light-theme #drum-canvas {
 
 /* Instrument-specific drum pad positions & colors */
 .drum-pad.pad-kick {
-  width: 130px;
-  height: 130px;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  grid-column: 4 / span 2;
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
 }
@@ -2135,10 +2146,7 @@ body.light-theme #drum-canvas {
 }
 
 .drum-pad.pad-snare {
-  width: 100px;
-  height: 100px;
-  bottom: 25px;
-  left: 20%;
+  grid-column: 2 / span 2;
   border-color: var(--accent-red);
   color: var(--accent-red);
 }
@@ -2148,10 +2156,6 @@ body.light-theme #drum-canvas {
 }
 
 .drum-pad.pad-tom {
-  width: 105px;
-  height: 105px;
-  top: 75px;
-  right: 23%;
   border-color: var(--accent-green);
   color: var(--accent-green);
 }
@@ -2161,11 +2165,7 @@ body.light-theme #drum-canvas {
 }
 
 .drum-pad.pad-hihat {
-  width: 90px;
-  height: 75px;
   border-radius: 50% / 40%;
-  top: 75px;
-  left: 10%;
   border-color: var(--accent-orange);
   color: var(--accent-orange);
   background: radial-gradient(circle, rgba(160, 110, 20, 0.9) 0%, rgba(80, 50, 5, 0.95) 100%);
@@ -2176,11 +2176,7 @@ body.light-theme #drum-canvas {
 }
 
 .drum-pad.pad-crash {
-  width: 110px;
-  height: 80px;
   border-radius: 50% / 35%;
-  top: 15px;
-  left: 38%;
   border-color: var(--accent-purple);
   color: var(--accent-purple);
   background: radial-gradient(circle, rgba(140, 60, 200, 0.9) 0%, rgba(60, 10, 100, 0.95) 100%);
@@ -2209,6 +2205,69 @@ body.light-theme #drum-canvas {
 }
 
 /* Light theme overrides for Drum components */
+.drum-pad.target { border-style: dashed; filter: brightness(1.35); }
+.drum-pad:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.drum-pad > span { pointer-events: none; }
+.drum-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; font-size: 13px; }
+.drum-stats b { color: var(--accent-cyan); }
+.drum-pad-help { color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin-bottom: 12px; }
+.rating-wrong { color: var(--accent-orange); font-size: 16px; white-space: nowrap; }
+#result-modal .modal-content { max-height: calc(100dvh - 24px); overflow-y: auto; }
+#result-modal .modal-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#result-modal .modal-stat-item { min-width: 0; }
+#result-modal .stat-val-text { white-space: normal; overflow-wrap: anywhere; }
+#result-modal .modal-actions { flex-wrap: wrap; }
+#btn-modal-wait-retry { width: 100%; }
+[hidden] { display: none !important; }
+
+@media (min-width: 901px) {
+  body.drum-mode.practice-active .practice-view { min-height: 0; height: auto; grid-template-rows: minmax(0, 1fr) auto; }
+}
+
+@media (max-width: 900px) {
+  body.drum-mode.practice-active .container { padding: 76px 12px 16px; }
+  body.drum-mode .practice-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "side-control" "main-play" "instrument";
+    gap: 12px;
+  }
+  body.drum-mode #drum-practice-area.active { display: contents; }
+  body.drum-mode .practice-side-controls { gap: 8px; }
+  body.drum-mode .practice-control-bar { padding: 12px; gap: 8px; }
+  body.drum-mode .practice-control-bar #btn-back-lobby { width: auto; }
+  body.drum-mode .metronome-control-group { min-width: 0; width: auto; flex: 1; padding: 6px; gap: 6px; }
+  body.drum-mode .bpm-slider-container { min-width: 0; gap: 6px; }
+  body.drum-mode .tempo-slider { min-width: 0; width: 100%; }
+  body.drum-mode .btn-icon-toggle { flex-shrink: 0; }
+  body.drum-mode .practice-action-group { width: 100%; }
+  body.drum-mode .feedback-bar { padding: 10px; gap: 6px; flex-wrap: wrap; }
+  body.drum-mode .feedback-left, body.drum-mode .feedback-right { flex-wrap: wrap; gap: 6px; }
+  body.drum-mode .drum-canvas-card, body.drum-mode .drum-kit-card { padding: 12px; }
+  body.drum-mode .drum-canvas-card .panel-title { flex-wrap: wrap; gap: 4px; }
+  body.drum-mode .drum-kit-outer { gap: 8px; max-width: 340px; }
+  body.drum-mode .drum-pad { max-width: 80px; }
+  body.drum-mode .pad-name { font-size: 11px; }
+  body.drum-mode header { padding: 0 12px; gap: 8px; }
+  body.drum-mode .logo-section { min-width: 0; flex: 1; }
+  body.drum-mode .logo-section h1 { min-width: 0; gap: 6px; }
+  body.drum-mode .logo-text { flex-shrink: 0; font-size: 15px; }
+  body.drum-mode .status-badge { display: none; }
+  body.drum-mode #header-song-title { min-width: 0; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.drum-mode #header-mode-badge { display: none !important; }
+}
+
+@media (max-width: 900px) and (max-height: 500px) {
+  #drum-canvas { --drum-track-height: 120; }
+  body.drum-mode .practice-view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "side-control side-control" "main-play instrument"; }
+  body.drum-mode .practice-control-bar { flex-wrap: nowrap; }
+  body.drum-mode .practice-action-group { width: auto; }
+  body.drum-mode .practice-control-bar #btn-back-lobby { white-space: nowrap; }
+  body.drum-mode .practice-side-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  body.drum-mode .drum-canvas-card .panel-title > span + span, body.drum-mode .drum-kit-card .drum-pad-help { display: none; }
+  body.drum-mode .drum-pad { max-width: 60px; }
+  body.drum-mode .drum-kit-outer { gap: 6px; }
+}
+
 body.light-theme .drum-pad {
   background: radial-gradient(circle, rgba(243, 244, 246, 0.9) 0%, rgba(209, 213, 219, 0.95) 100%);
   border-color: rgba(15, 23, 42, 0.2);

@@ -1,0 +1,38 @@
+2026-12-19 KST CSS result-display verification
+Tested product head: dd50447ce0047ea847588146bd2223a7345db508
+CSS SHA256: b81feff25697b730e3a45238a043a4196b27db480515fa500b98e9a4ce07d0d1
+python3 docs/verification/mobile-drums/verify-result-display.py: PASS / exit 0
+npm run build: PASS / exit 0 / existing >500 kB chunk warning retained (build.txt)
+node --test src/js/drumEngine.test.js: PASS 3 / FAIL 0 (engine-tests.txt)
+Product diff since 4d3c35a: one CSS scope change; engine/input/song/result/audio code unchanged
+Existing 390x844 and 1280x800 direct completion and reset evidence preserved and reused; 844x390 freshly replayed after CSS fix
+
+wait: PASS / pad inputs 46 / trusted wheels 7 / trusted scrolls 11 / MIDI-mic calls 0 / trusted retry reset PASS
+  844x390: PASS actual review and retry visible / scrollTop 368.5
+  390x844: PASS actual review and retry visible / scrollTop 0
+  1280x800: PASS actual review and retry visible / scrollTop 0
+tempoMiss: PASS / pad inputs 1 / trusted wheels 7 / trusted scrolls 11 / MIDI-mic calls 0 / trusted retry reset PASS
+  844x390: PASS actual review and retry visible / scrollTop 344.5
+  390x844: PASS actual review and retry visible / scrollTop 0
+  1280x800: PASS actual review and retry visible / scrollTop 0
+PNG miss-result-review-1280x800.png / (1280, 800) / SHA256 2e3072174f694cb180fb5f49f772c3638989b6568f3cecd16e5b51e594ffa795
+PNG miss-result-review-390x844.png / (390, 844) / SHA256 161d1145137d7ee80153a744efa0c9df5edd84ea141117308d8bea577985e25e
+PNG miss-result-review-844x390.png / (844, 390) / SHA256 8b5d63e3a10b32c49b59bd6712f4d791ab69e5556aeb543ffb5798d1e5fd3292
+PNG miss-result-top-1280x800.png / (1280, 800) / SHA256 2e3072174f694cb180fb5f49f772c3638989b6568f3cecd16e5b51e594ffa795
+PNG miss-result-top-390x844.png / (390, 844) / SHA256 6b92626ed2154be07820ca3c8b5d4ae8d610441117ae25c2d2d85ab7b32c86da
+PNG miss-result-top-844x390.png / (844, 390) / SHA256 6b1f4bd95df963703bb5b5fe9180044f1d949665b40c1ef37315549cdfbd17c5
+PNG miss-wait-retry-844x390.png / (844, 390) / SHA256 11665743b5b366655bcb3f1c8c04137c8cc95f20935d34ec5fc0f44bdcf40459
+PNG wait-playing-844x390.png / (844, 390) / SHA256 78fca3cc6493ea0331c8af1145a8649714dfbb7c849897b415fde27c62da2a80
+PNG wait-result-review-1280x800.png / (1280, 800) / SHA256 afd9c038717aa2bf455e630a164f6d0378d8ee8adb80af1c507256abb0727917
+PNG wait-result-review-390x844.png / (390, 844) / SHA256 a728c6f31440b54a66a54f4ebc3f275e563dd7aa1aeb955d80b28a85a3277301
+PNG wait-result-review-844x390.png / (844, 390) / SHA256 a4bdb39b1bc81b201051fe22b417dae896e0ce2802744420ed6e7234adaad25d
+PNG wait-result-top-1280x800.png / (1280, 800) / SHA256 b000ffb20f6e0d79b0f99f3cf55ddd7f999da367615530b5f132c3370c9ab3f2
+PNG wait-result-top-390x844.png / (390, 844) / SHA256 449b572c9bd717edbe6fcf15b503865569655871d0decb5d8d62884481f32c75
+PNG wait-result-top-844x390.png / (844, 390) / SHA256 b14e44e96345d350af7780877bea2fd1345252070e2b4c38bac400cd87958493
+PNG wait-retry-844x390.png / (844, 390) / SHA256 20a20e91390cba26b277b4475b835c225d1b2812a06abcb8d5f82a55e37dd07a
+
+Visual inspection: opened all 3 success review and all 3 MISS review PNGs; text read on actual screenshots
+JSON / trusted input-to-hit correspondence / 15 PNG dimensions / report links / relative path sentence: PASS
+git diff --check: PASS (staged evidence; build output line-end whitespace normalized)
+Initial collector stopped on missing document scrollTop; optional-field handling corrected, then entire WAIT/MISS run passed (first-run.txt, run.txt)
+JSON SHA256: 674e248391dd9bcf58466844634e3a647f0d11a5cbe8d007ca6c36e977d17f7b

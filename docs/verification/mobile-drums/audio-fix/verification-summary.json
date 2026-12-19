@@ -1,0 +1,82 @@
+{
+  "productCommit": "ec9e03ed57228e717e83d54a3bb3223375b20dc0",
+  "baselineCommit": "cd37bcc7bb99ccd895d0d3bde5a428aad5a56eeb",
+  "sourceFiles": [
+    {
+      "path": "src/js/drumAudio.js",
+      "sha256": "7959b839f7db00c166949ec6a9296cfcfa1c5c8235906ab2bd8a25244592db25"
+    },
+    {
+      "path": "index.html",
+      "sha256": "747c98ebde20eff73fdb3e66e0ea05105730e76d053d14fd0cf9ee5197d14b44"
+    },
+    {
+      "path": "src/js/drumEngine.js",
+      "sha256": "4846f383f0e29ea9053161b34634f34351ff0337186a7459c8ee095492087b92"
+    },
+    {
+      "path": "src/js/pianoRoll.js",
+      "sha256": "2f7782852da20dea4bc0273d8a91065e732c1dfe378a64484a5e28dbd2e52cb9"
+    },
+    {
+      "path": "src/js/sheetMusic.js",
+      "sha256": "4155500c594f990d92126534e230924401531b20bcbbdbf149b3b60234181e63"
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "d8d37dc9476cfa826392e224f2605d1ca3b8d3a0794d9bb441d51ee9320f9f11"
+    },
+    {
+      "path": "src/css/main.css",
+      "sha256": "b81feff25697b730e3a45238a043a4196b27db480515fa500b98e9a4ce07d0d1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "eab38c54f384ec02b9d484d5285fadf75d8d6d85af639a6f071789ae2fe12b90"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8b845671413646491063a4e7d58ec2606e2c29457301ab64858986d732b267ce"
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "994e7440f156f436aa56eaee1f9c8458dddde45f8c4482844c723c9927b767a8"
+    }
+  ],
+  "executed": [
+    "npm run build",
+    "node --test src/js/drumEngine.test.js (3 passed)",
+    "git diff --check",
+    "verify-audio.py baseline (before fix, dev + production)",
+    "verify-audio.py playback (fresh native consoles, dev + production + snare corruption + restored)",
+    "verify-audio.py regression (mobile trusted full song + keyboard + piano)",
+    "verify-audio.py piano (autoplay natural timers + stop)",
+    "audit-public-build.py"
+  ],
+  "notExecuted": [
+    "human listening",
+    "physical speaker measurement",
+    "real mobile device",
+    "trusted multitouch",
+    "real MIDI/microphone",
+    "new landscape/desktop full song runs",
+    "merge",
+    "deployment"
+  ],
+  "unchangedSinceBaseline": [
+    "src/js/drumEngine.js",
+    "src/js/pianoRoll.js",
+    "src/js/sheetMusic.js",
+    "src/main.js",
+    "src/css/main.css",
+    "package.json",
+    "package-lock.json",
+    "vite.config.js"
+  ],
+  "review": {
+    "externalReviews": 0,
+    "requests": 0,
+    "comments": 0,
+    "registeredChecks": 0
+  }
+}

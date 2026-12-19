@@ -1,0 +1,280 @@
+{
+  "decodes": [
+    {
+      "channels": 2,
+      "duration": 1.6633958333333334,
+      "length": 79843,
+      "nonzero": 151611,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.04573287071144792,
+      "sampleRate": 48000,
+      "type": "snare"
+    },
+    {
+      "channels": 2,
+      "duration": 0.47191666666666665,
+      "length": 22652,
+      "nonzero": 44855,
+      "ok": true,
+      "peak": 1.0002822875976562,
+      "rms": 0.14610596814305182,
+      "sampleRate": 48000,
+      "type": "kick"
+    },
+    {
+      "channels": 2,
+      "duration": 0.5649791666666667,
+      "length": 27119,
+      "nonzero": 51087,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.059830294243766284,
+      "sampleRate": 48000,
+      "type": "hihat"
+    },
+    {
+      "channels": 2,
+      "duration": 2.7422916666666666,
+      "length": 131630,
+      "nonzero": 255177,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.09390345057929342,
+      "sampleRate": 48000,
+      "type": "tom"
+    },
+    {
+      "channels": 2,
+      "duration": 11.502,
+      "length": 552096,
+      "nonzero": 1040457,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.03300866189133011,
+      "sampleRate": 48000,
+      "type": "crash"
+    }
+  ],
+  "errors": [],
+  "inputs": [
+    {
+      "at": 1813.9000000953674,
+      "pad": "crash",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 4317.60000038147,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 5665.900000095367,
+      "pad": "tom",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 6985.10000038147,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 8335.700000286102,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    }
+  ],
+  "permissions": [],
+  "responses": [
+    {
+      "length": 87344,
+      "request": "/oh-my-band/audio/drums/kick.wav",
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+      "signature": "524946462855010057415645666d742028000000feff020044ac000010b10200",
+      "status": 200,
+      "textPrefix": "RIFF(U\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000D�\u0000\u0000\u0010�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/kick.wav"
+    },
+    {
+      "length": 323468,
+      "request": "/oh-my-band/audio/drums/snare.wav",
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c",
+      "signature": "5249464684ef040057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF��\u0004\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/snare.wav"
+    },
+    {
+      "length": 112572,
+      "request": "/oh-my-band/audio/drums/hihat.wav",
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+      "signature": "52494646b4b7010057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF��\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/hihat.wav"
+    },
+    {
+      "length": 530616,
+      "request": "/oh-my-band/audio/drums/tom.wav",
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+      "signature": "52494646b018080057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF�\u0018\b\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/tom.wav"
+    },
+    {
+      "length": 2212480,
+      "request": "/oh-my-band/audio/drums/crash.wav",
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+      "signature": "5249464678c2210057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFFx�!\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/crash.wav"
+    }
+  ],
+  "sources": [
+    {
+      "at": 1814.2000002861023,
+      "buffer": {
+        "channels": 2,
+        "duration": 11.502,
+        "length": 552096,
+        "nonzero": 1040457,
+        "peak": 1,
+        "rms": 0.03300866189133011,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 8,
+      "outputPeak": 0.4150516986846924,
+      "pad": "crash",
+      "sampleType": "crash"
+    },
+    {
+      "at": 4317.700000286102,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 7,
+      "outputNonzeroFrames": 6,
+      "outputPeak": 0.739227294921875,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 5665.900000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 2.7422916666666666,
+        "length": 131630,
+        "nonzero": 255177,
+        "peak": 1,
+        "rms": 0.09390345057929342,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 9,
+      "outputPeak": 0.6890411376953125,
+      "pad": "tom",
+      "sampleType": "tom"
+    },
+    {
+      "at": 6985.200000286102,
+      "buffer": {
+        "channels": 2,
+        "duration": 1.6633958333333334,
+        "length": 79843,
+        "nonzero": 151611,
+        "peak": 1,
+        "rms": 0.04573287071144792,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 9,
+      "outputPeak": 0.382732629776001,
+      "pad": "snare",
+      "sampleType": "snare"
+    },
+    {
+      "at": 8335.800000190735,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 4,
+      "outputNonzeroFrames": 4,
+      "outputPeak": 0.9483261108398438,
+      "pad": "kick",
+      "sampleType": "kick"
+    }
+  ],
+  "startedAt": "2026-12-19T04:58:10.537Z",
+  "url": "http://127.0.0.1:5173/oh-my-band/",
+  "warnings": [],
+  "browserPageId": "f3f9f937-de05-4a81-b9dc-ccc9c4095981",
+  "fault": null,
+  "console": {
+    "entries": [
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [snare] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [kick] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [hihat] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [tom] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [crash] loaded successfully."
+      }
+    ],
+    "truncated": false
+  }
+}

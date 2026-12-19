@@ -1,0 +1,11 @@
+✔ a wrong pad cannot consume a chord; both correct pads score independently (2.794708ms)
+✔ retry clears score, combo, progress, judgments and old animation frames (0.386541ms)
+✔ tempo misses finish with an exact denominator and review measures (0.478292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 612.6445

@@ -1,0 +1,280 @@
+{
+  "decodes": [
+    {
+      "channels": 2,
+      "duration": 0.47191666666666665,
+      "length": 22652,
+      "nonzero": 44855,
+      "ok": true,
+      "peak": 1.0002822875976562,
+      "rms": 0.14610596814305182,
+      "sampleRate": 48000,
+      "type": "kick"
+    },
+    {
+      "message": "Unable to decode audio data",
+      "name": "EncodingError",
+      "ok": false,
+      "type": "snare"
+    },
+    {
+      "channels": 2,
+      "duration": 0.5649791666666667,
+      "length": 27119,
+      "nonzero": 51087,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.059830294243766284,
+      "sampleRate": 48000,
+      "type": "hihat"
+    },
+    {
+      "channels": 2,
+      "duration": 2.7422916666666666,
+      "length": 131630,
+      "nonzero": 255177,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.09390345057929342,
+      "sampleRate": 48000,
+      "type": "tom"
+    },
+    {
+      "channels": 2,
+      "duration": 11.502,
+      "length": 552096,
+      "nonzero": 1040457,
+      "ok": true,
+      "peak": 1,
+      "rms": 0.03300866189133011,
+      "sampleRate": 48000,
+      "type": "crash"
+    }
+  ],
+  "errors": [],
+  "inputs": [
+    {
+      "at": 2072.4000000953674,
+      "pad": "crash",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 4607.900000095367,
+      "pad": "hihat",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 5921.099999904633,
+      "pad": "tom",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 7251,
+      "pad": "snare",
+      "pointerType": "mouse",
+      "trusted": true
+    },
+    {
+      "at": 8574.5,
+      "pad": "kick",
+      "pointerType": "mouse",
+      "trusted": true
+    }
+  ],
+  "permissions": [],
+  "responses": [
+    {
+      "length": 87344,
+      "request": "/oh-my-band/audio/drums/kick.wav",
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+      "signature": "524946462855010057415645666d742028000000feff020044ac000010b10200",
+      "status": 200,
+      "textPrefix": "RIFF(U\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000D�\u0000\u0000\u0010�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/kick.wav"
+    },
+    {
+      "length": 112572,
+      "request": "/oh-my-band/audio/drums/hihat.wav",
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+      "signature": "52494646b4b7010057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF��\u0001\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/hihat.wav"
+    },
+    {
+      "length": 530616,
+      "request": "/oh-my-band/audio/drums/tom.wav",
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+      "signature": "52494646b018080057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFF�\u0018\b\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/tom.wav"
+    },
+    {
+      "length": 2212480,
+      "request": "/oh-my-band/audio/drums/crash.wav",
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+      "signature": "5249464678c2210057415645666d742028000000feff020080bb000000ee0200",
+      "status": 200,
+      "textPrefix": "RIFFx�!\u0000WAVEfmt (\u0000\u0000\u0000��\u0002\u0000��\u0000\u0000\u0000�\u0002\u0000\u0004\u0000\u0010\u0000\u0016\u0000\u0010\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0010\u0000�\u0000\u0000�\u00008�qFLLR�\u000f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "type": "audio/wav",
+      "url": "http://127.0.0.1:5173/oh-my-band/audio/drums/crash.wav"
+    },
+    {
+      "length": 22,
+      "request": "/oh-my-band/audio/drums/snare.wav",
+      "sha256": "51425d67a02f250954f32d41c8aaf4fb990e8c7e46242e13aba2a3822baf3b24",
+      "signature": "696e6a656374656420696e76616c696420617564696f",
+      "status": 200,
+      "textPrefix": "injected invalid audio",
+      "type": "audio/wav",
+      "url": ""
+    }
+  ],
+  "sources": [
+    {
+      "at": 2073.300000190735,
+      "buffer": {
+        "channels": 2,
+        "duration": 11.502,
+        "length": 552096,
+        "nonzero": 1040457,
+        "peak": 1,
+        "rms": 0.03300866189133011,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 8,
+      "outputNonzeroFrames": 8,
+      "outputPeak": 0.4150516986846924,
+      "pad": "crash",
+      "sampleType": "crash"
+    },
+    {
+      "at": 4608.400000095367,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.5649791666666667,
+        "length": 27119,
+        "nonzero": 51087,
+        "peak": 1,
+        "rms": 0.059830294243766284,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 5,
+      "outputNonzeroFrames": 4,
+      "outputPeak": 0.8321939706802368,
+      "pad": "hihat",
+      "sampleType": "hihat"
+    },
+    {
+      "at": 5921.199999809265,
+      "buffer": {
+        "channels": 2,
+        "duration": 2.7422916666666666,
+        "length": 131630,
+        "nonzero": 255177,
+        "peak": 1,
+        "rms": 0.09390345057929342,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 9,
+      "outputNonzeroFrames": 9,
+      "outputPeak": 0.6890411376953125,
+      "pad": "tom",
+      "sampleType": "tom"
+    },
+    {
+      "at": 7253.699999809265,
+      "buffer": {
+        "channels": 1,
+        "duration": 2,
+        "length": 96000,
+        "nonzero": 96000,
+        "peak": 0.9999986886978149,
+        "rms": 0.5790801131724129,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": false,
+      "measurements": 9,
+      "outputNonzeroFrames": 3,
+      "outputPeak": 0.9999514818191528,
+      "pad": "snare",
+      "sampleType": null
+    },
+    {
+      "at": 8574.599999904633,
+      "buffer": {
+        "channels": 2,
+        "duration": 0.47191666666666665,
+        "length": 22652,
+        "nonzero": 44855,
+        "peak": 1.0002822875976562,
+        "rms": 0.14610596814305182,
+        "sampleRate": 48000
+      },
+      "contextState": "running",
+      "destinationConnected": true,
+      "measurements": 4,
+      "outputNonzeroFrames": 4,
+      "outputPeak": 0.594753086566925,
+      "pad": "kick",
+      "sampleType": "kick"
+    }
+  ],
+  "startedAt": "2026-12-19T04:57:58.233Z",
+  "url": "http://127.0.0.1:5173/oh-my-band/",
+  "warnings": [
+    [
+      "Failed to load drum sample [snare]. Synthesizer fallback will be used.",
+      "EncodingError: Unable to decode audio data"
+    ]
+  ],
+  "browserPageId": "1f635d16-8230-4631-81d6-2982dc2cbcc5",
+  "fault": "snare",
+  "console": {
+    "entries": [
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [kick] loaded successfully."
+      },
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [snare]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [hihat] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [tom] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [crash] loaded successfully."
+      }
+    ],
+    "truncated": false
+  }
+}

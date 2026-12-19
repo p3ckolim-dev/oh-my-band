@@ -1,0 +1,6311 @@
+{
+  "method": "Orca trusted browser clicks, mouse pointer on mobile emulation",
+  "wrongPad": {
+    "beat": 1,
+    "combo": 0,
+    "modal": false,
+    "next": {
+      "beat": 1,
+      "color": "#00f0ff",
+      "id": 0,
+      "played": false,
+      "rating": null,
+      "type": "kick"
+    },
+    "played": "SNARE",
+    "playing": true,
+    "progress": 0,
+    "ratingText": "박자와 패드를 확인하세요",
+    "ratings": [],
+    "result": "",
+    "score": 0,
+    "target": "KICK + HIHAT"
+  },
+  "final": {
+    "beat": 16.501899999856953,
+    "combo": 45,
+    "modal": true,
+    "played": "KICK",
+    "playing": false,
+    "progress": 45,
+    "ratingText": "PERFECT",
+    "ratings": [
+      {
+        "id": 0,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 1,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 2,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 3,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 4,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 5,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 6,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 7,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 8,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 9,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 10,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 11,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 12,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 13,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 14,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 15,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 16,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 17,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 18,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 19,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 20,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 21,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 22,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 23,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 24,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 25,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 26,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 27,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 28,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 29,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 30,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 31,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 32,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 33,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 34,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 35,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 36,
+        "rating": "perfect",
+        "type": "kick"
+      },
+      {
+        "id": 37,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 38,
+        "rating": "perfect",
+        "type": "hihat"
+      },
+      {
+        "id": 39,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 40,
+        "rating": "perfect",
+        "type": "snare"
+      },
+      {
+        "id": 41,
+        "rating": "perfect",
+        "type": "tom"
+      },
+      {
+        "id": 42,
+        "rating": "perfect",
+        "type": "tom"
+      },
+      {
+        "id": 43,
+        "rating": "perfect",
+        "type": "crash"
+      },
+      {
+        "id": 44,
+        "rating": "perfect",
+        "type": "kick"
+      }
+    ],
+    "result": "👑\n연습 완료! 🎉\n\nComposer: Oh My Band\n\nS\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n100%\n진행도\n45 / 45\n연습 모드\n대기 연습 (Wait)\n\n점수 4500 · 최대 콤보 45 · 다시 볼 마디: 1. 대기 연습에서 빛나는 패드를 모두 쳐보세요.\n\n틀린 마디 확인 · 대기 모드로 재도전\n🔄 다시 연습\n🏠 로비로 이동",
+    "score": 4500,
+    "target": "곡 완료! 🎉"
+  },
+  "modalLayout": {
+    "scrollWidth": 349,
+    "width": 349
+  },
+  "inputLog": [
+    {
+      "at": 2344.300000190735,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 6674.400000095367,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 7910.5,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 9026.800000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 10591.900000095367,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 11711.900000095367,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 12862.199999809265,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 13977.400000095367,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 15109.900000095367,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 16225.599999904633,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 17345.5,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 18460.099999904633,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 19578.900000095367,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 20693.900000095367,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 21827.599999904633,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 22945.800000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 24045.300000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 25163.199999809265,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 26279.900000095367,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 27414.599999904633,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 28530.400000095367,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 29664.300000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 30780.300000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 31896.800000190735,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 33013.5,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 34131,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 35250,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 36365.800000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 37483.300000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 38604.300000190735,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 39716.699999809265,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 40833.300000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 41934.09999990463,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 43051.800000190735,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 44167.59999990463,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 45287.300000190735,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 46402.09999990463,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 47518.59999990463,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 48637.199999809265,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 49756.59999990463,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 50870.199999809265,
+      "pad": "hihat",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 51985.800000190735,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 53106.40000009537,
+      "pad": "snare",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 54219.199999809265,
+      "pad": "tom",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 55354.90000009537,
+      "pad": "tom",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 56474.09999990463,
+      "pad": "crash",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "at": 57587.199999809265,
+      "pad": "kick",
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "trusted": true,
+      "type": "pointerdown"
+    }
+  ],
+  "hitLog": [
+    {
+      "beat": -3,
+      "combo": 0,
+      "delta": 0,
+      "progress": 0,
+      "ratings": [],
+      "score": 0,
+      "type": "kick"
+    },
+    {
+      "beat": 1,
+      "combo": 0,
+      "delta": 0,
+      "progress": 0,
+      "ratings": [],
+      "score": 0,
+      "type": "snare"
+    },
+    {
+      "beat": 1,
+      "combo": 1,
+      "delta": 1,
+      "progress": 1,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 100,
+      "type": "kick"
+    },
+    {
+      "beat": 1,
+      "combo": 2,
+      "delta": 1,
+      "progress": 2,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 200,
+      "type": "hihat"
+    },
+    {
+      "beat": 1.5,
+      "combo": 3,
+      "delta": 1,
+      "progress": 3,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 300,
+      "type": "hihat"
+    },
+    {
+      "beat": 2,
+      "combo": 4,
+      "delta": 1,
+      "progress": 4,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 400,
+      "type": "snare"
+    },
+    {
+      "beat": 2,
+      "combo": 5,
+      "delta": 1,
+      "progress": 5,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 500,
+      "type": "hihat"
+    },
+    {
+      "beat": 2.5,
+      "combo": 6,
+      "delta": 1,
+      "progress": 6,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 600,
+      "type": "hihat"
+    },
+    {
+      "beat": 3,
+      "combo": 7,
+      "delta": 1,
+      "progress": 7,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 700,
+      "type": "kick"
+    },
+    {
+      "beat": 3,
+      "combo": 8,
+      "delta": 1,
+      "progress": 8,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 800,
+      "type": "hihat"
+    },
+    {
+      "beat": 3.5,
+      "combo": 9,
+      "delta": 1,
+      "progress": 9,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 900,
+      "type": "hihat"
+    },
+    {
+      "beat": 4,
+      "combo": 10,
+      "delta": 1,
+      "progress": 10,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 1000,
+      "type": "snare"
+    },
+    {
+      "beat": 4,
+      "combo": 11,
+      "delta": 1,
+      "progress": 11,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1100,
+      "type": "hihat"
+    },
+    {
+      "beat": 4.5,
+      "combo": 12,
+      "delta": 1,
+      "progress": 12,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1200,
+      "type": "hihat"
+    },
+    {
+      "beat": 5,
+      "combo": 13,
+      "delta": 1,
+      "progress": 13,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 1300,
+      "type": "kick"
+    },
+    {
+      "beat": 5,
+      "combo": 14,
+      "delta": 1,
+      "progress": 14,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1400,
+      "type": "hihat"
+    },
+    {
+      "beat": 5.5,
+      "combo": 15,
+      "delta": 1,
+      "progress": 15,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1500,
+      "type": "hihat"
+    },
+    {
+      "beat": 6,
+      "combo": 16,
+      "delta": 1,
+      "progress": 16,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 1600,
+      "type": "snare"
+    },
+    {
+      "beat": 6,
+      "combo": 17,
+      "delta": 1,
+      "progress": 17,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1700,
+      "type": "hihat"
+    },
+    {
+      "beat": 6.5,
+      "combo": 18,
+      "delta": 1,
+      "progress": 18,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 1800,
+      "type": "hihat"
+    },
+    {
+      "beat": 7,
+      "combo": 19,
+      "delta": 1,
+      "progress": 19,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 1900,
+      "type": "kick"
+    },
+    {
+      "beat": 7,
+      "combo": 20,
+      "delta": 1,
+      "progress": 20,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2000,
+      "type": "hihat"
+    },
+    {
+      "beat": 7.5,
+      "combo": 21,
+      "delta": 1,
+      "progress": 21,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2100,
+      "type": "hihat"
+    },
+    {
+      "beat": 8,
+      "combo": 22,
+      "delta": 1,
+      "progress": 22,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 2200,
+      "type": "snare"
+    },
+    {
+      "beat": 8,
+      "combo": 23,
+      "delta": 1,
+      "progress": 23,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2300,
+      "type": "hihat"
+    },
+    {
+      "beat": 8.5,
+      "combo": 24,
+      "delta": 1,
+      "progress": 24,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2400,
+      "type": "hihat"
+    },
+    {
+      "beat": 9,
+      "combo": 25,
+      "delta": 1,
+      "progress": 25,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 2500,
+      "type": "kick"
+    },
+    {
+      "beat": 9,
+      "combo": 26,
+      "delta": 1,
+      "progress": 26,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2600,
+      "type": "hihat"
+    },
+    {
+      "beat": 9.5,
+      "combo": 27,
+      "delta": 1,
+      "progress": 27,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2700,
+      "type": "hihat"
+    },
+    {
+      "beat": 10,
+      "combo": 28,
+      "delta": 1,
+      "progress": 28,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 2800,
+      "type": "snare"
+    },
+    {
+      "beat": 10,
+      "combo": 29,
+      "delta": 1,
+      "progress": 29,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 2900,
+      "type": "hihat"
+    },
+    {
+      "beat": 10.5,
+      "combo": 30,
+      "delta": 1,
+      "progress": 30,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3000,
+      "type": "hihat"
+    },
+    {
+      "beat": 11,
+      "combo": 31,
+      "delta": 1,
+      "progress": 31,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 3100,
+      "type": "kick"
+    },
+    {
+      "beat": 11,
+      "combo": 32,
+      "delta": 1,
+      "progress": 32,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3200,
+      "type": "hihat"
+    },
+    {
+      "beat": 11.5,
+      "combo": 33,
+      "delta": 1,
+      "progress": 33,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3300,
+      "type": "hihat"
+    },
+    {
+      "beat": 12,
+      "combo": 34,
+      "delta": 1,
+      "progress": 34,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 3400,
+      "type": "snare"
+    },
+    {
+      "beat": 12,
+      "combo": 35,
+      "delta": 1,
+      "progress": 35,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3500,
+      "type": "hihat"
+    },
+    {
+      "beat": 12.5,
+      "combo": 36,
+      "delta": 1,
+      "progress": 36,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3600,
+      "type": "hihat"
+    },
+    {
+      "beat": 13,
+      "combo": 37,
+      "delta": 1,
+      "progress": 37,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 3700,
+      "type": "kick"
+    },
+    {
+      "beat": 13,
+      "combo": 38,
+      "delta": 1,
+      "progress": 38,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3800,
+      "type": "hihat"
+    },
+    {
+      "beat": 13.5,
+      "combo": 39,
+      "delta": 1,
+      "progress": 39,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        }
+      ],
+      "score": 3900,
+      "type": "hihat"
+    },
+    {
+      "beat": 14,
+      "combo": 40,
+      "delta": 1,
+      "progress": 40,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 4000,
+      "type": "snare"
+    },
+    {
+      "beat": 14.5,
+      "combo": 41,
+      "delta": 1,
+      "progress": 41,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 40,
+          "rating": "perfect",
+          "type": "snare"
+        }
+      ],
+      "score": 4100,
+      "type": "snare"
+    },
+    {
+      "beat": 15,
+      "combo": 42,
+      "delta": 1,
+      "progress": 42,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 40,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 41,
+          "rating": "perfect",
+          "type": "tom"
+        }
+      ],
+      "score": 4200,
+      "type": "tom"
+    },
+    {
+      "beat": 15.5,
+      "combo": 43,
+      "delta": 1,
+      "progress": 43,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 40,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 41,
+          "rating": "perfect",
+          "type": "tom"
+        },
+        {
+          "id": 42,
+          "rating": "perfect",
+          "type": "tom"
+        }
+      ],
+      "score": 4300,
+      "type": "tom"
+    },
+    {
+      "beat": 16,
+      "combo": 44,
+      "delta": 1,
+      "progress": 44,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 40,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 41,
+          "rating": "perfect",
+          "type": "tom"
+        },
+        {
+          "id": 42,
+          "rating": "perfect",
+          "type": "tom"
+        },
+        {
+          "id": 43,
+          "rating": "perfect",
+          "type": "crash"
+        }
+      ],
+      "score": 4400,
+      "type": "crash"
+    },
+    {
+      "beat": 16,
+      "combo": 45,
+      "delta": 1,
+      "progress": 45,
+      "ratings": [
+        {
+          "id": 0,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 1,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 2,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 3,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 4,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 5,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 6,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 7,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 8,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 9,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 10,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 11,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 12,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 13,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 14,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 15,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 16,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 17,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 18,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 19,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 20,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 21,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 22,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 23,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 24,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 25,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 26,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 27,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 28,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 29,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 30,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 31,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 32,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 33,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 34,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 35,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 36,
+          "rating": "perfect",
+          "type": "kick"
+        },
+        {
+          "id": 37,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 38,
+          "rating": "perfect",
+          "type": "hihat"
+        },
+        {
+          "id": 39,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 40,
+          "rating": "perfect",
+          "type": "snare"
+        },
+        {
+          "id": 41,
+          "rating": "perfect",
+          "type": "tom"
+        },
+        {
+          "id": 42,
+          "rating": "perfect",
+          "type": "tom"
+        },
+        {
+          "id": 43,
+          "rating": "perfect",
+          "type": "crash"
+        },
+        {
+          "id": 44,
+          "rating": "perfect",
+          "type": "kick"
+        }
+      ],
+      "score": 4500,
+      "type": "kick"
+    }
+  ],
+  "retryReset": {
+    "beat": -3,
+    "combo": 0,
+    "modal": false,
+    "next": {
+      "beat": 1,
+      "color": "#00f0ff",
+      "id": 0,
+      "played": false,
+      "rating": null,
+      "type": "kick"
+    },
+    "played": "연주 대기",
+    "playing": false,
+    "progress": 0,
+    "ratingText": "",
+    "ratings": [],
+    "result": "👑\n연습 완료! 🎉\n\nComposer: Oh My Band\n\nS\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n100%\n진행도\n45 / 45\n연습 모드\n대기 연습 (Wait)\n\n점수 4500 · 최대 콤보 45 · 다시 볼 마디: 1. 대기 연습에서 빛나는 패드를 모두 쳐보세요.\n\n틀린 마디 확인 · 대기 모드로 재도전\n🔄 다시 연습\n🏠 로비로 이동",
+    "score": 0,
+    "target": "KICK + HIHAT"
+  }
+}
