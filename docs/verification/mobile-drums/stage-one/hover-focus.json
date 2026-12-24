@@ -1,0 +1,8 @@
+{
+  "hoverPreview": true,
+  "focusPreview": true,
+  "escape": {
+    "closed": true,
+    "focus": "play-help"
+  }
+}

@@ -37,6 +37,19 @@ export class PianoRoll {
       const keyEl = document.createElement("div");
       keyEl.classList.add("piano-key", isBlack ? "black" : "white");
       keyEl.dataset.note = note;
+      keyEl.setAttribute('role', 'button');
+      keyEl.setAttribute('aria-label', PianoRoll.getNoteName(note));
+      keyEl.tabIndex = 0;
+      keyEl.addEventListener('keydown', e => {
+        if (!['Enter', 'Space'].includes(e.code)) return;
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat) this.triggerNoteStart(note);
+      });
+      keyEl.addEventListener('keyup', e => {
+        if (!['Enter', 'Space'].includes(e.code)) return;
+        e.preventDefault(); e.stopPropagation(); this.triggerNoteEnd(note);
+      });
+      keyEl.addEventListener('blur', () => this.triggerNoteEnd(note));
       
       // Label only white C keys to keep it clean, and Middle C (C4)
       if (!isBlack) {
@@ -62,6 +75,7 @@ export class PianoRoll {
         this.triggerNoteStart(note);
       }, { passive: false });
       keyEl.addEventListener("touchend", () => this.triggerNoteEnd(note));
+      keyEl.addEventListener('touchcancel', () => this.triggerNoteEnd(note));
 
       this.container.appendChild(keyEl);
     }

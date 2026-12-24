@@ -1,0 +1,63 @@
+{
+  "keyboard": {
+    "audio": [
+      2883.3999996185303,
+      3252.0999994277954,
+      3655.5999994277954,
+      3988.5999994277954,
+      4356.39999961853
+    ],
+    "events": [
+      {
+        "at": 2539.5999994277954,
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 2883.199999809265,
+        "code": "KeyS",
+        "trusted": true,
+        "type": "keydown"
+      },
+      {
+        "at": 3252,
+        "code": "KeyD",
+        "trusted": true,
+        "type": "keydown"
+      },
+      {
+        "at": 3655.5,
+        "code": "KeyJ",
+        "trusted": true,
+        "type": "keydown"
+      },
+      {
+        "at": 3988.5999994277954,
+        "code": "KeyK",
+        "trusted": true,
+        "type": "keydown"
+      },
+      {
+        "at": 4356.299999237061,
+        "code": "Space",
+        "trusted": true,
+        "type": "keydown"
+      }
+    ],
+    "permissions": []
+  },
+  "burst": {
+    "method": "synthetic same-task burst 20 + chord 2, not physical touch",
+    "requested": 22,
+    "scheduled": 22
+  },
+  "piano": {
+    "before": "0 / 42",
+    "played": "C4",
+    "progress": "1 / 42",
+    "svg": true,
+    "metro": "⏸ 메트로놈 정지 (Space)",
+    "demo": "⏸ 자동 연주 정지"
+  },
+  "permissions": []
+}

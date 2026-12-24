@@ -1,0 +1,88 @@
+/* Astryx-inspired hierarchy with native controls; no component runtime required. */
+:root { --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body.piano-mode, body.drum-mode { background-image: none; background-color: #101114; }
+body.light-theme { background-color: #f6f7f9; }
+button, summary { font: inherit; }
+button { color: inherit; }
+button:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #78abff; outline-offset: 3px;
+}
+button:active { transform: translateY(1px); }
+header { padding: 0 20px; gap: 12px; }
+.logo-section { min-width: 0; }
+.logo-section h1 { font-size: 20px; flex-wrap: nowrap; }
+.logo-text { background: none; color: var(--text-primary); -webkit-text-fill-color: currentColor; font-size: 20px; white-space: nowrap; }
+.logo-icon { font-size: 20px; }
+#header-version { font-size: 10px; }
+.header-actions { gap: 8px; flex-shrink: 0; }
+.header-actions button { min-width: 44px; min-height: 44px; }
+.status-badge { max-width: 260px; }
+.help-trigger { border: 1px solid #667084; border-radius: 50%; background: transparent; cursor: pointer; }
+#play-help-tip { position: fixed; z-index: 1100; top: 4px; left: 12px; width: min(480px, calc(100vw - 188px)); height: 56px; overflow: auto; padding: 8px 12px; border: 1px solid #78abff; border-radius: 8px; background: #242832; color: #fff; font-size: 12px; line-height: 18px; text-align: left; }
+.instrument-selection-section { margin-bottom: 24px; }
+.selection-title-group { text-align: left; margin-bottom: 20px; }
+.selection-title-group h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 650; letter-spacing: -.04em; background: none; color: var(--text-primary); -webkit-text-fill-color: currentColor; }
+.selection-title-group p { font-size: 14px; margin-top: 8px; }
+.instrument-cards { flex-direction: row; gap: 12px; }
+.instrument-card { width: 50%; min-width: 0; min-height: 96px; padding: 20px; text-align: left; border-radius: 12px; background: #1c1f26; border: 1px solid #454b59; box-shadow: none; gap: 16px; transition: background-color .15s; }
+.instrument-card.active, .instrument-card:hover { border-color: #78abff; box-shadow: none; transform: none; background: #23334d; }
+.instrument-card.piano-card.active, .instrument-card.drum-card.active { border-color: #78abff; box-shadow: none; }
+.instrument-card .active-badge { border: 0; color: #bdd5ff; background: transparent; }
+.instrument-card:not(.active) .active-badge { visibility: hidden; }
+.instrument-card .card-glow { display: none; }
+.instrument-card .card-icon { font-size: 32px; }
+.instrument-card h3 { font-size: 20px; margin-bottom: 4px; }
+.instrument-card p { font-size: 13px; line-height: 1.4; }
+.active-badge { position: static; font-size: 11px; padding: 4px 8px; color: #bdd5ff; border: 0; background: transparent; white-space: nowrap; }
+.lobby-dashboard-grid { display: flex; flex-direction: column; gap: 16px; }
+.glass-card { box-shadow: none; backdrop-filter: none; transition: none; }
+.songs-card { background: transparent; border: 0; padding: 0; }
+.songs-list { max-height: none; gap: 8px; overflow: visible; }
+.song-item { width: 100%; min-height: 80px; padding: 16px; text-align: left; border: 1px solid #454b59; border-radius: 10px; background: #1c1f26; box-shadow: none; }
+.song-item:hover { transform: none; box-shadow: none !important; }
+.song-info { min-width: 0; }
+.song-title { font-size: 16px; overflow-wrap: anywhere; }
+.song-meta { flex-wrap: wrap; font-size: 12px; }
+.song-item .play-btn { width: auto; height: auto; padding: 10px 16px; border-radius: 24px; flex-shrink: 0; font-size: 14px; background: #bad3ff; color: #112340; border: 0; box-shadow: none; }
+summary { cursor: pointer; min-height: 44px; padding: 12px 0; font-weight: 600; }
+.control-card { padding: 0 16px; }
+.control-card > .panel-title { display: none; }
+.custom-song-box { padding-top: 0; border-top: 0; }
+.custom-song-box .panel-title { display: none; }
+#sample-status { font-size: 12px; line-height: 1.4; padding: 8px 12px; border-left: 3px solid #78abff; margin-bottom: 8px; }
+#retry-samples { min-height: 44px; padding: 6px 12px; background: #23334d; border: 1px solid #78abff; border-radius: 8px; }
+.selector-option { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.feedback-bar { border-color: #454b59; box-shadow: none; }
+.target-note-label { text-shadow: none; }
+.drum-kit-card .panel-title, .drum-canvas-card .panel-title { font-size: 13px !important; }
+.drum-canvas-card .panel-title > span + span, .piano-roll-card .panel-title > span + span { display: none; }
+body.light-theme .instrument-card, body.light-theme .song-item { background: #fff; border-color: #a0a9b8; color: #182130; }
+body.light-theme .instrument-card.active { background: #dceaff; border-color: #2463be; }
+@media (max-width: 900px) {
+  .container { padding: 84px 16px 24px; }
+  header { padding: 0 12px; }
+  .logo-section h1 { gap: 6px; }
+  .logo-icon, #header-version { display: none; }
+  .logo-text { font-size: 17px; }
+  .status-badge { display: none !important; }
+  .instrument-card { padding: 14px 10px; min-height: 96px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .instrument-card .card-icon { display: none; }
+  .instrument-card h3 { font-size: 20px; }
+  .instrument-card p { font-size: 12px; }
+  .active-badge { padding: 0; }
+  .instrument-selection-section { margin-bottom: 20px; }
+  .selection-title-group h2 { font-size: 25px; }
+  .song-item { padding: 12px; }
+  .song-item .play-btn { padding: 10px 12px; }
+  #header-song-title { display: none !important; }
+  body.drum-mode.practice-active .container { padding-top: 72px; }
+  body.drum-mode.practice-active #sample-status { margin-bottom: 4px; padding: 4px 8px; }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  body.drum-mode.practice-active #sample-status { font-size: 11px; padding: 2px 8px; }
+  body.drum-mode .practice-view { gap: 6px; }
+  body.drum-mode .practice-control-bar { padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,42 @@
+$ npm run build
+
+> oh-my-band@0.0.0 build
+> vite build
+
+vite v8.0.14 building client environment for production...
+
+transforming...✓ 167 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  35.18 kB │ gzip:   9.82 kB
+dist/assets/index-Ddx5zWm9.css   44.98 kB │ gzip:   9.18 kB
+dist/assets/index-D4XIP-rp.js   575.26 kB │ gzip: 166.01 kB
+
+✓ built in 118ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+exit=0
+
+$ node --test src/js/drumEngine.test.js
+✔ a wrong pad cannot consume a chord; both correct pads score independently (1.58625ms)
+✔ retry clears score, combo, progress, judgments and old animation frames (0.260791ms)
+✔ tempo misses finish with an exact denominator and review measures (0.324792ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.678458
+exit=0
+
+$ python3 docs/verification/mobile-drums/audit-public-build.py
+PASS: exact production file allowlist, all sample hashes, base paths, privacy patterns
+exit=0
+
+$ git diff --check
+exit=0

@@ -56,6 +56,10 @@ export class DrumAudio {
 
     await Promise.all(promises);
     this.loaded = true;
+    const missing = Object.keys(SAMPLE_URLS).filter(key => !this.buffers[key]);
+    document.dispatchEvent(new CustomEvent('drum-samples-state', { detail: missing.length
+      ? `음원 준비 실패: ${missing.join(', ')}. 기본 대체음 사용 중. 음원을 다시 준비해 주세요.`
+      : '드럼 음원 준비 완료 · 화면 패드와 키보드로 연주하세요.' }));
   }
 
   resume() {

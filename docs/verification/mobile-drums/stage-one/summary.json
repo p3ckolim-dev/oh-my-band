@@ -1,0 +1,102 @@
+{
+  "before": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 5124.599999427795,
+      "firstBufferStartMs": 5125.599999427795,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.3,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 1016.9,
+      "longTasks": 3,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4642.5,
+      "firstBufferStartMs": 4643,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.5,
+      "frameMedianMs": 550.2,
+      "frameP95Ms": 1017,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4002.199999809265,
+      "firstBufferStartMs": 4002.4000005722046,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 32.5,
+      "frameP95Ms": 1016.9,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    }
+  ],
+  "after": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4796.400000572205,
+      "firstBufferStartMs": 4796.800000190735,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 1000.3,
+      "frameP95Ms": 1016.9,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 5517.299999237061,
+      "firstBufferStartMs": 5517.699999809265,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 50,
+      "frameP95Ms": 1016.4,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4214.800000190735,
+      "firstBufferStartMs": 4215.099999427795,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 1017,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    }
+  ]
+}

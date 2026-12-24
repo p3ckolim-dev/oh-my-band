@@ -2,14 +2,14 @@
   "passed": true,
   "files": [
     {
-      "path": "assets/index-BCcIKChN.js",
-      "bytes": 569662,
-      "sha256": "d608b696d7f97a3ebd82915d4533cdb080f910eb9a43f8578d0032d8180dc1f7"
+      "path": "assets/index-Ddx5zWm9.css",
+      "bytes": 44987,
+      "sha256": "c259d395d9ef60add91ecf1290359e7b0b267e99c7039c5b85fa603f902c06b4"
     },
     {
-      "path": "assets/index-BQ3Dzaop.css",
-      "bytes": 39940,
-      "sha256": "58aace1802a7d85495e0ff1a0697e613c8b1566c5016d65eac8d08ae582a280d"
+      "path": "assets/index-r4DpWK7-.js",
+      "bytes": 575316,
+      "sha256": "a3eaba40f8e04e4335f9ca11812e5eb51b83d67408f24df36bd1ce6c2c409e29"
     },
     {
       "path": "audio/drums/ATTRIBUTION.md",
@@ -63,13 +63,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 35000,
-      "sha256": "1a577c570ad3629f86332a9eacf2d440d0cc07bd19cb95371d44772c8739291a"
+      "bytes": 35186,
+      "sha256": "d777758ed876c535350e0365f0e21f04d830b2b8da216ac8338a2cd4e40dcb57"
     }
   ],
   "scannedEvidenceFiles": [
-    "dist/assets/index-BCcIKChN.js",
-    "dist/assets/index-BQ3Dzaop.css",
+    "dist/assets/index-Ddx5zWm9.css",
+    "dist/assets/index-r4DpWK7-.js",
     "dist/audio/drums/ATTRIBUTION.md",
     "dist/audio/drums/LICENSE.txt",
     "dist/audio/drums/crash.wav",

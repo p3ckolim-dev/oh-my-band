@@ -5,9 +5,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Oh My Band 🥁🎹</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
     <div class="container">
@@ -25,17 +22,17 @@
         </div>
         
         <!-- 우측 액션 영역: 실시간 상태, 테마 토글, 전체화면 -->
-        <div class="header-actions">
+        <div class="header-actions"><button type="button" class="help-trigger" id="play-help" aria-label="연주 방법 도움말" aria-controls="play-help-tip" aria-describedby="play-help-tip" aria-expanded="false">?</button><div id="play-help-tip" role="tooltip" hidden>화면 건반·패드로 연주하세요. 드럼은 시작 후 빛나는 패드를 모두 치면 다음 박자로 넘어갑니다.</div>
           <div id="mic-status-badge" class="status-badge">
             <div id="status-dot" class="status-dot"></div>
-            <span id="status-text">입력 대기 중</span>
+            <span id="status-text" role="status">화면 건반으로 바로 연주</span>
           </div>
           
-          <button id="btn-theme-toggle" class="btn-header-action" title="테마 변경">
+          <button id="btn-theme-toggle" class="btn-header-action" title="테마 변경" aria-label="테마 변경">
             <span class="theme-toggle-icon">🌙</span>
           </button>
           
-          <button id="btn-header-fullscreen" class="btn-header-action" title="전체화면">
+          <button id="btn-header-fullscreen" class="btn-header-action" title="전체화면" aria-label="전체화면">
             <span class="fullscreen-icon">🖥️</span>
           </button>
         </div>
@@ -48,30 +45,30 @@
         <!-- 악기 선택 섹션 -->
         <div class="instrument-selection-section">
           <div class="selection-title-group">
-            <h2>나만의 스마트 밴드 음악실 🥁🎹</h2>
-            <p>연습하고 싶은 악기를 선택해보세요. 맞춤형 곡 리스트와 실시간 판정 엔진이 준비됩니다.</p>
+            <h2>오늘은 어떤 악기를 연주할까요?</h2>
+            <p>악기를 고르고, 곡을 눌러 시작하세요.</p>
           </div>
           
-          <div class="instrument-cards">
-            <div class="instrument-card piano-card active" data-instrument="piano">
+          <div class="instrument-cards" role="group" aria-label="악기 선택">
+            <button type="button" class="instrument-card piano-card active" data-instrument="piano">
               <div class="card-glow"></div>
               <div class="card-icon">🎹</div>
               <div class="card-details">
-                <h3>클래식 피아노 연습</h3>
-                <p>마이크의 음역 감지 기술 및 MIDI 인터페이스를 통하여, 오선지 악보와 피아노 건반 가이드를 보며 연습합니다.</p>
+                <h3>피아노</h3>
+                <p>화면 건반 · 악보 따라 연주</p>
               </div>
-              <div class="active-badge">ACTIVE</div>
-            </div>
+              <div class="active-badge">선택됨</div>
+            </button>
             
-            <div class="instrument-card drum-card" data-instrument="drum">
+            <button type="button" class="instrument-card drum-card" data-instrument="drum">
               <div class="card-glow"></div>
               <div class="card-icon">🥁</div>
               <div class="card-details">
-                <h3>리얼 5레인 드럼게임</h3>
-                <p>가상의 3D 드럼 세트를 클릭하거나 단축키로 타격하며, 가로로 흐르는 노트를 박자에 맞춰 클리어하는 흥미진진한 리듬 트레이닝을 경험합니다.</p>
+                <h3>드럼</h3>
+                <p>화면 패드 · 키보드로 연주</p>
               </div>
-              <div class="active-badge">ACTIVE</div>
-            </div>
+              <div class="active-badge">선택됨</div>
+            </button>
           </div>
         </div>
 
@@ -90,7 +87,7 @@
             </div>
 
             <!-- 커스텀 악보 입력 창 -->
-            <div class="custom-song-box">
+            <details class="custom-song-box"><summary>내 악보 추가</summary>
               <div class="panel-title" style="font-size: 14px; margin-top: 12px;">
                 <span>나만의 ABC 악보 추가</span>
               </div>
@@ -98,11 +95,11 @@
               <button id="btn-load-custom" class="btn btn-secondary">
                 ⚡ 커스텀 곡 로드 및 연주
               </button>
-            </div>
+            </details>
           </div>
 
           <!-- 오른쪽: 설정 및 오디오 비주얼라이저 -->
-          <div class="glass-card control-card">
+          <details class="glass-card control-card"><summary>연습 설정 · 입력 장치 (선택)</summary>
             <div class="panel-title">연습 설정</div>
             
             <!-- 연습 모드 선택 -->
@@ -183,10 +180,11 @@
               </div>
             </div>
 
-          </div>
+          </details>
         </div>
       </div>
 
+      <div id="sample-status" role="status" hidden><span></span> <button type="button" id="retry-samples" hidden>음원 다시 준비</button></div>
       <!-- 2. PRACTICE VIEW: 악보 및 실제 연습 화면 -->
       <div id="practice-view" class="practice-view">
         
@@ -346,7 +344,7 @@
     </div>
 
     <!-- 연주 완료 결과 글래스모피즘 모달 -->
-    <div id="result-modal" class="modal-overlay hidden">
+    <div id="result-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="연주 결과">
       <div class="glass-card modal-content">
         <div class="modal-header">
           <span class="modal-crown">👑</span>
