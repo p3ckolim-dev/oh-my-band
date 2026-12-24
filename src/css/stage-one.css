@@ -2,7 +2,7 @@
 :root { --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 body.piano-mode, body.drum-mode { background-image: none; background-color: #101114; }
 body.light-theme { background-color: #f6f7f9; }
-button, summary { font: inherit; }
+button, summary { font: inherit; touch-action: manipulation; }
 button { color: inherit; }
 button:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid #78abff; outline-offset: 3px;

@@ -73,6 +73,29 @@ export class DrumAudio {
     }
   }
 
+  // The existing metronome tone/envelope, now scheduled against the audio clock.
+  playMetronomeTick(when, isStrong) {
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.frequency.setValueAtTime(isStrong ? 1000 : 700, when);
+    gain.gain.setValueAtTime(.08, when);
+    gain.gain.exponentialRampToValueAtTime(.001, when + .05);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    this.metronomeNodes ??= new Set();
+    this.metronomeNodes.add(osc);
+    osc.onended = () => { this.metronomeNodes.delete(osc); osc.disconnect(); gain.disconnect(); };
+    osc.start(when);
+    osc.stop(when + .06);
+  }
+
+  cancelMetronome() {
+    for (const osc of this.metronomeNodes ?? []) {
+      try { osc.stop(); } catch { /* Already ended. */ }
+    }
+    this.metronomeNodes?.clear();
+  }
+
   play(type) {
     this.init();
     this.resume();

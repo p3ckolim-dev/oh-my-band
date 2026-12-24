@@ -6,12 +6,9 @@ import { PianoRoll } from './js/pianoRoll.js';
 import { AudioDetector } from './js/audioDetector.js';
 import { MidiInterface } from './js/midiInterface.js';
 import { AudioVisualizer } from './js/visualizer.js';
-import { SheetMusicController } from './js/sheetMusic.js';
 
 // Oh My Band Imports
 import { DRUM_SONGS } from './js/drumSongs.js';
-import { DrumAudio } from './js/drumAudio.js';
-import { DrumEngine } from './js/drumEngine.js';
 import { initInfoTip } from './js/infoTip.js';
 
 class App {
@@ -23,7 +20,7 @@ class App {
     
     // Oh My Band properties
     this.currentInstrument = "piano"; // "piano" or "drum"
-    this.drumAudio = new DrumAudio();
+    this.drumAudio = null;
     this.drumEngine = null;
     
     // Components
@@ -75,23 +72,6 @@ class App {
     this.visualizer = new AudioVisualizer("mic-visualizer");
     this.visualizer.setGlowColor("mic"); // Default mic glow (orange)
 
-    // Setup Sheet music controller with callbacks
-    this.sheetController = new SheetMusicController("sheet-music-container", {
-      onTargetChanged: (targetNote) => this.handleTargetNoteChanged(targetNote),
-      onStatsChanged: (acc, progStr, progPercent) => this.handleStatsChanged(acc, progStr, progPercent),
-      onSongFinished: (stats) => this.handleSongFinished(stats),
-      onMetronomeTick: (tick) => this.handleMetronomeTick(tick),
-      onDemoPlayNote: (midi, durationMs) => this.handleDemoPlayNote(midi, durationMs)
-    });
-    
-    // Setup Drum engine with callbacks
-    this.drumEngine = new DrumEngine("drum-canvas", this.drumAudio, {
-      onTargetChanged: (targetNote) => this.handleTargetNoteChanged(targetNote),
-      onStatsChanged: (acc, progStr, progPercent) => this.handleStatsChanged(acc, progStr, progPercent),
-      onSongFinished: (stats) => this.handleSongFinished(stats),
-      onMetronomeTick: (tick) => this.handleMetronomeTick(tick)
-    });
-    
     // MIDI device updates
     this.midiInterface = new MidiInterface(
       (note, vel) => this.handleMidiNoteOn(note, vel),
@@ -347,7 +327,7 @@ class App {
       const bpm = e.target.value;
       this.bpmVal.textContent = `${bpm} BPM`;
       if (this.sheetController) this.sheetController.setBPM(bpm);
-      if (this.drumEngine) this.drumEngine.bpm = Number(bpm);
+      if (this.drumEngine) this.drumEngine.setBPM(Number(bpm));
     });
 
     // Audio Metronome Sound Toggle
@@ -355,6 +335,7 @@ class App {
       this.isMetronomeSoundOn = !this.isMetronomeSoundOn;
       if (this.sheetController) this.sheetController.setMetronomeSound(this.isMetronomeSoundOn);
       if (this.drumEngine) this.drumEngine.isMetronomeSoundOn = this.isMetronomeSoundOn;
+      if (!this.isMetronomeSoundOn) this.drumAudio?.cancelMetronome();
       this.btnMetronomeSoundToggle.textContent = this.isMetronomeSoundOn ? "🔊" : "🔇";
       this.btnMetronomeSoundToggle.className = this.isMetronomeSoundOn ? "btn-icon-toggle" : "btn-icon-toggle muted";
     });
@@ -828,8 +809,8 @@ class App {
     }
 
     // Stop microphone, metronome, and playbacks immediately to prevent background sound/processing
-    this.sheetController.stopMetronome();
-    this.sheetController.stopDemoPlay();
+    this.sheetController?.stopMetronome();
+    this.sheetController?.stopDemoPlay();
     this.stopMicrophone();
     this.pianoRoll.clearTargets();
 
@@ -924,34 +905,6 @@ class App {
       this.metroLight.classList.remove("tick");
     }, 150);
 
-    // If in drum mode and metronome sound is enabled, play synthesized tick sound
-    if (this.currentInstrument === "drum" && this.isMetronomeSoundOn) {
-      try {
-        const audioCtx = this.drumAudio.ctx;
-        if (audioCtx) {
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-          const osc = audioCtx.createOscillator();
-          const gainNode = audioCtx.createGain();
-          
-          // Triplets/shuffle beats will have fractions, we round index to check strong beat
-          const isStrong = (Math.round(tickIndex) % 4 === 0);
-          osc.frequency.setValueAtTime(isStrong ? 1000 : 700, audioCtx.currentTime);
-          
-          gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-          
-          osc.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-          
-          osc.start(audioCtx.currentTime);
-          osc.stop(audioCtx.currentTime + 0.06);
-        }
-      } catch (err) {
-        console.warn("Failed to play metronome audio tick:", err);
-      }
-    }
   }
 
   // --- Practice Session Transitions ---
@@ -1018,14 +971,66 @@ class App {
     }
   }
 
-  prepareDrums() {
+  ensureInstrument(instrument) {
+    if (instrument === 'piano') {
+      this.pianoModule ??= import('./js/sheetMusic.js').then(({ SheetMusicController }) => {
+        this.sheetController = new SheetMusicController('sheet-music-container', {
+          onTargetChanged: target => this.handleTargetNoteChanged(target),
+          onStatsChanged: (...args) => this.handleStatsChanged(...args),
+          onSongFinished: stats => this.handleSongFinished(stats),
+          onMetronomeTick: tick => this.handleMetronomeTick(tick),
+          onDemoPlayNote: (...args) => this.handleDemoPlayNote(...args)
+        });
+      }).catch(error => { this.pianoModule = null; throw error; });
+      return this.pianoModule;
+    }
+    this.drumModule ??= Promise.all([import('./js/drumAudio.js'), import('./js/drumEngine.js')])
+      .then(([{ DrumAudio }, { DrumEngine }]) => {
+        this.drumAudio = new DrumAudio();
+        this.drumEngine = new DrumEngine('drum-canvas', this.drumAudio, {
+          onTargetChanged: target => this.handleTargetNoteChanged(target),
+          onStatsChanged: (...args) => this.handleStatsChanged(...args),
+          onSongFinished: stats => this.handleSongFinished(stats),
+          onMetronomeTick: tick => this.handleMetronomeTick(tick)
+        });
+      }).catch(error => { this.drumModule = null; throw error; });
+    return this.drumModule;
+  }
+
+  async prepareDrums() {
     const status = document.getElementById('sample-status');
     status.hidden = false;
     status.querySelector('span').textContent = '드럼 준비 중…';
-    this.drumAudio.preloadSamples();
+    try {
+      await this.ensureInstrument('drum');
+      if (this.currentInstrument === 'drum') await this.drumAudio.preloadSamples();
+    } catch (error) {
+      if (this.currentInstrument !== 'drum') return;
+      status.querySelector('span').textContent = '드럼 준비 실패. 다시 준비해 주세요.';
+      document.getElementById('retry-samples').hidden = false;
+      console.warn('Drum module preparation failed', error);
+    }
   }
  
-  startPractice(song) {
+  async startPractice(song) {
+    const request = this.practiceRequest = (this.practiceRequest ?? 0) + 1;
+    const instrument = this.currentInstrument;
+    const status = document.getElementById('sample-status');
+    if (instrument === 'piano' && !this.sheetController) {
+      status.hidden = false;
+      status.querySelector('span').textContent = '악보 준비 중…';
+    }
+    try {
+      await this.ensureInstrument(instrument);
+    } catch (error) {
+      if (request !== this.practiceRequest) return;
+      status.hidden = false;
+      status.querySelector('span').textContent = '악기 준비 실패. 곡을 다시 선택해 주세요.';
+      console.warn('Instrument module preparation failed', error);
+      return;
+    }
+    if (request !== this.practiceRequest || instrument !== this.currentInstrument) return;
+    if (instrument === 'piano') status.hidden = true;
     this.help?.close();
     this.currentSong = song;
     
@@ -1097,6 +1102,7 @@ class App {
   }
 
   stopPractice() {
+    this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     this.help?.close();
     this.releaseInputs();
     if (this.sheetController) {

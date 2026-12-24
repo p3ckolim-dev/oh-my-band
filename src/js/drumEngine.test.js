@@ -97,3 +97,23 @@ test('a corrected wait-mode mistake retains review measures at 100 percent', () 
     assert.deepEqual(result().mistakeMeasures, wrong ? [1] : []);
   }
 });
+
+test('audio clock advances and schedules existing ticks without a render frame', () => {
+  const scheduled = [];
+  const audio = { ctx: { currentTime: 0 }, resume: noop, play: noop,
+    playMetronomeTick: (when, strong) => scheduled.push({ when, strong }),
+    cancelMetronome: noop };
+  const engine = new DrumEngine('canvas', audio, {});
+  engine.loadSong(DRUM_SONGS[0], 'tempo', 90, true);
+  engine.start();
+  const renderFrame = engine.frameId;
+  audio.ctx.currentTime = .6;
+  engine.syncClock();
+  engine.scheduleMetronome();
+  assert.ok(Math.abs(engine.currentBeat - (-2.1)) < 1e-9);
+  assert.equal(engine.frameId, renderFrame);
+  assert.ok(Math.abs(scheduled.at(-1).when - 2 / 3) < 1e-9);
+  engine.pause();
+  assert.equal(engine.logicTimer, null);
+  assert.equal(frames.has(renderFrame), false);
+});

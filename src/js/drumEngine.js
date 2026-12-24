@@ -109,7 +109,8 @@ export class DrumEngine {
   start() {
     if (this.isPlaying) return;
     this.isPlaying = true;
-    this.lastTime = performance.now();
+    this.lastTime = this.clockNow();
+    this.lastScheduledBeat = Math.ceil(this.currentBeat) - 1;
     this.drumAudio.resume();
     
     // Update Play Button State
@@ -119,6 +120,7 @@ export class DrumEngine {
       btnPlay.className = "btn btn-primary btn-play active";
     }
 
+    this.clockLoop();
     this.gameLoop();
   }
 
@@ -136,15 +138,50 @@ export class DrumEngine {
 
   gameLoop() {
     if (!this.isPlaying) return;
-    
-    const now = performance.now();
-    const dt = (now - this.lastTime) / 1000; // seconds elapsed
-    this.lastTime = now;
-    
-    this.update(dt);
     this.draw();
     
     if (this.isPlaying) this.frameId = requestAnimationFrame(() => this.gameLoop());
+  }
+
+  clockNow() {
+    return this.drumAudio.ctx ? this.drumAudio.ctx.currentTime : performance.now() / 1000;
+  }
+
+  syncClock() {
+    if (!this.isPlaying) return;
+    const now = this.clockNow();
+    const dt = Math.max(0, now - this.lastTime);
+    this.lastTime = now;
+    this.update(dt);
+  }
+
+  clockLoop() {
+    if (!this.isPlaying) return;
+    this.syncClock();
+    this.scheduleMetronome();
+    if (this.isPlaying) this.logicTimer = setTimeout(() => this.clockLoop(), 25);
+  }
+
+  scheduleMetronome() {
+    if (!this.isPlaying || !this.drumAudio.ctx || !this.isMetronomeSoundOn) return;
+    const rate = this.bpm / 60;
+    const next = this.notesList.find(note => !note.played);
+    const ceiling = this.practiceMode === 'wait' && next ? next.beat : this.song.maxBeat;
+    const horizon = Math.min(ceiling, this.currentBeat + rate * .1);
+    // Skip overdue beats after a throttled timer; never emit a catch-up burst.
+    let beat = Math.max(this.lastScheduledBeat + 1, Math.ceil(this.currentBeat - .02));
+    while (beat <= horizon && beat < this.song.maxBeat) {
+      const when = this.drumAudio.ctx.currentTime + Math.max(0, (beat - this.currentBeat) / rate);
+      this.drumAudio.playMetronomeTick(when, beat % 4 === 0);
+      this.lastScheduledBeat = beat++;
+    }
+  }
+
+  setBPM(bpm) {
+    this.syncClock();
+    this.bpm = bpm;
+    this.drumAudio.cancelMetronome?.();
+    this.lastScheduledBeat = Math.floor(this.currentBeat);
   }
 
   update(dt) {
@@ -211,6 +248,7 @@ export class DrumEngine {
 
   // Handle a user hit event (keyboard, mouse or MIDI)
   hit(type) {
+    this.syncClock();
     if (!this.isPlaying || !this.song) {
       // Play sound even if not playing for sandbox feeling
       this.drumAudio.play(type);
@@ -462,6 +500,9 @@ export class DrumEngine {
 
   stop() {
     this.isPlaying = false;
+    clearTimeout(this.logicTimer);
+    this.logicTimer = null;
+    this.drumAudio.cancelMetronome?.();
     cancelAnimationFrame(this.frameId);
     this.frameId = null;
   }
