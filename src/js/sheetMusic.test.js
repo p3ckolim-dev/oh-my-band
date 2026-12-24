@@ -85,6 +85,52 @@ test('tempo starts at time zero and restarts without carrying microphone history
   }
 });
 
+test('same-pitch microphone echo after a direct key is ignored before scoring or mistakes', () => {
+  for (const mode of ['wait', 'tempo']) for (const same of [true, false]) for (const gap of [80, 279, 280, 320]) {
+    const { c, at, nextWindow } = setup(mode, same), marks = [];
+    c.markNoteElement = result => marks.push(result);
+    at(1000); c.checkPlayedNote(A, 'direct');
+    if (mode === 'tempo') nextWindow();
+    const attempts = c.notesPlayed;
+    at(1000 + gap); const result = c.checkPlayedNote(A, 'mic');
+    if (gap < 280) {
+      assert.equal(result, null); assert.equal(c.notesPlayed, attempts);
+      assert.equal(c.correctNotesPlayed, 1); assert.deepEqual(marks, ['correct']);
+    } else {
+      assert.equal(result.isMatch, same);
+      assert.equal(c.notesPlayed, mode === 'wait' ? 2 : attempts);
+    }
+  }
+});
+
+test('echo history survives another direct pitch and also covers wrong or unscored sounds', () => {
+  const { c, at } = setup('wait', false); c.notes = [{ midi: A }, { midi: B }, { midi: WRONG }];
+  at(1000); c.checkPlayedNote(A, 'direct'); at(1100); c.checkPlayedNote(B, 'direct');
+  at(1279); assert.equal(c.checkPlayedNote(A, 'mic'), null);
+  assert.equal(c.notesPlayed, 2); assert.equal(c.accuracy, 100);
+  const wrong = setup('wait', false); wrong.c.notes = [{ midi: B }, { midi: B }];
+  wrong.at(1000); wrong.c.checkPlayedNote(A, 'direct');
+  wrong.at(1080); assert.equal(wrong.c.checkPlayedNote(A, 'mic'), null);
+  assert.equal(wrong.c.notesPlayed, 1); assert.equal(wrong.c.accuracy, 0);
+  const tempo = setup('tempo'); tempo.at(1000); tempo.c.checkPlayedNote(A, 'direct');
+  tempo.at(1100); assert.equal(tempo.c.checkPlayedNote(A, 'direct'), null);
+  tempo.nextWindow(); tempo.at(1379); assert.equal(tempo.c.checkPlayedNote(A, 'mic'), null);
+  assert.equal(tempo.c.correctNotesPlayed, 1);
+});
+
+test('echo gate leaves different mic pitches, discrete inputs and restart independent', () => {
+  const { c, at } = setup('wait', false);
+  at(0); c.checkPlayedNote(A, 'direct'); at(80); assert.equal(c.checkPlayedNote(B, 'mic').isMatch, true);
+  for (const source of ['direct', 'midi']) {
+    const r = setup(); r.at(1000); r.c.checkPlayedNote(A, 'mic');
+    r.at(1080); assert.equal(r.c.checkPlayedNote(A, source).isMatch, true);
+  }
+  const r = setup(); r.at(1000); r.c.checkPlayedNote(A, 'direct');
+  r.at(1080); assert.equal(r.c.checkPlayedNote(A, 'direct').isMatch, true);
+  r.c.render(''); r.c.notes = [{ midi: A }, { midi: B }];
+  r.at(1100); assert.equal(r.c.checkPlayedNote(A, 'mic').isMatch, true);
+});
+
 function metronomeRig(cost = 0, frames = true) {
   let now = 0, serial = 0;
   const jobs = new Map(), requests = [];

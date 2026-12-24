@@ -48,6 +48,7 @@ export class SheetMusicController {
   }
 
   resetInputHistory() {
+    this.directInputTimes = new Map();
     this.lastCorrectNoteTime = -Infinity;
     this.lastMicInputTime = -Infinity;
     this.lastMicNote = null;
@@ -224,13 +225,17 @@ export class SheetMusicController {
 
   // Core Practice Judgment Hook
   checkPlayedNote(midiNote, source = 'mic') {
+    const now = performance.now();
+    // Screen input starts a sound even when judgment is wrong or already filled.
+    // Keep every pitch so another direct key cannot replace its echo protection.
+    if (source === 'direct') this.directInputTimes.set(midiNote, now);
+    if (source === 'mic' && now - (this.directInputTimes.get(midiNote) ?? -Infinity) < 280) return null;
     if (this.isDemoPlaying) return null; // Ignore external inputs during automated play
     if (this.notes.length === 0 || this.currentIndex >= this.notes.length) return null;
 
     const target = this.notes[this.currentIndex];
     if (this.mode !== 'wait' && !(this.mode === 'tempo' && this.isTempoPlaying)) return null;
     if (this.mode === 'tempo' && this.noteWindowPlayed && midiNote === target.midi) return null;
-    const now = performance.now();
     if (source === 'mic') {
       // Detector emissions are signals, not discrete presses. Keep the noise gate
       // source-local and reject duplicates before they affect attempts/accuracy.
