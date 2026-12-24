@@ -157,6 +157,15 @@ body.light-theme #result-modal .modal-content { background: #fff; }
   body.drum-mode .practice-control-bar { flex-wrap: nowrap; padding: 8px; }
   body.drum-mode .practice-action-group { width: auto; flex-shrink: 0; }
   .drum-stats { margin-bottom: 8px; }
+  header .logo-section { flex: 1; min-width: 0; }
+  header .logo-section h1 { min-width: 0; overflow: hidden; }
+  #header-mode-badge { display: none !important; }
+  body.practice-active #header-song-title { max-width: 140px; }
+  body.piano-mode.practice-active .practice-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'side-control' 'main-play' 'instrument';
+  }
+  .piano-roll-card, .sheet-music-card { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 900px) and (max-height: 500px) {
   .container { padding-top: 72px; }
