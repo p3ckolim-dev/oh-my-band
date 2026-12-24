@@ -40,13 +40,20 @@ export class SheetMusicController {
     // Playback Cursor
     this.cursorEl = null;
     
-    // Cooldown window to prevent double-triggering / skipping notes
-    this.lastCorrectNoteTime = 0;
+    this.resetInputHistory();
+  }
+
+  resetInputHistory() {
+    this.lastCorrectNoteTime = -Infinity;
+    this.lastMicInputTime = -Infinity;
+    this.lastMicNote = null;
+    this.noteWindowPlayed = false;
   }
 
   setMode(mode) {
     this.mode = mode;
     this.stopMetronome();
+    this.resetInputHistory();
   }
 
   setBPM(bpm) {
@@ -68,6 +75,7 @@ export class SheetMusicController {
     this.notesPlayed = 0;
     this.correctNotesPlayed = 0;
     this.accuracy = 100;
+    this.resetInputHistory();
 
     this.cursorEl = document.getElementById("playback-cursor");
     if (this.cursorEl) {
@@ -211,21 +219,28 @@ export class SheetMusicController {
   }
 
   // Core Practice Judgment Hook
-  checkPlayedNote(midiNote) {
+  checkPlayedNote(midiNote, source = 'mic') {
     if (this.isDemoPlaying) return null; // Ignore external inputs during automated play
     if (this.notes.length === 0 || this.currentIndex >= this.notes.length) return null;
 
     const target = this.notes[this.currentIndex];
+    if (this.mode !== 'wait' && !(this.mode === 'tempo' && this.isTempoPlaying)) return null;
+    if (this.mode === 'tempo' && this.noteWindowPlayed && midiNote === target.midi) return null;
+    const now = performance.now();
+    if (source === 'mic') {
+      // Detector emissions are signals, not discrete presses. Keep the noise gate
+      // source-local and reject duplicates before they affect attempts/accuracy.
+      if (midiNote === this.lastMicNote && now - this.lastMicInputTime < 280) return null;
+      if (midiNote === target.midi && now - this.lastCorrectNoteTime < 280) return null;
+      this.lastMicNote = midiNote;
+      this.lastMicInputTime = now;
+    }
     
     if (this.mode === "wait") {
       this.notesPlayed++;
       
       if (midiNote === target.midi) {
-        const now = performance.now();
-        if (now - this.lastCorrectNoteTime < 280) {
-          return null; // Ignore rapid double-triggers from mic harmonics/noise
-        }
-        this.lastCorrectNoteTime = now;
+        if (source === 'mic') this.lastCorrectNoteTime = now;
         
         this.correctNotesPlayed++;
         this.markNoteElement("correct");
@@ -255,12 +270,8 @@ export class SheetMusicController {
     } 
     else if (this.mode === "tempo" && this.isTempoPlaying) {
       if (midiNote === target.midi) {
-        const now = performance.now();
-        if (now - this.lastCorrectNoteTime < 280) {
-          return null; // Ignore rapid double-triggers
-        }
         if (!this.noteWindowPlayed) {
-          this.lastCorrectNoteTime = now;
+          if (source === 'mic') this.lastCorrectNoteTime = now;
           this.noteWindowPlayed = true;
           this.correctNotesPlayed++;
           this.markNoteElement("correct");
@@ -420,6 +431,7 @@ export class SheetMusicController {
       this.accuracy = Math.round((this.correctNotesPlayed / this.notesPlayed) * 100);
     } else {
       this.accuracy = 100;
+      this.resetInputHistory();
     }
 
     const progressStr = `${this.currentIndex} / ${this.notes.length}`;
@@ -581,6 +593,7 @@ export class SheetMusicController {
     this.stopDemoPlay();
     
     this.isDemoPlaying = true;
+    this.resetInputHistory();
     this.currentIndex = 0;
     this.notesPlayed = 0;
     this.correctNotesPlayed = 0;

@@ -593,7 +593,7 @@ class App {
     
     if (!this.audioDetector) {
       this.audioDetector = new AudioDetector(
-        (note) => this.handlePlayedNote(note),
+        (note) => this.handlePlayedNote(note, 'mic'),
         (rms) => this.handleVolumeChanged(rms)
       );
     }
@@ -684,13 +684,13 @@ class App {
     }
   }
 
-  handlePlayedNote(noteNumber) {
+  handlePlayedNote(noteNumber, source = 'direct') {
     if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
         !this.changelogModal.classList.contains('hidden')) return;
     if (!this.practiceView.classList.contains("active")) return;
     
     this.playedNoteName.textContent = PianoRoll.getNoteName(noteNumber);
-    const result = this.sheetController.checkPlayedNote(noteNumber);
+    const result = this.sheetController.checkPlayedNote(noteNumber, source);
     
     if (result) {
       const { isMatch } = result;
@@ -726,7 +726,7 @@ class App {
       }
     } else {
       this.pianoRoll.playSynthSound(noteNumber);
-      this.handlePlayedNote(noteNumber);
+      this.handlePlayedNote(noteNumber, 'midi');
     }
   }
 
