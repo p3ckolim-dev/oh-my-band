@@ -211,7 +211,8 @@ body.piano-mode .sheet-music-outer { display: flex !important; flex-direction: c
 body.piano-mode .sheet-music-boundary-hud { position: static; flex: 0 0 24px; gap: 12px; }
 body.piano-mode .boundary-badge { padding: 3px 10px; box-shadow: none; backdrop-filter: none; }
 body.piano-mode .boundary-progress-container { top: 26px; height: 3px; }
-body.piano-mode .sheet-music-card { flex: 1; min-height: 0; height: auto; padding: 8px; overflow: auto; }
+body.piano-mode .sheet-music-card { flex: 1; min-height: 0; height: auto; padding: 8px; overflow: auto; justify-content: flex-start; }
+body.piano-mode #sheet-music-container, body.piano-mode .sheet-music-header { flex-shrink: 0; }
 body.piano-mode .sheet-music-header { margin: 0 0 4px; padding: 0; border: 0; text-align: left; }
 body.piano-mode .sheet-music-header h3 { display: none; }
 body.piano-mode .sheet-music-header span { font-size: 11px; }
