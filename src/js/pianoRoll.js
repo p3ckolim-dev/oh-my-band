@@ -12,6 +12,7 @@ export class PianoRoll {
     this.onKeyTriggered = onKeyTriggered; // Callback when a virtual key is clicked/held
     this.audioCtx = null;
     this.activeOscillators = {}; // Keep track of playing virtual notes
+    this.mousePress = null;
     
     this.initKeyboard();
   }
@@ -65,10 +66,16 @@ export class PianoRoll {
       // Set up click & touch events to play synth sounds
       keyEl.addEventListener("mousedown", (e) => {
         e.preventDefault();
+        this.releaseMousePress();
+        const press = { note, sound: null };
+        this.mousePress = press;
         this.triggerNoteStart(note);
+        press.sound = this.activeOscillators[note];
       });
-      keyEl.addEventListener("mouseup", () => this.triggerNoteEnd(note));
-      keyEl.addEventListener("mouseleave", () => this.triggerNoteEnd(note));
+      keyEl.addEventListener("mouseup", () => this.releaseMousePress());
+      keyEl.addEventListener("mouseleave", () => {
+        if (this.mousePress?.note === note) this.releaseMousePress();
+      });
       
       keyEl.addEventListener("touchstart", (e) => {
         e.preventDefault();
@@ -78,6 +85,15 @@ export class PianoRoll {
       keyEl.addEventListener('touchcancel', () => this.triggerNoteEnd(note));
 
       this.container.appendChild(keyEl);
+    }
+  }
+
+  releaseMousePress() {
+    const press = this.mousePress;
+    this.mousePress = null;
+    // A key under the pointer after scrolling may belong to a different input.
+    if (press && this.activeOscillators[press.note] === press.sound) {
+      this.triggerNoteEnd(press.note);
     }
   }
 
@@ -203,6 +219,7 @@ export class PianoRoll {
   }
 
   stopAll() {
+    this.mousePress = null;
     // Stop all oscillators
     for (const note in this.activeOscillators) {
       this.stopSynthSound(Number(note));
