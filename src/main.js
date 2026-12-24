@@ -59,12 +59,6 @@ class App {
     this.instrumentTabs.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
     document.getElementById('retry-samples').addEventListener('click', () => this.prepareDrums());
-    document.addEventListener('drum-samples-state', e => {
-      const status = document.getElementById('sample-status');
-      status.hidden = this.currentInstrument !== 'drum';
-      status.querySelector('span').textContent = e.detail;
-      document.getElementById('retry-samples').hidden = !e.detail.includes('실패');
-    });
     this.loadPresetSongsList();
     
     // Pre-initialize non-audio modules
@@ -293,10 +287,9 @@ class App {
 
     // Logo click goes back to lobby (home)
     if (this.logoHomeTrigger) {
-      this.logoHomeTrigger.addEventListener("click", () => {
-        if (this.practiceView.classList.contains("active")) {
-          this.stopPractice();
-        }
+      this.logoHomeTrigger.addEventListener("click", (e) => {
+        if (e.target.closest('#header-version')) return;
+        this.stopPractice();
       });
     }
 
@@ -394,44 +387,40 @@ class App {
     });
 
     // Result Modal buttons
-    this.btnModalRetry.addEventListener("click", () => {
-      this.resultModal.classList.add("hidden");
+    this.btnModalRetry.addEventListener("click", async () => {
+      this.closeModal(this.resultModal);
       if (this.currentSong) {
-        this.startPractice(this.currentSong);
-        this.restoreModalFocus(this.btnPlayPauseTempo);
+        if (await this.startPractice(this.currentSong)) this.restoreModalFocus(this.btnPlayPauseTempo);
       }
     });
 
     this.btnModalLobby.addEventListener("click", () => {
-      this.resultModal.classList.add("hidden");
+      this.closeModal(this.resultModal);
       this.stopPractice();
       this.restoreModalFocus(this.songsListContainer.querySelector('.song-item'));
     });
-    document.getElementById("btn-modal-wait-retry").addEventListener("click", () => {
+    document.getElementById("btn-modal-wait-retry").addEventListener("click", async () => {
       this.practiceMode = "wait";
       this.modeSelector.querySelectorAll(".selector-option").forEach(el => {
         el.classList.toggle("active", el.dataset.mode === "wait");
       });
       this.updateModeDescription();
-      this.resultModal.classList.add("hidden");
-      this.startPractice(this.currentSong);
-      this.restoreModalFocus(this.btnPlayPauseTempo);
+      this.closeModal(this.resultModal);
+      if (await this.startPractice(this.currentSong)) this.restoreModalFocus(this.btnPlayPauseTempo);
     });
 
     // Changelog Modal Toggle
     if (this.headerVersion) {
       this.headerVersion.addEventListener("click", () => {
         if (this.changelogModal) {
-          this.help?.close();
-          this.releaseInputs();
-          this.changelogModal.classList.remove("hidden");
+          this.openModal(this.changelogModal);
         }
       });
     }
 
     if (this.btnChangelogClose) {
       this.btnChangelogClose.addEventListener("click", () => {
-        this.changelogModal.classList.add("hidden");
+        this.closeModal(this.changelogModal);
         this.restoreModalFocus(this.headerVersion);
       });
     }
@@ -439,7 +428,8 @@ class App {
     if (this.changelogModal) {
       this.changelogModal.addEventListener("click", (e) => {
         if (e.target === this.changelogModal) {
-          this.changelogModal.classList.add("hidden");
+          this.closeModal(this.changelogModal);
+          this.restoreModalFocus(this.headerVersion);
         }
       });
     }
@@ -895,8 +885,7 @@ class App {
     this.modalPracticeMode.textContent = isDemo ? "자동 연주 (Demo)" : modeText;
 
     // Open Modal Overlay
-    this.resultModal.classList.remove("hidden");
-    this.btnModalRetry.focus({ preventScroll: true });
+    this.openModal(this.resultModal);
   }
 
   handleMetronomeTick(tickIndex) {
@@ -918,8 +907,33 @@ class App {
   }
 
   restoreModalFocus(control) {
-    // Wait for the modal observer to clear inert on the destination view.
-    setTimeout(() => control?.focus({ preventScroll: true }), 0);
+    if (!this.topModal() && control?.isConnected && !control.closest('[inert]')) {
+      control.focus({ preventScroll: true });
+    }
+  }
+
+  topModal() {
+    return [this.changelogModal, this.resultModal].find(modal => !modal.classList.contains('hidden'));
+  }
+
+  updateModalInert() {
+    const open = !!this.topModal();
+    for (const element of [this.practiceView, this.lobbyView, this.headerElement, document.getElementById('sample-status')]) {
+      element.inert = open;
+    }
+  }
+
+  openModal(modal) {
+    this.help?.close();
+    this.releaseInputs();
+    modal.classList.remove('hidden');
+    this.updateModalInert();
+    modal.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+  }
+
+  closeModal(modal) {
+    modal.classList.add('hidden');
+    this.updateModalInert();
   }
 
   initAccessibleControls() {
@@ -943,25 +957,7 @@ class App {
     this.changelogModal.setAttribute('aria-modal', 'true');
     this.changelogModal.setAttribute('aria-label', '업데이트 기록');
     for (const modal of [this.resultModal, this.changelogModal]) {
-      new MutationObserver(() => {
-        const open = !modal.classList.contains('hidden');
-        this.practiceView.inert = open;
-        this.lobbyView.inert = open;
-        this.headerElement.inert = open;
-        if (open) {
-          this.releaseInputs();
-          // Finish the initiating pointer's default focus action before moving focus.
-          setTimeout(() => {
-            if (!modal.classList.contains('hidden')) modal.querySelector('button:not([hidden])')?.focus();
-          }, 0);
-        }
-      }).observe(modal, { attributes: true, attributeFilter: ['class'] });
       modal.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          if (modal === this.resultModal) this.btnModalLobby.click();
-          else { this.btnChangelogClose.click(); this.headerVersion.focus(); }
-        }
         if (e.key !== 'Tab') return;
         const buttons = [...modal.querySelectorAll('button')].filter(b => !b.hidden && b.getClientRects().length);
         const first = buttons[0], last = buttons.at(-1);
@@ -969,6 +965,15 @@ class App {
         if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       });
     }
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const modal = this.topModal();
+      if (!modal) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (modal === this.resultModal) this.btnModalLobby.click();
+      else this.btnChangelogClose.click();
+    });
   }
 
   ensureInstrument(instrument) {
@@ -998,14 +1003,20 @@ class App {
   }
 
   async prepareDrums() {
+    const request = this.preparationRequest = (this.preparationRequest ?? 0) + 1;
+    this.sampleStatusEnabled = true;
     const status = document.getElementById('sample-status');
     status.hidden = false;
     status.querySelector('span').textContent = '드럼 준비 중…';
     try {
       await this.ensureInstrument('drum');
-      if (this.currentInstrument === 'drum') await this.drumAudio.preloadSamples();
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum') return;
+      const detail = await this.drumAudio.preloadSamples();
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum' || !detail) return;
+      status.querySelector('span').textContent = detail;
+      document.getElementById('retry-samples').hidden = !detail.includes('실패');
     } catch (error) {
-      if (this.currentInstrument !== 'drum') return;
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum') return;
       status.querySelector('span').textContent = '드럼 준비 실패. 다시 준비해 주세요.';
       document.getElementById('retry-samples').hidden = false;
       console.warn('Drum module preparation failed', error);
@@ -1035,6 +1046,15 @@ class App {
     this.currentSong = song;
     
     if (this.currentInstrument === "drum") {
+      if (!this.sampleStatusEnabled) {
+        if (this.drumAudio.loaded) {
+          this.sampleStatusEnabled = true;
+          status.hidden = false;
+          const detail = this.drumAudio.preparationStatus();
+          status.querySelector('span').textContent = detail;
+          document.getElementById('retry-samples').hidden = !detail.includes('실패');
+        } else this.prepareDrums();
+      }
       this.showScreenDrumStatus();
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
@@ -1099,10 +1119,19 @@ class App {
       this.sheetController.render(song.abc);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
+    return true;
   }
 
   stopPractice() {
     this.practiceRequest = (this.practiceRequest ?? 0) + 1;
+    this.preparationRequest = (this.preparationRequest ?? 0) + 1;
+    this.sampleStatusEnabled = false;
+    const status = document.getElementById('sample-status');
+    status.hidden = true;
+    status.querySelector('span').textContent = '';
+    document.getElementById('retry-samples').hidden = true;
+    this.currentSong = null;
+    this.practiceSongTitle.textContent = '';
     this.help?.close();
     this.releaseInputs();
     if (this.sheetController) {
