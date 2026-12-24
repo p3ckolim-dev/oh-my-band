@@ -213,7 +213,7 @@ class App {
       
       // Update text on play button dynamically
       if (!this.sheetController?.isMetronomePlaying) {
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
       }
     });
 
@@ -740,6 +740,7 @@ class App {
   // --- Sheet Music callbacks ---
 
   handleTargetNoteChanged(targetNote) {
+    document.getElementById('target-note-caption').textContent = this.currentInstrument === 'drum' ? '다음 타격' : '다음 음';
     if (this.currentInstrument === "drum") {
       document.querySelectorAll(".drum-pad").forEach(pad => {
         pad.classList.toggle("target", !!targetNote?.types?.includes(pad.dataset.drum));
@@ -794,7 +795,7 @@ class App {
       this.btnDemoAutoplay.style.color = "var(--accent-cyan)";
       this.btnDemoAutoplay.style.borderColor = "var(--accent-cyan)";
     } else {
-      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연주 시작" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연주 시작" : "▶ 연습 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
     }
 
@@ -1105,7 +1106,7 @@ class App {
       if (this.btnDemoAutoplay) this.btnDemoAutoplay.style.display = "inline-block";
 
       // Set play buttons text appropriately
-      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
 
       // Update Centered Sheet Music Header
@@ -1202,14 +1203,14 @@ class App {
       
       if (this.sheetController.isMetronomePlaying) {
         this.sheetController.stopMetronome();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
         this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
         // Lazy init AudioContext inside virtual keyboard to avoid browser blocking
         this.pianoRoll.lazyInitAudio();
         
         this.sheetController.startMetronome();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "⏸ 메트로놈 정지 (Space)" : "⏸ 연습 정지 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "⏸ 메트로놈 정지" : "⏸ 연습 정지";
         this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     }

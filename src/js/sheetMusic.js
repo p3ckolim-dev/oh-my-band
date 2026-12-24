@@ -78,15 +78,19 @@ export class SheetMusicController {
     let staffWidth = 800; // Fallback width
     if (container) {
       // Set the staff width to match the interior client space of the container (minus standard margins)
-      staffWidth = Math.max(container.clientWidth - 48, 800);
+      staffWidth = Math.max(container.clientWidth - 24, 240);
     }
 
-    this.visualObj = abcjs.renderAbc(this.containerId, this.abcString, {
+    // The app already shows the title and credit; avoid reserving invisible SVG headings.
+    const scoreABC = this.abcString.replace(/^[TC]:.*$/gm, '');
+    this.visualObj = abcjs.renderAbc(this.containerId, scoreABC, {
       responsive: "resize", // Stretch and scale beautifully matching the parent card's width
       add_classes: true,
-      scale: 1.25, // Rich, crisp legibility scale for perfect reading distance
-      paddingright: 40, // Elegant 40px right margin for classical breathing room
-      paddingleft: 40,  // Elegant 40px left margin for classical breathing room
+      scale: 1,
+      paddingtop: 8,
+      paddingbottom: 8,
+      paddingright: 12,
+      paddingleft: 12,
       staffwidth: staffWidth,
       stretchlast: 1, // Stretch last line to match the full width of preceding staff lines
       wrap: {
@@ -111,21 +115,17 @@ export class SheetMusicController {
   parseNotes() {
     this.notes = [];
     if (!this.visualObj || this.visualObj.length === 0) {
-      console.log("parseNotes: visualObj is empty!");
       return;
     }
     
     const tune = this.visualObj[0];
-    console.log("parseNotes: tune=", tune);
     const lines = tune.lines || [];
-    console.log("parseNotes: lines count=", lines.length);
     
     const offsetMap = [0, 2, 4, 5, 7, 9, 11]; // C, D, E, F, G, A, B
     
     for (const line of lines) {
       const staffs = line.staff || line.staffs || [];
       const staffsArray = Array.isArray(staffs) ? staffs : [staffs];
-      console.log("parseNotes: staffsArray count=", staffsArray.length);
       
       for (const staff of staffsArray) {
         // Parse key signature accidentals for this staff
@@ -143,19 +143,15 @@ export class SheetMusicController {
         }
         
         const voices = staff.voices || [];
-        console.log("parseNotes: voices count=", voices.length);
         for (const voice of voices) {
           if (!Array.isArray(voice)) {
-            console.log("parseNotes: voice is not an array:", voice);
             continue;
           }
           
           for (const el of voice) {
             if (el.el_type === "note") {
-              console.log("parseNotes: found note el=", el);
               if (el.pitches && el.pitches.length > 0) {
                 const pitchObj = el.pitches[0];
-                console.log("parseNotes: pitchObj=", pitchObj);
                 
                 if (pitchObj.pitch !== undefined) {
                   const p = pitchObj.pitch;
@@ -196,7 +192,6 @@ export class SheetMusicController {
                   }
 
                   const midiVal = baseMidi + accidentalOffset;
-                  console.log("parseNotes: pushing note with calculated midi=", midiVal);
                   
                   this.notes.push({
                     midi: midiVal,
@@ -205,17 +200,14 @@ export class SheetMusicController {
                     element: el
                   });
                 } else {
-                  console.log("parseNotes: pitchObj does not have pitch!");
                 }
               } else {
-                console.log("parseNotes: note el has no pitches or pitches.length == 0!");
               }
             }
           }
         }
       }
     }
-    console.log("parseNotes final: parsed notes count=", this.notes.length);
   }
 
   // Core Practice Judgment Hook
@@ -300,11 +292,14 @@ export class SheetMusicController {
         svgNote.classList.add("abcjs-target");
         
         // Auto scroll to active note
-        svgNote.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center"
-        });
+        const scoreViewport = svgNote.closest('.sheet-music-card');
+        if (scoreViewport) {
+          const noteBox = svgNote.getBoundingClientRect();
+          const viewBox = scoreViewport.getBoundingClientRect();
+          if (noteBox.top < viewBox.top + 30 || noteBox.bottom > viewBox.bottom - 24) {
+            scoreViewport.scrollTop += noteBox.top - viewBox.top - 36;
+          }
+        }
 
         // Update Playback Cursor position
         if (!this.cursorEl) {

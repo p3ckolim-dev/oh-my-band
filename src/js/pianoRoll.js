@@ -127,6 +127,9 @@ export class PianoRoll {
     const keyEl = this.container.querySelector(`.piano-key[data-note="${note}"]`);
     if (keyEl) {
       keyEl.classList.add("target");
+      // Keep the next key in the instrument viewport without moving the document.
+      this.container.scrollLeft = Math.max(0,
+        keyEl.offsetLeft - this.container.clientWidth / 2 + keyEl.offsetWidth / 2);
     }
   }
 
