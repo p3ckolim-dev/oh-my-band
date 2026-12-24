@@ -19,7 +19,7 @@ export function initInfoTip(releaseInput) {
     tip.textContent = document.body.classList.contains('drum-mode')
       ? (touch ? '시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.'
         : 'Enter: 시작·정지. S/D/J/K/Space: 하이햇/스네어/탐/크래시/킥.')
-      : (touch ? '주황색 건반을 탭하세요. 다른 음역은 건반을 옆으로 밀어보세요.' : '건반에서 Enter/Space: 연주. Space: 메트로놈.');
+      : (touch ? '주황색 건반을 누르세요. 화면 밖의 다음 음은 자동으로 보여요.' : '건반에서 Enter/Space: 연주. Space: 메트로놈.');
     tip.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
   };
