@@ -94,6 +94,9 @@ body.light-theme .instrument-card.active { background: #dceaff; border-color: #2
 .instrument-card:hover .card-icon { transform: none; }
 .logo-icon { display: none; }
 .logo-section .logo-text { color: var(--text-primary); }
+.logo-section .logo-icon { display: none !important; }
+.logo-section .logo-text { -webkit-text-fill-color: var(--text-primary) !important; }
+header:has(#play-help-tip:not([hidden])) .logo-section { visibility: hidden; }
 .lobby-view .song-item:hover { border-color: #78abff; }
 .theme-toggle-icon, .fullscreen-icon { font-size: 0; }
 .theme-toggle-icon::after { content: '☾'; font-size: 24px; }
