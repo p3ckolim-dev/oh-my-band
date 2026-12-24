@@ -7,10 +7,12 @@ spec=importlib.util.spec_from_file_location('v',Path(__file__).with_name('verify
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 p,label=sys.argv[1:3]
 v.OUT=Path(__file__).parent/'stage-one'
+if len(sys.argv)>3:v.OUT/='revision'
 js=lambda e:v.js(p,e)
 c=lambda s:v.click(p,s)
 v.cli(p,'viewport','--width','1280','--height','800')
 v.cli(p,'reload');v.cli(p,'scroll','--direction','up','--amount','10000');c('.drum-card');c('.song-item:first-child')
+v.cli(p,'wait','--selector','.pad-kick');v.cli(p,'wait','--text','드럼 준비 완료')
 js('''(() => {window.__control={events:[],audio:[],permissions:[]};
  for(const type of ['pointerdown','keydown'])document.addEventListener(type,e=>__control.events.push({type,code:e.code,pad:e.target.closest('.drum-pad')?.dataset.drum,trusted:e.isTrusted,at:performance.now()}),true);
  const orig=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){__control.audio.push(performance.now());return orig.apply(this,a)};

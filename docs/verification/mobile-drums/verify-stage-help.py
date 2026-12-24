@@ -6,14 +6,17 @@ import sys
 spec=importlib.util.spec_from_file_location('v',Path(__file__).with_name('verify-browser.py'))
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 p=sys.argv[1];v.OUT=Path(__file__).parent/'stage-one'
+if len(sys.argv)>2:v.OUT/='revision'
 js=lambda e:v.js(p,e)
 c=lambda s:v.click(p,s)
 out=[]
 for w,h in [(390,844),(844,390),(1280,800)]:
     v.cli(p,'viewport','--width',str(w),'--height',str(h),*(['--mobile'] if w!=1280 else []))
     v.cli(p,'reload');v.cli(p,'scroll','--direction','up','--amount','10000')
+    v.cli(p,'wait','--selector','.song-item')
     v.shot(p,f'after-lobby-{w}x{h}')
     c('.drum-card');c('.song-item:first-child')
+    v.cli(p,'wait','--selector','.pad-kick');v.cli(p,'wait','--text','드럼 준비 완료')
     js('''(() => {window.__scheduled=0;const orig=AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start=function(...a){__scheduled++;return orig.apply(this,a)};return true})()''')
     c('#play-help')

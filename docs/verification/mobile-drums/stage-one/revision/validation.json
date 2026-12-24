@@ -1,0 +1,22 @@
+{
+  "productSHA": "9d0143bd20be076018137e259a990fd55c19076c",
+  "selfVerificationOnly": true,
+  "cleanTrustedCompletions": 3,
+  "wrongThen100PercentCompletion": 1,
+  "naturalMissResult": 1,
+  "modalNaturalMissTrials": 2,
+  "reviewRetryWaitMode": "대기 연습",
+  "firstSong844Visible": true,
+  "primaryRetryVisibleAtAllSizes": true,
+  "pianoWidthsMatchViewports": true,
+  "actualHTTPResponseReversalScenarios": 2,
+  "helpSizes": 3,
+  "engineTests": 5,
+  "automaticModalEntryAndReturn": "unconfirmed; independent comparison pending",
+  "bodyEscapeClosed": false,
+  "afterTabEscapeClosed": true,
+  "physicalTouchToAcousticLatency": null,
+  "foregroundFPS": null,
+  "audioOutputDrift": null,
+  "partialPlayPauseSizes": 3
+}

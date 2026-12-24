@@ -1,18 +1,21 @@
-$ npm run build
+$ npm run build -- --outDir <reproduction-build> --emptyOutDir
 
 > oh-my-band@0.0.0 build
-> vite build
+> vite build --outDir <reproduction-build> --emptyOutDir
 
 vite v8.0.14 building client environment for production...
 
-transforming...✓ 167 modules transformed.
+transforming...✓ 168 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                  35.18 kB │ gzip:   9.82 kB
-dist/assets/index-Ddx5zWm9.css   44.98 kB │ gzip:   9.18 kB
-dist/assets/index-r4DpWK7-.js   575.31 kB │ gzip: 166.02 kB
+../../../../../..<reproduction-build>/index.html                      35.51 kB │ gzip:  10.01 kB
+../../../../../..<reproduction-build>/assets/index-B1bGbnrm.css       50.66 kB │ gzip:  10.06 kB
+../../../../../..<reproduction-build>/assets/drumAudio-B24BKtrv.js     4.74 kB │ gzip:   1.50 kB
+../../../../../..<reproduction-build>/assets/drumEngine-FHckXJKr.js    9.18 kB │ gzip:   2.93 kB
+../../../../../..<reproduction-build>/assets/index-BuRtHiZd.js        52.24 kB │ gzip:  13.62 kB
+../../../../../..<reproduction-build>/assets/sheetMusic-CRf7ePzh.js  513.69 kB │ gzip: 150.55 kB
 
-✓ built in 179ms
+✓ built in 188ms
 [plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
@@ -21,19 +24,26 @@ dist/assets/index-r4DpWK7-.js   575.31 kB │ gzip: 166.02 kB
 exit=0
 
 $ node --test src/js/drumEngine.test.js
-✔ a wrong pad cannot consume a chord; both correct pads score independently (5.336417ms)
-✔ retry clears score, combo, progress, judgments and old animation frames (0.536125ms)
-✔ tempo misses finish with an exact denominator and review measures (0.868959ms)
-ℹ tests 3
+✔ a wrong pad cannot consume a chord; both correct pads score independently (5.265958ms)
+✔ retry clears score, combo, progress, judgments and old animation frames (0.796917ms)
+✔ tempo misses finish with an exact denominator and review measures (0.911958ms)
+✔ a corrected wait-mode mistake retains review measures at 100 percent (1.683041ms)
+✔ audio clock advances and schedules existing ticks without a render frame (0.214625ms)
+ℹ tests 5
 ℹ suites 0
-ℹ pass 3
+ℹ pass 5
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 607.691083
+ℹ duration_ms 700.555542
 exit=0
 
-$ python3 docs/verification/mobile-drums/audit-public-build.py
+$ python3 docs/verification/mobile-drums/audit-public-build.py <measured-build>
 PASS: exact production file allowlist, all sample hashes, base paths, privacy patterns
 exit=0
+
+$ git diff origin/main --check
+exit=0
+
+PASS: reproduced build file inventory and every SHA-256 match the immutable measured build

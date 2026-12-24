@@ -1,0 +1,260 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "opened": {
+      "controls": "play-help-tip",
+      "describedby": "play-help-tip",
+      "expanded": "true",
+      "name": "연주 방법 도움말",
+      "open": true,
+      "pads": [
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "left": 39,
+          "right": 119,
+          "top": 490.796875,
+          "width": 80,
+          "x": 39,
+          "y": 490.796875
+        },
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "left": 155,
+          "right": 235,
+          "top": 490.796875,
+          "width": 80,
+          "x": 155,
+          "y": 490.796875
+        },
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "left": 271,
+          "right": 351,
+          "top": 490.796875,
+          "width": 80,
+          "x": 271,
+          "y": 490.796875
+        },
+        {
+          "bottom": 658.796875,
+          "height": 80,
+          "left": 97,
+          "right": 177,
+          "top": 578.796875,
+          "width": 80,
+          "x": 97,
+          "y": 578.796875
+        },
+        {
+          "bottom": 658.796875,
+          "height": 80,
+          "left": 213,
+          "right": 293,
+          "top": 578.796875,
+          "width": 80,
+          "x": 213,
+          "y": 578.796875
+        }
+      ],
+      "tip": {
+        "bottom": 60,
+        "height": 56,
+        "left": 12,
+        "right": 214,
+        "top": 4,
+        "width": 202,
+        "x": 12,
+        "y": 4
+      }
+    },
+    "outsidePadDismissal": {
+      "audio": 0,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "escape": {
+      "audio": 1,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "keyboardEnterSpace": true
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "opened": {
+      "controls": "play-help-tip",
+      "describedby": "play-help-tip",
+      "expanded": "true",
+      "name": "연주 방법 도움말",
+      "open": true,
+      "pads": [
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "left": 483.6640625,
+          "right": 543.6640625,
+          "top": 203.3984375,
+          "width": 60,
+          "x": 483.6640625,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "left": 598.9921875,
+          "right": 658.9921875,
+          "top": 203.3984375,
+          "width": 60,
+          "x": 598.9921875,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "left": 714.328125,
+          "right": 774.328125,
+          "top": 203.3984375,
+          "width": 60,
+          "x": 714.328125,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 329.3984375,
+          "height": 60,
+          "left": 541.328125,
+          "right": 601.328125,
+          "top": 269.3984375,
+          "width": 60,
+          "x": 541.328125,
+          "y": 269.3984375
+        },
+        {
+          "bottom": 329.3984375,
+          "height": 60,
+          "left": 656.6640625,
+          "right": 716.6640625,
+          "top": 269.3984375,
+          "width": 60,
+          "x": 656.6640625,
+          "y": 269.3984375
+        }
+      ],
+      "tip": {
+        "bottom": 60,
+        "height": 56,
+        "left": 12,
+        "right": 492,
+        "top": 4,
+        "width": 480,
+        "x": 12,
+        "y": 4
+      }
+    },
+    "outsidePadDismissal": {
+      "audio": 0,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "escape": {
+      "audio": 1,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "keyboardEnterSpace": true
+  },
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "opened": {
+      "controls": "play-help-tip",
+      "describedby": "play-help-tip",
+      "expanded": "true",
+      "name": "연주 방법 도움말",
+      "open": true,
+      "pads": [
+        {
+          "bottom": 367.296875,
+          "height": 100,
+          "left": 704,
+          "right": 804,
+          "top": 267.296875,
+          "width": 100,
+          "x": 704,
+          "y": 267.296875
+        },
+        {
+          "bottom": 367.296875,
+          "height": 100,
+          "left": 902,
+          "right": 1002,
+          "top": 267.296875,
+          "width": 100,
+          "x": 902,
+          "y": 267.296875
+        },
+        {
+          "bottom": 367.296875,
+          "height": 100,
+          "left": 1100,
+          "right": 1200,
+          "top": 267.296875,
+          "width": 100,
+          "x": 1100,
+          "y": 267.296875
+        },
+        {
+          "bottom": 479.296875,
+          "height": 100,
+          "left": 803,
+          "right": 903,
+          "top": 379.296875,
+          "width": 100,
+          "x": 803,
+          "y": 379.296875
+        },
+        {
+          "bottom": 479.296875,
+          "height": 100,
+          "left": 1001,
+          "right": 1101,
+          "top": 379.296875,
+          "width": 100,
+          "x": 1001,
+          "y": 379.296875
+        }
+      ],
+      "tip": {
+        "bottom": 60,
+        "height": 56,
+        "left": 12,
+        "right": 492,
+        "top": 4,
+        "width": 480,
+        "x": 12,
+        "y": 4
+      }
+    },
+    "outsidePadDismissal": {
+      "audio": 0,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "escape": {
+      "audio": 1,
+      "closed": true,
+      "focus": "play-help"
+    },
+    "keyboardEnterSpace": true
+  }
+]

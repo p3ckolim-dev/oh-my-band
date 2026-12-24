@@ -1,0 +1,54 @@
+{
+  "excludedAttempts": [
+    {
+      "scope": "collector latest retry observation before async decode settled",
+      "rawObserved": {
+        "retry": true,
+        "text": "드럼 준비 중… 음원 다시 준비"
+      },
+      "correction": "wait for explicit latest completion text before releasing delayed response"
+    },
+    {
+      "scope": "collector visibility wait on display:contents drum area",
+      "rawObserved": "wait --selector #drum-practice-area.active returned exit 1 while body was drum-mode practice-active",
+      "correction": "wait for visible .pad-kick, not a display:contents container"
+    },
+    {
+      "scope": "viewport-switch inherited visual zoom",
+      "rawObserved": {
+        "scale": 1.3756409883499146,
+        "visualWidth": 613.5321655273438,
+        "offsetLeft": 210,
+        "offsetTop": 37
+      },
+      "correction": "fresh task-owned tab per size, assert visualViewport.scale=1"
+    },
+    {
+      "scope": "collector scroll after selecting tempo in expanded settings",
+      "rawObserved": {
+        "firstSongTop": 18.5,
+        "firstSongBottom": 84.5,
+        "scrollY": 236.5,
+        "error": "Element is covered by header at its click point"
+      },
+      "correction": "trusted scroll to page top before clicking first song"
+    }
+  ],
+  "productFindingsDuringRevision": [
+    {
+      "scope": "844x390 sample failure placed below lobby",
+      "rawObserved": {
+        "retryTop": 559.5,
+        "retryBottom": 603.5,
+        "height": 390
+      },
+      "fixCommit": "9d0143b",
+      "result": "retry button moved before lobby and final HTTP fixture confirms visible"
+    },
+    {
+      "scope": "modal BODY Escape",
+      "result": "did not close; Tab into modal then Escape closed; automatic entry/return unconfirmed and independent comparison pending"
+    }
+  ],
+  "format": "Selected original tool-observation excerpts; private paths omitted; excluded attempts are not pass counts"
+}

@@ -1,0 +1,109 @@
+{
+  "productSHA": "03dd67479e45929b9f00f3093badd095536162f5",
+  "manifest": "revision/build-manifest.json",
+  "baselineSHA": "cafb56c4939c5d586be2f30df0d580c7348b80c7",
+  "physicalTouchToAcousticMs": null,
+  "foregroundFPS": null,
+  "audioOutputDrift": null,
+  "baseline": {
+    "initialBodyBytes": 644602,
+    "observedInitialTransferBytes": [
+      645502,
+      645502,
+      645502
+    ],
+    "externalInitialRequests": [
+      1,
+      1,
+      1
+    ],
+    "initialRequests": [
+      4,
+      4,
+      4
+    ],
+    "drumAdditionalRequests": [
+      5,
+      5,
+      5
+    ],
+    "drumAdditionalBodyBytes": [
+      3266480,
+      3266480,
+      3266480
+    ],
+    "drumDecodeReadinessMs": [
+      88.79999923706055,
+      78.19999980926514,
+      85.20000076293945
+    ],
+    "drumDecodeMedianMs": 85.20000076293945,
+    "pianoAdditionalRequests": [
+      0,
+      0,
+      0
+    ],
+    "pianoAdditionalBodyBytes": [
+      0,
+      0,
+      0
+    ],
+    "pianoSheetReadyMs": [
+      31.199999809265137,
+      42.90000057220459,
+      28.59999942779541
+    ],
+    "pianoSheetMedianMs": 31.199999809265137
+  },
+  "final": {
+    "initialBodyBytes": 137828,
+    "observedInitialTransferBytes": [
+      138728,
+      138728,
+      138728
+    ],
+    "externalInitialRequests": [
+      0,
+      0,
+      0
+    ],
+    "initialRequests": [
+      3,
+      3,
+      3
+    ],
+    "drumAdditionalRequests": [
+      7,
+      7,
+      7
+    ],
+    "drumAdditionalBodyBytes": [
+      3280407,
+      3280407,
+      3280407
+    ],
+    "drumDecodeReadinessMs": [
+      93.89999961853027,
+      123.39999961853027,
+      89
+    ],
+    "drumDecodeMedianMs": 93.89999961853027,
+    "pianoAdditionalRequests": [
+      1,
+      1,
+      1
+    ],
+    "pianoAdditionalBodyBytes": [
+      513691,
+      513691,
+      513691
+    ],
+    "pianoSheetReadyMs": [
+      76.60000038146973,
+      66.59999942779541,
+      72.29999923706055
+    ],
+    "pianoSheetMedianMs": 72.29999923706055
+  },
+  "transferLimitation": "Uncompressed, Cache-Control:no-store localhost. transferSize for cross-origin font CSS can be unavailable; baseline observed sum is not a complete external-byte total. Final initial HTML+entry JS+CSS has only local resources. Requests include the navigation."
+}

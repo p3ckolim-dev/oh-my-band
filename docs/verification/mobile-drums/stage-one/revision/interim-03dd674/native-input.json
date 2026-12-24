@@ -1,0 +1,21 @@
+{
+  "pianoBefore": "▶ 메트로놈 시작 (Space)",
+  "escapeSpace": {
+    "metro": "▶ 메트로놈 시작 (Space)",
+    "open": true
+  },
+  "escapeEnter": {
+    "metro": "▶ 메트로놈 시작 (Space)",
+    "open": true
+  },
+  "pianoNative": {
+    "active": 0,
+    "metro": "▶ 메트로놈 시작 (Space)",
+    "progress": "2 / 42"
+  },
+  "backgroundSpace": "⏸ 메트로놈 정지 (Space)",
+  "drumNative": {
+    "play": "▶ 연주 시작",
+    "samples": 2
+  }
+}

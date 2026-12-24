@@ -2,14 +2,29 @@
   "passed": true,
   "files": [
     {
-      "path": "assets/index-Ddx5zWm9.css",
-      "bytes": 44987,
-      "sha256": "c259d395d9ef60add91ecf1290359e7b0b267e99c7039c5b85fa603f902c06b4"
+      "path": "assets/drumAudio-B24BKtrv.js",
+      "bytes": 4740,
+      "sha256": "3bf2171f5eae11d0e629fe1ee4bbee0f161fb874f3ead52bdf639a5a72e8fa9b"
     },
     {
-      "path": "assets/index-r4DpWK7-.js",
-      "bytes": 575316,
-      "sha256": "a3eaba40f8e04e4335f9ca11812e5eb51b83d67408f24df36bd1ce6c2c409e29"
+      "path": "assets/drumEngine-FHckXJKr.js",
+      "bytes": 9187,
+      "sha256": "5a0c8cc45dda826893ea9c671df6bdb809d6d8d94717d40a0f14402d1dfd5955"
+    },
+    {
+      "path": "assets/index-B1bGbnrm.css",
+      "bytes": 50666,
+      "sha256": "63142fbfc00362d875e358fbd72422bff6ed978a95a6c17eff27a378282c651d"
+    },
+    {
+      "path": "assets/index-BuRtHiZd.js",
+      "bytes": 52241,
+      "sha256": "71eed86517a080d912a7ac279defa21fa976bbefcf2f88350f9e0ea44c46f114"
+    },
+    {
+      "path": "assets/sheetMusic-CRf7ePzh.js",
+      "bytes": 513691,
+      "sha256": "301a83a2961b09992340535f7579ce41186c236c20e455dc58b9273e116d270b"
     },
     {
       "path": "audio/drums/ATTRIBUTION.md",
@@ -63,13 +78,16 @@
     },
     {
       "path": "index.html",
-      "bytes": 35186,
-      "sha256": "d777758ed876c535350e0365f0e21f04d830b2b8da216ac8338a2cd4e40dcb57"
+      "bytes": 35514,
+      "sha256": "137848f34d4c1ddc79f279485449d58b48ef942fe2dcc8c54ba86435c522366d"
     }
   ],
   "scannedEvidenceFiles": [
-    "dist/assets/index-Ddx5zWm9.css",
-    "dist/assets/index-r4DpWK7-.js",
+    "dist/assets/drumAudio-B24BKtrv.js",
+    "dist/assets/drumEngine-FHckXJKr.js",
+    "dist/assets/index-B1bGbnrm.css",
+    "dist/assets/index-BuRtHiZd.js",
+    "dist/assets/sheetMusic-CRf7ePzh.js",
     "dist/audio/drums/ATTRIBUTION.md",
     "dist/audio/drums/LICENSE.txt",
     "dist/audio/drums/crash.wav",

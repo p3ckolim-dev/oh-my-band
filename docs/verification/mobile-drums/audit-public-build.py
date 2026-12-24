@@ -3,19 +3,23 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
+
+BUILD = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("dist")
 
 OUT = Path('docs/verification/mobile-drums/audio-fix')
 manifest = json.loads(Path('public/audio/drums/manifest.json').read_text())
 expected = {'index.html','favicon.svg','icons.svg',
             'audio/drums/ATTRIBUTION.md','audio/drums/LICENSE.txt','audio/drums/manifest.json'}
 expected.update(s['file'] for s in manifest['samples'])
-files = sorted(p for p in Path('dist').rglob('*') if p.is_file())
-assets = [p for p in files if p.parent == Path('dist/assets')]
-assert len(assets)==2 and {p.suffix for p in assets}=={'.js','.css'}, assets
-expected.update(str(p.relative_to('dist')) for p in assets)
-assert {str(p.relative_to('dist')) for p in files}==expected
+files = sorted(p for p in BUILD.rglob('*') if p.is_file())
+assets = [p for p in files if p.parent == (BUILD / 'assets')]
+assert len(assets)>=2 and {p.suffix for p in assets}=={'.js','.css'}, assets
+assert all(re.fullmatch(r'[A-Za-z0-9_-]+-[A-Za-z0-9_-]+\.(js|css)', p.name) for p in assets)
+expected.update(str(p.relative_to(BUILD)) for p in assets)
+assert {str(p.relative_to(BUILD)) for p in files}==expected
 for sample in manifest['samples']:
-    for folder in ['public','dist']:
+    for folder in [Path('public'), BUILD]:
         data=(Path(folder)/sample['file']).read_bytes()
         assert len(data)==sample['bytes'] and hashlib.sha256(data).hexdigest()==sample['sha256']
 
@@ -27,14 +31,14 @@ scanned=[]
 for path in files + [p for p in OUT.rglob('*') if p.is_file() and p.suffix!='.png' and p.name!='public-build-audit.json']:
     data=path.read_bytes()
     assert not any(re.search(pattern,data) for pattern in patterns), str(path)
-    scanned.append(str(path))
-html=Path('dist/index.html').read_text()
+    scanned.append('dist/' + str(path.relative_to(BUILD)) if path.is_relative_to(BUILD) else str(path))
+html=(BUILD / 'index.html').read_text()
 assert '/oh-my-band/audio/drums/ATTRIBUTION.md' in html and '%BASE_URL%' not in html
-bundle=next(p for p in assets if p.suffix=='.js').read_text()
+bundle='\n'.join(p.read_text() for p in assets if p.suffix=='.js')
 assert 'raw.githubusercontent.com/ArunMichaelDsouza' not in bundle
 for sample in manifest['samples']:
     assert '/oh-my-band/'+sample['file'] in bundle
-result={'passed':True,'files':[{'path':str(p.relative_to('dist')),'bytes':p.stat().st_size,
+result={'passed':True,'files':[{'path':str(p.relative_to(BUILD)),'bytes':p.stat().st_size,
         'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files],
         'scannedEvidenceFiles':scanned,
         'excluded':'docs, reports, screenshots, logs, tests, source maps, source modules, node_modules, originals',
