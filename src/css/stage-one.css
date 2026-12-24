@@ -86,3 +86,93 @@ body.light-theme .instrument-card.active { background: #dceaff; border-color: #2
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Revision: one control row, a separate score surface, compact results. */
+.card-icon svg { width: 40px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.card-icon svg .key-cap { fill: currentColor; }
+.instrument-card .card-icon { display: block; line-height: 1; filter: none; }
+.instrument-card:hover .card-icon { transform: none; }
+.logo-icon { display: none; }
+.logo-section .logo-text { color: var(--text-primary); }
+.lobby-view .song-item:hover { border-color: #78abff; }
+.theme-toggle-icon, .fullscreen-icon { font-size: 0; }
+.theme-toggle-icon::after { content: '☾'; font-size: 24px; }
+.fullscreen-icon::after { content: '⛶'; font-size: 24px; }
+.btn-primary, .btn-play, .btn-play:hover { background: #bad3ff; color: #112340; border-color: #bad3ff; box-shadow: none; }
+.btn, .btn:hover { box-shadow: none; text-shadow: none; font-family: var(--font-sans); }
+.text-cyan, .text-green, .text-orange { text-shadow: none; }
+#target-note-info, .drum-kit-card .drum-pad-help { display: none; }
+body.drum-mode #btn-back-lobby { display: none; }
+body.drum-mode.practice-active .practice-view {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'side-control side-control' 'main-play instrument';
+  height: auto; min-height: 0; gap: 16px;
+}
+body.drum-mode .practice-side-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+body.drum-mode .practice-control-bar { flex-direction: row; align-items: center; padding: 12px; gap: 12px; }
+body.drum-mode .metronome-control-group { flex-direction: row; align-items: center; width: auto; min-width: 0; padding: 0; gap: 8px; border: 0; background: transparent; }
+body.drum-mode .bpm-slider-container { min-width: 0; }
+body.drum-mode .practice-action-group { width: auto; }
+body.drum-mode .feedback-bar { padding: 12px; gap: 8px; min-width: 0; }
+.feedback-left, .feedback-right { flex-wrap: wrap; min-width: 0; }
+.drum-canvas-card, .drum-kit-card { padding: 12px; background: #191c22; border: 1px solid #454b59; }
+.drum-pad { box-shadow: none !important; filter: none; }
+.drum-pad.target { filter: none; border-style: dashed; }
+.drum-pad.active { box-shadow: none !important; filter: brightness(1.15); }
+.drum-rating-container { top: auto; bottom: 8px; transform: translateX(-50%); }
+.drum-rating-text { font-size: 20px; text-shadow: none; }
+.drum-rating-text.show { animation: none; transform: none; opacity: 1; }
+#sample-status { flex: 0 0 auto; }
+#result-modal .modal-content { padding: 20px; border-radius: 12px; background: #1c1f26; box-shadow: none; animation: none; }
+#result-modal .modal-crown { display: none !important; }
+#result-modal .modal-header h2 { margin: 0; font: 650 22px var(--font-sans); background: none; -webkit-text-fill-color: currentColor; }
+#result-modal .modal-composer { margin: 4px 0; font-size: 12px; }
+#result-modal .modal-body { margin: 8px 0; }
+#result-modal .result-rank-wrapper { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 8px; }
+#result-modal .rank-badge { width: 40px; height: 40px; font-size: 26px; box-shadow: none; text-shadow: none; border: 0; background: transparent; }
+#result-modal .rank-label { margin: 0; font-size: 11px; }
+#result-modal .modal-stats-grid { gap: 8px; }
+#result-modal .modal-stat-item { border: 0; padding: 6px; gap: 2px; background: transparent; }
+#result-modal .modal-actions { gap: 8px; }
+#result-modal .modal-actions button { min-height: 44px; padding: 8px 12px; }
+#result-modal #modal-drum-review { margin: 8px 0; }
+body.light-theme #result-modal .modal-content { background: #fff; }
+@media (max-width: 900px) {
+  .instrument-card .card-icon { display: block; }
+  .instrument-card .card-icon svg { width: 28px; height: 22px; }
+  .instrument-card { flex-direction: row; align-items: center; }
+  body.practice-active #header-song-title { display: inline-block !important; font-size: 12px; max-width: 180px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body.practice-active .logo-text { font-size: 0; }
+  body.practice-active .logo-text::after { content: '‹ 곡 선택'; font-size: 13px; }
+  body.drum-mode .practice-side-controls { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.drum-mode.practice-active .practice-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: 'side-control' 'main-play' 'instrument'; gap: 8px; }
+  body.drum-mode .feedback-bar { flex-direction: row; padding: 8px 12px; }
+  body.drum-mode .feedback-right { display: none; }
+  body.drum-mode .feedback-left { justify-content: space-between; }
+  body.drum-mode .drum-canvas-card, body.drum-mode .drum-kit-card { padding: 10px; }
+  body.drum-mode .practice-control-bar { flex-wrap: nowrap; padding: 8px; }
+  body.drum-mode .practice-action-group { width: auto; flex-shrink: 0; }
+  .drum-stats { margin-bottom: 8px; }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  .container { padding-top: 72px; }
+  .selection-title-group { margin-bottom: 8px; }
+  .selection-title-group h2 { font-size: 22px; margin: 0; }
+  .selection-title-group p { display: none; }
+  .instrument-selection-section { gap: 8px; margin-bottom: 8px; }
+  .instrument-card { min-height: 60px; padding: 8px 12px; }
+  .instrument-card .active-badge, .instrument-card p { display: none; }
+  .songs-card > .panel-title { margin-bottom: 8px; }
+  .song-item { min-height: 64px; }
+  body.drum-mode.practice-active .practice-view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: 'side-control side-control' 'main-play instrument'; }
+  body.drum-mode .practice-side-controls { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
+  body.drum-mode .feedback-bar { align-items: center; }
+  #result-modal .modal-content { padding: 12px; max-width: 640px; }
+  #result-modal .modal-body { display: flex; gap: 12px; align-items: center; margin: 6px 0; }
+  #result-modal .result-rank-wrapper { margin: 0; }
+  #result-modal .modal-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #result-modal .modal-actions { flex-direction: row; flex-wrap: wrap; }
+  #result-modal .modal-actions button { width: auto; flex: 1; }
+  #result-modal #btn-modal-wait-retry { flex-basis: 100%; }
+}

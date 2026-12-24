@@ -52,7 +52,7 @@
           <div class="instrument-cards" role="group" aria-label="악기 선택">
             <button type="button" class="instrument-card piano-card active" data-instrument="piano">
               <div class="card-glow"></div>
-              <div class="card-icon">🎹</div>
+              <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 32"><rect x="1" y="1" width="46" height="30" rx="3"/><path d="M12 2v28M24 2v28M36 2v28"/><path class="key-cap" d="M9 2h6v16H9zM21 2h6v16h-6zM33 2h6v16h-6z"/></svg></div>
               <div class="card-details">
                 <h3>피아노</h3>
                 <p>화면 건반 · 악보 따라 연주</p>
@@ -62,7 +62,7 @@
             
             <button type="button" class="instrument-card drum-card" data-instrument="drum">
               <div class="card-glow"></div>
-              <div class="card-icon">🥁</div>
+              <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 36"><path d="M4 10v18c0 8 40 8 40 0V10M4 12l8 18 8-18 8 18 8-18 8 16"/><ellipse cx="24" cy="10" rx="20" ry="7"/><path d="M7 2l24 14M41 2L17 16"/></svg></div>
               <div class="card-details">
                 <h3>드럼</h3>
                 <p>화면 패드 · 키보드로 연주</p>
@@ -224,7 +224,7 @@
           <!-- 실시간 피드백 및 타겟 음 안내바 -->
           <div class="feedback-bar">
             <div class="feedback-left">
-              <span>🎯 다음에 칠 음:</span>
+              <span>다음 타격</span>
               <span id="target-note-name" class="target-note-label">준비 중</span>
               <span id="target-note-info" style="color: var(--text-secondary); font-size: 12px;">(키보드 안내를 보세요)</span>
             </div>
@@ -293,7 +293,7 @@
               <span>콤보 <b id="drum-stat-combo">0</b></span>
             </div>
             <div class="panel-title" style="margin-bottom: 12px; font-size: 14px; display: flex; justify-content: space-between;">
-              <span>실시간 5레인 드럼 악보</span>
+              <span>드럼 악보</span>
               <span style="font-size: 12px; color: var(--text-secondary);">판정선(좌측)에 맞춰 키보드나 화면 패드를 쳐보세요!</span>
             </div>
             
@@ -310,7 +310,7 @@
           <!-- 대화형 가상 드럼 키트 카드 -->
           <div class="glass-card drum-kit-card">
             <div class="panel-title" style="margin-bottom: 12px; font-size: 14px;">
-              <span>가상 리얼 드럼 세트</span>
+              <span>드럼 패드</span>
             </div>
             <p class="drum-pad-help">밝게 빛나는 패드가 다음 음이에요. 같은 박자의 패드는 함께 치거나, 대기 모드에서 하나씩 쳐보세요.</p>
             
@@ -377,9 +377,9 @@
         </div>
         <p id="modal-drum-review" class="drum-pad-help" hidden></p>
         <div class="modal-actions">
+          <button id="btn-modal-retry" class="btn btn-primary">다시 연습</button>
           <button id="btn-modal-wait-retry" class="btn btn-secondary" hidden>틀린 마디 확인 · 대기 모드로 재도전</button>
-          <button id="btn-modal-retry" class="btn btn-primary">🔄 다시 연습</button>
-          <button id="btn-modal-lobby" class="btn btn-secondary">🏠 로비로 이동</button>
+          <button id="btn-modal-lobby" class="btn btn-secondary">곡 선택</button>
         </div>
       </div>
     </div>

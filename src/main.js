@@ -379,6 +379,8 @@ class App {
       if (isResultOpen || isChangelogOpen) {
         return; // Ignore keys when modal is showing
       }
+      if (e.target.closest('input, textarea, select, summary, [contenteditable="true"]')) return;
+      if (e.target.closest('button, [role="button"], a[href]') && ['Enter', 'Space'].includes(e.code)) return;
 
       if (this.currentInstrument === "drum") {
         if (e.repeat) return;
@@ -415,12 +417,14 @@ class App {
       this.resultModal.classList.add("hidden");
       if (this.currentSong) {
         this.startPractice(this.currentSong);
+        this.restoreModalFocus(this.btnPlayPauseTempo);
       }
     });
 
     this.btnModalLobby.addEventListener("click", () => {
       this.resultModal.classList.add("hidden");
       this.stopPractice();
+      this.restoreModalFocus(this.songsListContainer.querySelector('.song-item'));
     });
     document.getElementById("btn-modal-wait-retry").addEventListener("click", () => {
       this.practiceMode = "wait";
@@ -430,6 +434,7 @@ class App {
       this.updateModeDescription();
       this.resultModal.classList.add("hidden");
       this.startPractice(this.currentSong);
+      this.restoreModalFocus(this.btnPlayPauseTempo);
     });
 
     // Changelog Modal Toggle
@@ -446,6 +451,7 @@ class App {
     if (this.btnChangelogClose) {
       this.btnChangelogClose.addEventListener("click", () => {
         this.changelogModal.classList.add("hidden");
+        this.restoreModalFocus(this.headerVersion);
       });
     }
 
@@ -474,8 +480,8 @@ class App {
         <div class="song-info">
           <span class="song-title">${song.title}</span>
           <div class="song-meta">
-            <span>👤 ${song.composer}</span>
-            <span>⚡ ${song.tempo} BPM</span>
+            <span>${song.composer}</span>
+            <span>${song.tempo} BPM</span>
             <span class="difficulty-badge diff-${song.difficulty}">${song.difficulty}</span>
           </div>
         </div>
@@ -817,7 +823,7 @@ class App {
       this.btnDemoAutoplay.style.color = "var(--accent-cyan)";
       this.btnDemoAutoplay.style.borderColor = "var(--accent-cyan)";
     } else {
-      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연습 시작 (Enter)" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연주 시작" : "▶ 연습 시작 (Space)";
       this.btnPlayPauseTempo.className = "btn btn-primary";
     }
 
@@ -871,7 +877,7 @@ class App {
     }
 
     // Setup visual header text content
-    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료! 🎉";
+    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료";
     this.resultModal.querySelector(".modal-header h2").textContent = titleText;
 
     if (this.currentSong) {
@@ -894,7 +900,8 @@ class App {
     const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
     const isDrum = this.currentInstrument === "drum";
-    document.getElementById("btn-modal-wait-retry").hidden = !isDrum;
+    const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
+    document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes;
     document.getElementById("modal-drum-review").hidden = !isDrum;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =
@@ -957,6 +964,11 @@ class App {
     document.querySelectorAll('.drum-pad.active').forEach(p => p.classList.remove('active'));
   }
 
+  restoreModalFocus(control) {
+    // Wait for the modal observer to clear inert on the destination view.
+    setTimeout(() => control?.focus({ preventScroll: true }), 0);
+  }
+
   initAccessibleControls() {
     for (const selector of [this.modeSelector, this.sourceSelector]) {
       selector.querySelectorAll('.selector-option').forEach(option => {
@@ -1009,7 +1021,7 @@ class App {
   prepareDrums() {
     const status = document.getElementById('sample-status');
     status.hidden = false;
-    status.querySelector('span').textContent = '드럼 음원 준비 중… 화면 패드는 사용할 수 있어요.';
+    status.querySelector('span').textContent = '드럼 준비 중…';
     this.drumAudio.preloadSamples();
   }
  
@@ -1045,7 +1057,7 @@ class App {
     this.tempoBPM.value = song.tempo;
     this.bpmVal.textContent = `${song.tempo} BPM`;
     this.playedNoteName.textContent = "연주 대기";
-    document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "🥁 현재 타격:" : "🎹 현재 연주한 음:";
+    document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "현재 타격" : "현재 음";
     
     if (this.currentInstrument === "drum") {
       // Hide Piano, Show Drum Practice Area
@@ -1055,7 +1067,7 @@ class App {
       if (this.btnDemoAutoplay) this.btnDemoAutoplay.style.display = "none";
 
       // Set play buttons text appropriately (Enter is used for drums instead of Space)
-      this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
+      this.btnPlayPauseTempo.textContent = "▶ 연주 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
 
       // Start drum rendering
@@ -1139,13 +1151,13 @@ class App {
     if (this.currentInstrument === "drum") {
       if (this.drumEngine.isPlaying) {
         this.drumEngine.pause();
-        this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
+        this.btnPlayPauseTempo.textContent = "▶ 연주 시작";
         this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
         // Resume AudioContext in case of browser restrictions
         this.drumAudio.resume();
         this.drumEngine.start();
-        this.btnPlayPauseTempo.textContent = "⏸ 연습 일시정지 (Enter)";
+        this.btnPlayPauseTempo.textContent = "⏸ 일시정지";
         this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     } else {

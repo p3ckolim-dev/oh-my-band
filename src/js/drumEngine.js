@@ -115,7 +115,7 @@ export class DrumEngine {
     // Update Play Button State
     const btnPlay = document.getElementById("btn-play-pause-tempo");
     if (btnPlay) {
-      btnPlay.textContent = "⏸ 연습 일시정지 (Enter)";
+      btnPlay.textContent = "⏸ 일시정지";
       btnPlay.className = "btn btn-primary btn-play active";
     }
 
@@ -129,7 +129,7 @@ export class DrumEngine {
     // Update Play Button State
     const btnPlay = document.getElementById("btn-play-pause-tempo");
     if (btnPlay) {
-      btnPlay.textContent = "▶ 연습 시작 (Enter)";
+      btnPlay.textContent = "▶ 연주 시작";
       btnPlay.className = "btn btn-primary btn-play";
     }
   }

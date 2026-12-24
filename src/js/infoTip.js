@@ -15,9 +15,11 @@ export function initInfoTip(releaseInput) {
   };
   const open = () => {
     releaseInput();
+    const touch = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
     tip.textContent = document.body.classList.contains('drum-mode')
-      ? '시작 후 빛나는 패드를 모두 치세요. Enter: 시작·정지.'
-      : '화면 건반으로 연주하세요. Space: 메트로놈 시작·정지.';
+      ? (touch ? '시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.'
+        : 'Enter: 시작·정지. S/D/J/K/Space: 하이햇/스네어/탐/크래시/킥.')
+      : (touch ? '악보의 다음 음을 화면 건반으로 탭하세요.' : '건반에서 Enter/Space: 연주. Space: 메트로놈.');
     tip.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
   };

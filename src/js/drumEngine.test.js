@@ -80,3 +80,20 @@ test('tempo misses finish with an exact denominator and review measures', () => 
   assert.deepEqual(result().mistakeMeasures, [1, 2, 3, 4]);
   assert.equal(engine.isPlaying, false);
 });
+
+test('a corrected wait-mode mistake retains review measures at 100 percent', () => {
+  for (const wrong of [false, true]) {
+    const { engine, result } = setup();
+    engine.start();
+    engine.update(4 / 1.5);
+    if (wrong) engine.hit('snare');
+    for (const note of engine.notesList) {
+      engine.update(Math.max(0, note.beat - engine.currentBeat) / 1.5);
+      engine.hit(note.type);
+    }
+    engine.update(1);
+    assert.equal(result().accuracy, 100);
+    assert.equal(result().hitCount, 45);
+    assert.deepEqual(result().mistakeMeasures, wrong ? [1] : []);
+  }
+});

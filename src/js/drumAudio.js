@@ -38,6 +38,9 @@ export class DrumAudio {
 
   async preloadSamples() {
     this.init();
+    const generation = (this.sampleLoadGeneration ?? 0) + 1;
+    this.sampleLoadGeneration = generation;
+    this.loaded = false;
     const promises = Object.keys(SAMPLE_URLS).map(async (key) => {
       try {
         const response = await fetch(SAMPLE_URLS[key]);
@@ -46,20 +49,21 @@ export class DrumAudio {
         }
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
-        this.buffers[key] = audioBuffer;
+        if (generation === this.sampleLoadGeneration) this.buffers[key] = audioBuffer;
         console.log(`Drum sample [${key}] loaded successfully.`);
       } catch (err) {
-        delete this.buffers[key];
+        if (generation === this.sampleLoadGeneration) delete this.buffers[key];
         console.warn(`Failed to load drum sample [${key}]. Synthesizer fallback will be used.`, err);
       }
     });
 
     await Promise.all(promises);
+    if (generation !== this.sampleLoadGeneration) return;
     this.loaded = true;
     const missing = Object.keys(SAMPLE_URLS).filter(key => !this.buffers[key]);
     document.dispatchEvent(new CustomEvent('drum-samples-state', { detail: missing.length
       ? `음원 준비 실패: ${missing.join(', ')}. 기본 대체음 사용 중. 음원을 다시 준비해 주세요.`
-      : '드럼 음원 준비 완료 · 화면 패드와 키보드로 연주하세요.' }));
+      : '드럼 준비 완료' }));
   }
 
   resume() {
