@@ -7,8 +7,7 @@ button { color: inherit; }
 button:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid #78abff; outline-offset: 3px;
 }
-
-
+button:active { transform: translateY(1px); }
 header { padding: 0 20px; gap: 12px; }
 .logo-section { min-width: 0; }
 .logo-section h1 { font-size: 20px; flex-wrap: nowrap; }
@@ -232,6 +231,9 @@ body.piano-mode .piano-key.target { box-shadow: none; }
   body.piano-mode .metronome-control-group { flex: 1; min-width: 0; width: auto; flex-direction: row; gap: 6px; }
   body.piano-mode .bpm-slider-container { width: auto; min-width: 0; flex: 1; gap: 4px; }
   body.piano-mode .bpm-display { font-size: 11px; white-space: nowrap; }
+  body.piano-mode .bpm-display { min-width: 44px; }
+  body.piano-mode .tempo-slider { min-width: 0; width: 100%; }
+  body.piano-mode .btn-icon-toggle { flex-shrink: 0; }
   body.piano-mode .practice-action-group { width: auto; flex-direction: row; }
   body.piano-mode .practice-action-group .btn { padding: 6px 8px; }
 }
@@ -244,4 +246,3 @@ body.piano-mode .piano-key.target { box-shadow: none; }
   body.piano-mode .piano-roll-card .panel-title { display: none; }
   body.piano-mode .sheet-music-header { display: none; }
 }
-button:active { transform: translateY(1px); }

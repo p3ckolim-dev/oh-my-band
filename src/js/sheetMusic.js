@@ -82,7 +82,7 @@ export class SheetMusicController {
     }
 
     // The app already shows the title and credit; avoid reserving invisible SVG headings.
-    const scoreABC = this.abcString.replace(/^[TC]:.*$/gm, '');
+    const scoreABC = this.abcString.split('\n').filter(line => !/^[TC]:/.test(line)).join('\n');
     this.visualObj = abcjs.renderAbc(this.containerId, scoreABC, {
       responsive: "resize", // Stretch and scale beautifully matching the parent card's width
       add_classes: true,
