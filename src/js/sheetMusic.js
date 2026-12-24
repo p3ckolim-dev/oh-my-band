@@ -42,6 +42,7 @@ export class SheetMusicController {
     this.tempoDisplayedIndex = null;
     this.tempoDisplayedDeadline = null;
     this.tempoCursorDestination = null;
+    this.tempoSvgNotes = null;
     this.mode = "wait"; // 'wait' or 'tempo'
     
     // Metronome Sound details
@@ -330,9 +331,16 @@ export class SheetMusicController {
     return null;
   }
 
+  scoreNoteElements() {
+    const select = () => document.querySelectorAll(`#${this.containerId} .abcjs-note`);
+    // The rendered score is stable during a tempo run; render/stop clears this list.
+    if (this.isTempoPlaying) return this.tempoSvgNotes ??= select();
+    return select();
+  }
+
   // Highlight active note and advance SVG class styling
   highlightTargetNote(durationMs = 0) {
-    const svgNotes = document.querySelectorAll(`#${this.containerId} .abcjs-note`);
+    const svgNotes = this.scoreNoteElements();
     svgNotes.forEach(el => {
       el.classList.remove("abcjs-target");
     });
@@ -454,7 +462,7 @@ export class SheetMusicController {
   }
 
   markNoteElement(status, index = this.currentIndex) {
-    const svgNotes = document.querySelectorAll(`#${this.containerId} .abcjs-note`);
+    const svgNotes = this.scoreNoteElements();
     const el = svgNotes[index];
     
     if (el) {
@@ -560,6 +568,7 @@ export class SheetMusicController {
     this.tempoDisplayedIndex = null;
     this.tempoDisplayedDeadline = null;
     this.tempoCursorDestination = null;
+    this.tempoSvgNotes = null;
     if (this.tempoFrame !== null) cancelAnimationFrame(this.tempoFrame);
     this.tempoFrame = null;
     this.tempoDisplayTick = null;

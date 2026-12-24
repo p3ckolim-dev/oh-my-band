@@ -358,3 +358,18 @@ test('a canceled frame from before restart cannot clear the new display reservat
   assert.equal(c.tempoFrame, fresh);
   rig.run(10000); assert.equal(rig.results.length, 1); assert.equal(rig.jobs.size, 0);
 });
+
+test('tempo marks reuse the rendered SVG list and stop invalidates it for a new run', () => {
+  let queries = 0;
+  const touched = [];
+  const Controller = vm.runInNewContext(source.replace(/^import .*;\n/gm, '').replace('export class', 'class') + '\nSheetMusicController', {
+    document: { querySelectorAll: () => { const run = ++queries; return [{ classList: { remove() {}, add: status => touched.push({ run, status }) } }]; } },
+    setTimeout: () => 1, clearTimeout() {}, cancelAnimationFrame() {}
+  });
+  const c = new Controller('score'); c.isTempoPlaying = true;
+  c.markNoteElement('wrong', 0); c.markNoteElement('correct', 0);
+  assert.equal(queries, 1);
+  c.stopMetronome(); c.isTempoPlaying = true; c.markNoteElement('correct', 0);
+  assert.equal(queries, 2);
+  assert.deepEqual(touched.map(t => t.run), [1, 1, 2]);
+});
