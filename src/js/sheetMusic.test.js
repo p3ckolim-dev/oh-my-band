@@ -73,3 +73,62 @@ test('tempo awards once per window and ignores repeats without changing the deno
   nextWindow(); at(200); assert.equal(c.checkPlayedNote(A, 'direct').isMatch, true);
   assert.equal(c.notesPlayed, 2); assert.equal(c.correctNotesPlayed, 2); assert.equal(c.accuracy, 100);
 });
+
+test('tempo starts at time zero and restarts without carrying microphone history', () => {
+  for (const source of ['direct', 'midi', 'mic']) {
+    const { c, at } = setup('tempo'); c.playClickSound = () => {};
+    c.startMetronome(); at(0); assert.equal(c.checkPlayedNote(A, source).isMatch, true);
+    c.stopMetronome(); c.startMetronome(); at(100);
+    assert.equal(c.checkPlayedNote(A, source).isMatch, true);
+    assert.equal(c.notesPlayed, 1); assert.equal(c.correctNotesPlayed, 1);
+    c.stopMetronome();
+  }
+});
+
+function metronomeRig(cost = 0, frames = true) {
+  let now = 0, serial = 0;
+  const jobs = new Map(), requests = [];
+  const add = (kind, fn, delay) => { jobs.set(++serial, { kind, fn, at: now + delay }); return serial; };
+  const Controller = vm.runInNewContext(source.replace(/^import .*;\n/gm, '').replace('export class', 'class') + '\nSheetMusicController', {
+    performance: { now: () => now }, setTimeout: (fn, delay) => add('timer', fn, delay), clearTimeout: id => jobs.delete(id),
+    requestAnimationFrame: fn => add('frame', fn, frames ? 16 : Infinity), cancelAnimationFrame: id => jobs.delete(id)
+  });
+  const c = new Controller('unused'); c.tempoBPM = 120;
+  c.playClickSound = () => requests.push({ at: now, tick: c.metronomeTickCount });
+  c.onMetronomeTick = () => { now += cost; };
+  return { c, jobs, requests, add, run(end) {
+    while (jobs.size && now <= end) {
+      const [id, job] = [...jobs].sort((a, b) => a[1].at - b[1].at || a[0] - b[0])[0];
+      if (job.at > end) break;
+      jobs.delete(id); now = Math.max(now, job.at); job.fn();
+    }
+  } };
+}
+
+test('wait deadlines retain the same grid with rendering work or no frames', () => {
+  for (const [cost, frames] of [[0, true], [80, true], [80, false]]) {
+    const rig = metronomeRig(cost, frames); rig.c.startMetronome(); rig.run(6000);
+    assert.deepEqual(rig.requests.map(r => r.at), Array.from({ length: 13 }, (_, i) => i * 500));
+    rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+  }
+});
+
+test('late wait callbacks skip stale beats without a catch-up burst', () => {
+  const rig = metronomeRig(1200); rig.c.startMetronome(); rig.run(6000);
+  assert.ok(rig.requests.length < 13);
+  assert.ok(rig.requests.every(r => r.at - r.tick * 500 >= 0 && r.at - r.tick * 500 < 500));
+  assert.equal(new Set(rig.requests.map(r => r.at)).size, rig.requests.length);
+  rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+});
+
+test('stopping inside the display callback cancels the already reserved wait request', () => {
+  const rig = metronomeRig(); rig.c.onMetronomeTick = () => rig.c.stopMetronome();
+  rig.c.startMetronome(); rig.run(6000);
+  assert.equal(rig.requests.length, 1); assert.equal(rig.jobs.size, 0);
+});
+
+test('BPM changes wait one new interval and do not emit an immediate duplicate', () => {
+  const rig = metronomeRig(); rig.c.startMetronome(); rig.add('control', () => rig.c.setBPM(240), 750); rig.run(2000);
+  assert.deepEqual(rig.requests.map(r => r.at), [0, 500, 1000, 1250, 1500, 1750, 2000]);
+  rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+});

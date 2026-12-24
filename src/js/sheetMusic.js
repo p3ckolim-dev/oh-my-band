@@ -27,6 +27,10 @@ export class SheetMusicController {
     this.isDemoPlaying = false;      // Auto Play Demo flag
     this.tempoBPM = 80;
     this.tempoTimer = null;
+    this.waitTickAt = null;
+    this.metronomeFrame = null;
+    this.metronomeDisplayTick = null;
+    this.metronomeGeneration = 0;
     this.mode = "wait"; // 'wait' or 'tempo'
     
     // Metronome Sound details
@@ -482,6 +486,7 @@ export class SheetMusicController {
     this.metronomeTickCount = 0;
     
     if (this.mode === "wait") {
+      this.waitTickAt = performance.now();
       this.waitModeMetronomeStep();
     } else if (this.mode === "tempo") {
       this.currentIndex = 0;
@@ -502,16 +507,28 @@ export class SheetMusicController {
   stopMetronome() {
     this.isMetronomePlaying = false;
     this.isTempoPlaying = false;
+    this.metronomeGeneration++;
+    this.waitTickAt = null;
     if (this.tempoTimer) {
       clearTimeout(this.tempoTimer);
       this.tempoTimer = null;
     }
+    if (this.metronomeFrame !== null) cancelAnimationFrame(this.metronomeFrame);
+    this.metronomeFrame = null;
+    this.metronomeDisplayTick = null;
   }
 
   restartMetronomeTimer() {
     if (this.tempoTimer) clearTimeout(this.tempoTimer);
     if (this.mode === "wait") {
-      this.waitModeMetronomeStep();
+      this.metronomeGeneration++;
+      if (this.metronomeFrame !== null) cancelAnimationFrame(this.metronomeFrame);
+      this.metronomeFrame = null;
+      this.waitTickAt = performance.now() + 60000 / this.tempoBPM;
+      const generation = this.metronomeGeneration;
+      this.tempoTimer = setTimeout(() => {
+        if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
+      }, this.waitTickAt - performance.now());
     } else {
       this.tempoModeMetronomeStep();
     }
@@ -521,19 +538,31 @@ export class SheetMusicController {
   waitModeMetronomeStep() {
     if (!this.isMetronomePlaying || this.mode !== "wait") return;
     
-    const isStrong = (this.metronomeTickCount % 4 === 0);
-    this.playClickSound(isStrong);
-    
-    if (this.onMetronomeTick) {
-      this.onMetronomeTick(this.metronomeTickCount);
-    }
-    
-    this.metronomeTickCount++;
     const intervalMs = 60000 / this.tempoBPM;
-    
+    const now = performance.now();
+    this.waitTickAt ??= now;
+    // Skip overdue beats instead of replaying a backlog or shifting every deadline.
+    const skipped = Math.max(0, Math.floor((now - this.waitTickAt) / intervalMs));
+    this.metronomeTickCount += skipped;
+    this.waitTickAt += skipped * intervalMs;
+    const tick = this.metronomeTickCount;
+    this.playClickSound(tick % 4 === 0);
+    this.metronomeTickCount++;
+    this.waitTickAt += intervalMs;
+    const generation = this.metronomeGeneration;
     this.tempoTimer = setTimeout(() => {
-      this.waitModeMetronomeStep();
-    }, intervalMs);
+      if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
+    }, Math.max(0, this.waitTickAt - performance.now()));
+
+    this.metronomeDisplayTick = tick;
+    if (this.onMetronomeTick && this.metronomeFrame === null) {
+      this.metronomeFrame = requestAnimationFrame(() => {
+        this.metronomeFrame = null;
+        if (generation === this.metronomeGeneration && this.isMetronomePlaying && this.mode === 'wait') {
+          this.onMetronomeTick(this.metronomeDisplayTick);
+        }
+      });
+    }
   }
 
   // Tempo Mode Metronome: steady ticking AND automatic sheet music note progression
