@@ -38,6 +38,7 @@ header { padding: 0 20px; gap: 12px; }
 .glass-card { box-shadow: none; backdrop-filter: none; transition: none; }
 .modal-overlay { transition: none; }
 .modal-content { animation: none; }
+#result-modal .modal-actions .btn { transition-property: background-color, color, border-color, box-shadow, filter, transform; }
 .songs-card { background: transparent; border: 0; padding: 0; }
 .songs-list { max-height: none; gap: 8px; overflow: visible; }
 .song-item { width: 100%; min-height: 80px; padding: 16px; text-align: left; border: 1px solid #454b59; border-radius: 10px; background: #1c1f26; box-shadow: none; }
