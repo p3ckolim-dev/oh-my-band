@@ -158,12 +158,12 @@ Orca Chromium desktop, 로컬 production `/oh-my-band/`, 390×844·844×390 모�
 | rAF p95 (세 크기) | 약 1017 ms | 약 1017 ms | 백그라운드 제한 포함, FPS 판정 불가 |
 | 최초 scripted pad→예약 시점(nav 기준, 세 크기) | 4002–5126 ms | 4215–5518 ms | 캡처·CLI 대기 포함, 최소 연주 준비시간 아님 |
 
-`summary.json`은 마지막 전후 원문의 집계다. 첫 연주 가능 시점은 최소 readiness를 직접 검출하지 못했으며 위 최초 실제 sample 예약을 관찰 상한으로 남긴다. 별도 `before/after-budget.json` navigation 1회에서는 DOMContentLoaded 48.8 / 28.8 ms, 버튼 존재 관찰 약 700 / 698 ms로 초기화 근거를 보존한다. DOMContentLoaded는 샘플 decode나 물리 출력 준비를 보장하지 않는다. 실제 출력 드리프트/끊김, 물리 터치→음향 중앙값/p95는 **미측정(null)** 이며 0으로 기록하지 않았다. 오디오 clock은 예약 시각 관찰용이고 이상적인 박자와 실제 출력 파형 비교 자료가 없다. 일반 60fps/저사양 30fps 및 물리 30/50ms 목표는 미검증이다.
+`summary.json`은 마지막 전후 원문의 집계다. 첫 연주 가능 시점은 최소 readiness를 직접 검출하지 못했으며 위 최초 실제 sample 예약을 관찰 상한으로 남긴다. 별도 `before/after-budget.json` navigation 1회에서는 DOMContentLoaded 48.8 / 78.9 ms, 버튼 존재 관찰 약 700 / 689 ms로 초기화 근거를 보존한다. DOMContentLoaded는 샘플 decode나 물리 출력 준비를 보장하지 않는다. 실제 출력 드리프트/끊김, 물리 터치→음향 중앙값/p95는 **미측정(null)** 이며 0으로 기록하지 않았다. 오디오 clock은 예약 시각 관찰용이고 이상적인 박자와 실제 출력 파형 비교 자료가 없다. 일반 60fps/저사양 30fps 및 물리 30/50ms 목표는 미검증이다.
 
 | 본문 byte budget (별도 cache:reload fetch, 압축 없는 로컬 서버) | 이전 | 이후 |
 | --- | ---: | ---: |
-| HTML+JS+CSS | 644602 | 655437 |
-| JS | 569662 | 575264 |
+| HTML+JS+CSS | 644602 | 655489 |
+| JS | 569662 | 575316 |
 | CSS | 39940 | 44987 |
 | 기본 피아노 악기 sample 요청 | 0 | 0 |
 | 드럼 선택 추가 sample 요청 / 본문 합계 | 5 / 3266480 | 5 / 3266480 |
@@ -175,7 +175,7 @@ Orca Chromium desktop, 로컬 production `/oh-my-band/`, 390×844·844×390 모�
 - 세 크기 모두 45음 trusted 화면 패드 직접 완주, 100%, 45/45 결과 및 재도전 0/45 초기화를 확인했다. 준비 상태의 기존 5패드 각각 직접 입력도 포함한다.
 - 전후 S/D/J/K/Space trusted 키보드와 피아노 C4 진행·악보 SVG·메트로놈/자동연주 시작정지를 확인했다. `before/after-controls.json` 참조. 합성 touch pointer 20회 연타+2패드 same-task 입력은 각 22회 예약이었다. 실제 동시 멀티터치, 사람 연타 속도, 소리 중복 인지 검증은 아니다. 권한 가드 관찰에서 마이크/MIDI 요청은 0회다.
 - `help-raw.json`의 세 크기 도움말 열림/aria-controls·describedby·이름, 바깥 패드 탭 닫기 시 예약 0회, 초점 복귀, 다음 새 패드 1회, Escape, Enter/Space가 모두 통과했다. `hover-focus.json`은 PC hover/focus 미리보기다. 패드 최소 폭은 80/60/100px, 도움말 버튼 최소 44px이고 도움말 rect와 패드 rect는 겹치지 않는다. ARIA/DOM·키보드 검증이며 실제 스크린리더 음성 청취는 미검증이다.
-- 닫기/전환/blur/숨김/결과·기록 모달에서 입력을 정리하며 피아노 건반 keyboard activation과 touchcancel을 지원한다. 결과 모달은 이름·aria-modal·초점 이동·Tab 순환과 배경 inert를 적용했다. 물리 MIDI/마이크 및 장시간 모든 중단 조합은 미검증이다.
+- 닫기/전환/blur/숨김/결과·기록 모달에서 입력을 정리하며 피아노 건반 keyboard activation과 touchcancel을 지원한다. 결과 모달은 이름·aria-modal·초점 이동·Tab 순환과 배경 inert를 구현했지만 추가 직접 완주의 modalFocus는 backgroundInert=true / focus=빈 문자열이었다. 두 차례 보완 후에도 같은 관찰이 남아 앱 초점 동작과 Orca 입력 후 초점 보호의 영향을 아직 분리하지 못했다. 결과 모달 초점 이동·Tab 순환은 통과로 보고하지 않으며 독립 검토/코디네이터 판단을 기다린다. 물리 MIDI/마이크 및 장시간 모든 중단 조합은 미검증이다.
 - 격리된 local server의 kick.wav만 손상시켰다. 기준은 EncodingError 콘솔 경고에도 준비 완료를 표시했다. 수정판은 실패+다시 준비가 보였고 원본 복원 뒤 직접 버튼으로 준비 완료를 확인했다. `before/after-failure.json`, `sample-failure.png` 참조. 기존 대체음 코드만 유지하며 새 음원/효과음은 만들지 않았다.
 - production base path에서 위 검사를 실행했고 build, 기존 node 3개 시험, 기존 production allowlist/sample hash/privacy audit, diff check가 통과했다. 최종 원문은 `stage-one/checks.txt`이다. 새 증거에 개인 경로/비밀값이 없는지 추가 검사했다. 기존 audit 결과도 현재 dist로 갱신했다.
 
