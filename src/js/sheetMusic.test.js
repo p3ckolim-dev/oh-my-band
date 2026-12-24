@@ -309,3 +309,52 @@ test('tempo completion clears the displayed target and sends one final result', 
   rig.c.tempoModeMetronomeStep();
   assert.equal(rig.results.length, 1); assert.equal(rig.jobs.size, 0);
 });
+
+test('tempo scoring updates marks without redrawing the same target at the late-input boundary', () => {
+  const rig = tempoRig(80), { c } = rig, highlights = [];
+  c.notes = [A, B].map(midi => ({ midi, duration: .25 }));
+  const highlight = c.highlightTargetNote;
+  c.highlightTargetNote = duration => { highlights.push(c.currentIndex); highlight(duration); };
+  for (const [at, note] of [[1520, WRONG], [1580, A], [1770, B]]) rig.add('input', () => c.checkPlayedNote(note, 'direct'), at - 1000);
+  c.startMetronome(); rig.run(10000);
+  assert.deepEqual(highlights, [0, 1]);
+  assert.deepEqual(rig.marks, [{ status: 'wrong', index: 0 }, { status: 'correct', index: 0 }, { status: 'correct', index: 1 }]);
+  assert.equal(c.notesPlayed, 2); assert.equal(c.correctNotesPlayed, 2); assert.equal(c.accuracy, 100);
+  assert.equal(rig.requests.length, 2); assert.equal(rig.results.length, 1); assert.equal(rig.results[0].at, 2200);
+  assert.equal(rig.jobs.size, 0);
+});
+
+test('same pitch in a new tempo window still moves the target once per window', () => {
+  const rig = tempoRig(80), { c } = rig, highlights = [];
+  const highlight = c.highlightTargetNote;
+  c.highlightTargetNote = duration => { highlights.push(c.currentIndex); highlight(duration); };
+  for (const [at, note] of [[1100, A], [1700, A], [2300, B]]) rig.add('input', () => c.checkPlayedNote(note, 'direct'), at - 1000);
+  c.startMetronome(); rig.run(10000);
+  assert.deepEqual(highlights, [0, 1, 2]);
+  assert.equal(c.accuracy, 100); assert.equal(rig.results.length, 1); assert.equal(rig.jobs.size, 0);
+});
+
+test('BPM changes retime the displayed cursor without resetting targets or reopening scoring', () => {
+  const rig = tempoRig(), { c } = rig, highlights = [], retimes = [];
+  c.highlightTargetNote = () => highlights.push(c.currentIndex);
+  c.retimeTempoCursor = remaining => retimes.push({ index: c.currentIndex, remaining });
+  c.startMetronome(); rig.run(1020);
+  rig.jump(1100); c.checkPlayedNote(A, 'direct'); rig.run(1120);
+  rig.jump(1250); c.setBPM(101); rig.run(1270);
+  rig.jump(1350); c.setBPM(102); rig.run(1370);
+  assert.deepEqual(highlights, [0]); assert.equal(retimes.length, 2);
+  assert.ok(retimes.every(r => r.index === 0 && r.remaining > 0));
+  assert.equal(c.notesPlayed, 1); assert.equal(c.correctNotesPlayed, 1); assert.equal(c.noteWindowPlayed, true);
+  c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+});
+
+test('a canceled frame from before restart cannot clear the new display reservation', () => {
+  const rig = tempoRig(), { c } = rig;
+  c.startMetronome(); const stale = rig.jobs.get(c.tempoFrame).fn;
+  c.stopMetronome(); rig.jump(1400); c.startMetronome();
+  const fresh = c.tempoFrame;
+  stale(); assert.equal(c.tempoFrame, fresh);
+  rig.jump(1402); c.checkPlayedNote(A, 'direct');
+  assert.equal(c.tempoFrame, fresh);
+  rig.run(10000); assert.equal(rig.results.length, 1); assert.equal(rig.jobs.size, 0);
+});

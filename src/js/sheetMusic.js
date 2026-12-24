@@ -39,6 +39,9 @@ export class SheetMusicController {
     this.tempoWindowStatus = null;
     this.tempoDisplayTick = null;
     this.tempoResultSent = false;
+    this.tempoDisplayedIndex = null;
+    this.tempoDisplayedDeadline = null;
+    this.tempoCursorDestination = null;
     this.mode = "wait"; // 'wait' or 'tempo'
     
     // Metronome Sound details
@@ -407,6 +410,9 @@ export class SheetMusicController {
               }
               
               // Force CSS transition reflow sequence:
+              if (this.isTempoPlaying) {
+                this.tempoCursorDestination = { left: `${destX}px`, top: `${destY}px`, height: `${destHeight}px` };
+              }
               // 1. Temporarily disable transitions
               this.cursorEl.style.transition = 'none';
               // 2. Set position instantly to the START of the current note (currX)
@@ -551,6 +557,9 @@ export class SheetMusicController {
     this.tempoWindowStart = null;
     this.tempoWindowEnd = null;
     this.tempoWindowStatus = null;
+    this.tempoDisplayedIndex = null;
+    this.tempoDisplayedDeadline = null;
+    this.tempoCursorDestination = null;
     if (this.tempoFrame !== null) cancelAnimationFrame(this.tempoFrame);
     this.tempoFrame = null;
     this.tempoDisplayTick = null;
@@ -659,9 +668,9 @@ export class SheetMusicController {
     if (this.tempoFrame !== null || !this.isTempoPlaying) return;
     const generation = this.metronomeGeneration;
     this.tempoFrame = requestAnimationFrame(() => {
-      this.tempoFrame = null;
       const active = () => generation === this.metronomeGeneration && this.isTempoPlaying;
       if (!active()) return;
+      this.tempoFrame = null;
       const marks = [...this.tempoMarks];
       this.tempoMarks.clear();
       const tick = this.tempoDisplayTick;
@@ -669,9 +678,30 @@ export class SheetMusicController {
       for (const [index, status] of marks) this.markNoteElement(status, index);
       this.publishStats();
       if (!active()) return;
-      this.highlightTargetNote(Math.max(0, (this.tempoWindowEnd ?? performance.now()) - performance.now()));
+      const remaining = Math.max(0, this.tempoWindowEnd - performance.now());
+      if (this.tempoDisplayedIndex !== this.currentIndex) {
+        this.tempoDisplayedIndex = this.currentIndex;
+        this.tempoDisplayedDeadline = this.tempoWindowEnd;
+        this.highlightTargetNote(remaining);
+      } else if (this.tempoDisplayedDeadline !== this.tempoWindowEnd) {
+        this.tempoDisplayedDeadline = this.tempoWindowEnd;
+        this.retimeTempoCursor(remaining);
+      }
       if (active() && tick !== null) this.onMetronomeTick?.(tick);
     });
+  }
+
+  retimeTempoCursor(durationMs) {
+    if (!this.cursorEl || !this.tempoCursorDestination) return;
+    // Freeze the interpolated position, then continue to the existing destination.
+    // Scoring alone never enters this path or measures the score layout again.
+    const current = getComputedStyle(this.cursorEl);
+    const position = { left: current.left, top: current.top, height: current.height };
+    this.cursorEl.style.transition = 'none';
+    Object.assign(this.cursorEl.style, position);
+    this.cursorEl.offsetHeight;
+    this.cursorEl.style.transition = `left ${durationMs}ms linear, top 0.3s ease-out, height 0.3s ease-out, opacity 0.25s ease`;
+    Object.assign(this.cursorEl.style, this.tempoCursorDestination);
   }
 
   finishTempo() {
