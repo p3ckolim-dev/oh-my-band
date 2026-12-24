@@ -123,13 +123,18 @@ export class PianoRoll {
 
   // Highlight the target key in orange that the user is supposed to play next
   highlightTarget(note) {
+    const previousTarget = this.container.querySelector('.piano-key.target');
     this.clearTargets();
     const keyEl = this.container.querySelector(`.piano-key[data-note="${note}"]`);
     if (keyEl) {
       keyEl.classList.add("target");
-      // Keep the next key in the instrument viewport without moving the document.
-      this.container.scrollLeft = Math.max(0,
-        keyEl.offsetLeft - this.container.clientWidth / 2 + keyEl.offsetWidth / 2);
+      // Center the first target, then leave visible keys under the player's fingers.
+      const left = keyEl.offsetLeft, right = left + keyEl.offsetWidth;
+      const viewLeft = this.container.scrollLeft, viewRight = viewLeft + this.container.clientWidth;
+      if (!previousTarget || left < viewLeft || right > viewRight) {
+        this.container.scrollLeft = Math.max(0,
+          left - this.container.clientWidth / 2 + keyEl.offsetWidth / 2);
+      }
     }
   }
 
