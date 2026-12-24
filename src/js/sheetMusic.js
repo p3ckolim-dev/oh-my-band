@@ -530,13 +530,17 @@ export class SheetMusicController {
       if (this.metronomeFrame !== null) cancelAnimationFrame(this.metronomeFrame);
       this.metronomeFrame = null;
       this.waitTickAt = performance.now() + 60000 / this.tempoBPM;
-      const generation = this.metronomeGeneration;
-      this.tempoTimer = setTimeout(() => {
-        if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
-      }, this.waitTickAt - performance.now());
+      this.reserveWaitTick();
     } else {
       this.tempoModeMetronomeStep();
     }
+  }
+
+  reserveWaitTick() {
+    const generation = this.metronomeGeneration;
+    this.tempoTimer = setTimeout(() => {
+      if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
+    }, Math.max(0, this.waitTickAt - performance.now()));
   }
 
   // Wait Mode Metronome: steady background ticking only, no progression
@@ -550,14 +554,19 @@ export class SheetMusicController {
     const skipped = Math.max(0, Math.floor((now - this.waitTickAt) / intervalMs));
     this.metronomeTickCount += skipped;
     this.waitTickAt += skipped * intervalMs;
+    // A beat at least half an interval late would crowd the next on-time beat.
+    if (now - this.waitTickAt >= intervalMs / 2) {
+      this.metronomeTickCount++;
+      this.waitTickAt += intervalMs;
+      this.reserveWaitTick();
+      return;
+    }
     const tick = this.metronomeTickCount;
     this.playClickSound(tick % 4 === 0);
     this.metronomeTickCount++;
     this.waitTickAt += intervalMs;
     const generation = this.metronomeGeneration;
-    this.tempoTimer = setTimeout(() => {
-      if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
-    }, Math.max(0, this.waitTickAt - performance.now()));
+    this.reserveWaitTick();
 
     this.metronomeDisplayTick = tick;
     if (this.onMetronomeTick && this.metronomeFrame === null) {

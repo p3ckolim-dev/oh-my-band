@@ -140,9 +140,9 @@ function metronomeRig(cost = 0, frames = true) {
     requestAnimationFrame: fn => add('frame', fn, frames ? 16 : Infinity), cancelAnimationFrame: id => jobs.delete(id)
   });
   const c = new Controller('unused'); c.tempoBPM = 120;
-  c.playClickSound = () => requests.push({ at: now, tick: c.metronomeTickCount });
+  c.playClickSound = strong => requests.push({ at: now, tick: c.metronomeTickCount, strong });
   c.onMetronomeTick = () => { now += cost; };
-  return { c, jobs, requests, add, run(end) {
+  return { c, jobs, requests, add, jump: t => { now = t; }, run(end) {
     while (jobs.size && now <= end) {
       const [id, job] = [...jobs].sort((a, b) => a[1].at - b[1].at || a[0] - b[0])[0];
       if (job.at > end) break;
@@ -162,9 +162,36 @@ test('wait deadlines retain the same grid with rendering work or no frames', () 
 test('late wait callbacks skip stale beats without a catch-up burst', () => {
   const rig = metronomeRig(1200); rig.c.startMetronome(); rig.run(6000);
   assert.ok(rig.requests.length < 13);
-  assert.ok(rig.requests.every(r => r.at - r.tick * 500 >= 0 && r.at - r.tick * 500 < 500));
+  assert.ok(rig.requests.every(r => r.at - r.tick * 500 >= 0 && r.at - r.tick * 500 < 250));
   assert.equal(new Set(rig.requests.map(r => r.at)).size, rig.requests.length);
   rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+});
+
+test('half-beat lateness skips the old beat and preserves the next grid and strong tick', () => {
+  for (const arrival of [749, 750, 751, 999, 1999, 2000]) {
+    const rig = metronomeRig(); rig.c.startMetronome(); rig.run(20); rig.jump(arrival); rig.run(2000);
+    assert.equal(rig.requests.some(r => r.at === 999 || r.at === 1999), false);
+    if (arrival < 1999) assert.equal(rig.requests.filter(r => r.at === 1000).length, 1);
+    assert.ok(rig.requests.some(r => r.at === 2000 && r.tick === 4 && r.strong));
+    assert.ok(rig.requests.every(r => r.strong === (r.tick % 4 === 0)));
+    if (arrival === 749) assert.ok(rig.requests.some(r => r.at === 749));
+    if (arrival === 750 || arrival === 751) assert.equal(rig.requests.some(r => r.tick === 1), false);
+    const gaps = rig.requests.slice(1).map((r, i) => r.at - rig.requests[i].at);
+    assert.ok(gaps.every(gap => gap >= 250));
+    rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+  }
+});
+
+test('stop and BPM change cancel the future grid reserved after a late skip', () => {
+  for (const action of ['stop', 'bpm']) {
+    const rig = metronomeRig(); rig.c.startMetronome(); rig.run(20); rig.jump(999); rig.run(999);
+    assert.deepEqual(rig.requests.map(r => r.at), [0]);
+    if (action === 'stop') rig.c.stopMetronome(); else rig.c.setBPM(240);
+    rig.run(2000);
+    assert.equal(rig.requests.some(r => r.at === 1000), false);
+    assert.deepEqual(rig.requests.map(r => r.at), action === 'stop' ? [0] : [0, 1249, 1499, 1749, 1999]);
+    rig.c.stopMetronome(); assert.equal(rig.jobs.size, 0);
+  }
 });
 
 test('stopping inside the display callback cancels the already reserved wait request', () => {
