@@ -74,7 +74,7 @@ function resultRig() {
 }
 
 test('real result method distinguishes hit targets from judged progress and preserves final accuracy and review', () => {
-  const r = resultRig(); r.show({ accuracy: 4, hitCount: 2, score: 200, maxCombo: 2, mistakeMeasures: [1, 2, 3, 4] });
+  const r = resultRig(); r.app.practiceMode = 'tempo'; r.show({ accuracy: 4, hitCount: 2, score: 200, maxCombo: 2, mistakeMeasures: [1, 2, 3, 4] });
   assert.equal(r.app.modalProgress.textContent, '2 / 45');
   assert.equal(r.get('modal-progress-label').textContent, '적중');
   assert.equal(r.get('modal-judged-progress').textContent, '판정 45 / 45');
@@ -83,10 +83,10 @@ test('real result method distinguishes hit targets from judged progress and pres
   assert.equal(r.get('btn-modal-wait-retry').hidden, false); assert.equal(r.app.openCount, 1);
 });
 
-test('perfect finish hides review CTA but corrected wait mistakes keep it at 100 percent', () => {
+test('wait results keep corrected review measures at 100 percent without a duplicate whole-song retry', () => {
   const r = resultRig(); r.show(); assert.equal(r.get('btn-modal-wait-retry').hidden, true);
   r.show({ mistakeMeasures: [2] }); assert.equal(r.app.modalAccuracy.textContent, '100%');
-  assert.equal(r.get('btn-modal-wait-retry').hidden, false);
+  assert.equal(r.get('btn-modal-wait-retry').hidden, true);
   assert.match(r.get('modal-drum-review').textContent, /복습 마디: 2$/);
   r.show(); assert.equal(r.get('btn-modal-wait-retry').hidden, true);
 });

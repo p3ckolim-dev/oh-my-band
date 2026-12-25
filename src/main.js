@@ -877,7 +877,7 @@ class App {
     judgedProgress.hidden = !isDrum;
     if (isDrum) judgedProgress.textContent = `판정 ${stats.playedCount} / ${totalNotes}`;
     const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
-    document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes;
+    document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes || this.practiceMode !== "tempo";
     document.getElementById("modal-drum-review").hidden = !isDrum;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =

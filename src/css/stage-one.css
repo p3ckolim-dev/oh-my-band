@@ -123,6 +123,8 @@ body.drum-mode .practice-action-group { width: auto; }
 body.drum-mode .feedback-bar { padding: 12px; gap: 8px; min-width: 0; }
 .feedback-left, .feedback-right { flex-wrap: wrap; min-width: 0; }
 .drum-canvas-card, .drum-kit-card { padding: 12px; background: #191c22; border: 1px solid #454b59; }
+body.light-theme .drum-canvas-card, body.light-theme .drum-kit-card { background: var(--bg-secondary); }
+body.light-theme .drum-stats b { color: var(--text-primary); }
 .drum-pad { box-shadow: none !important; filter: none; }
 .drum-pad.target { filter: none; border-style: dashed; }
 .drum-pad.active { box-shadow: none !important; filter: brightness(1.15); }
@@ -137,7 +139,7 @@ body.drum-mode .feedback-bar { padding: 12px; gap: 8px; min-width: 0; }
 #result-modal .modal-body { margin: 12px 0; gap: 12px; }
 #result-modal .result-rank-wrapper { width: auto; height: auto; flex-direction: row; gap: 8px; margin: 0; }
 #result-modal .rank-badge { width: 44px; height: 44px; font-size: 28px; color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; text-shadow: none; border: 0; animation: none; }
-#result-modal .rank-label { margin: 0; font-size: 11px; }
+#result-modal .rank-label { margin: 0; font-size: 11px; color: var(--text-secondary); }
 #result-modal .modal-stats-grid { gap: 8px; }
 #result-modal .modal-stat-item { border: 0; padding: 6px; gap: 2px; background: transparent; }
 #result-modal .modal-actions { gap: 8px; }
