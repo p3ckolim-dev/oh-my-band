@@ -292,4 +292,5 @@ body.piano-mode .piano-key.target { box-shadow: none; }
 @media (max-width: 900px) {
   .status-badge:has(#status-text[data-attention="true"]) { display: flex !important; position: absolute; top: 64px; left: 12px; max-width: calc(100vw - 24px); }
   .container:has(#status-text[data-attention="true"]) .lobby-view { padding-top: 44px; }
+  body.piano-mode.practice-active:has(#status-text[data-attention="true"]) .container { padding-top: 118px; }
 }
