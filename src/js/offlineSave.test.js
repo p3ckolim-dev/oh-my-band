@@ -14,7 +14,7 @@ function rig({state='activated',controlled=false,foreign=false,onModeChange=()=>
  const registration={scope:'https://offline.invalid/oh-my-band/',active:state==='activated'?worker:null,installing:state==='activated'?null:worker};
  const sw={controller:controlled?worker:null,async getRegistration(){return foreign?{scope:'https://offline.invalid/',active:{scriptURL:'https://offline.invalid/other.js'}}:undefined;},async register(){registers++;return registration;}};
  globalThis.document=node({body,hidden:false,getElementById:id=>id==='offline-save'?button:status});globalThis.window=node({isSecureContext:true,innerWidth:390,innerHeight:844});globalThis.location={origin:'https://offline.invalid'};globalThis.MessageChannel=Channel;Object.defineProperty(globalThis,'crypto',{value:{randomUUID:()=>`request-${++id}`},configurable:true});Object.defineProperty(globalThis,'navigator',{value:{serviceWorker:sw},configurable:true});
- const api=initOfflineSave(()=>{modeChanges++;onModeChange();});
+ const api=initOfflineSave(state=>{modeChanges++;onModeChange(state);});
  return {button,status,worker,requests,registration,api,body,doc:globalThis.document,win:globalThis.window,get registers(){return registers;},get modeChanges(){return modeChanges;},reply(index,data){const r=requests[index];r.port.postMessage({id:r.data.id,...data});}};
 }
 test('only explicit save registers; first install waits for activation and complete acknowledgement',async()=>{
@@ -61,4 +61,17 @@ test('cached-mode App blocks unprepared lazy entry/list and stage never loads; o
  const r=resultRetryRig();delete r.app.ensureInstrument;r.app.offlineSave={offline:true};r.app.currentInstrument='piano';r.app.loadPresetSongsList();assert.match(r.app.songsListContainer.textContent,/사물놀이만 저장/);await assert.rejects(r.app.ensureInstrument('piano'),/연결 필요/);await assert.rejects(r.app.ensureInstrument('drum'),/연결 필요/);
  const button=node(),slot={hidden:false},doc={body:{dataset:{offlineSamul:'true'}}};let imports=0;const control=new SamulStageControl({button,slot,canInput:()=>true,window:{},document:doc,load:()=>{imports++;throw Error('not allowed');}});assert.equal(button.textContent,'3D 연결 필요');button.fire('click');assert.equal(imports,0);assert.equal(control.requested,false);
  r.app.offlineSave.offline=false;await assert.rejects(r.app.ensureInstrument('piano'),error=>error.code==='ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING');evidence.boundary={unpreparedEntriesRejected:2,stageImports:imports,onlineReachedDynamicImportBoundary:true};
+});
+
+function lobbyRig(){
+ const model=resultRetryRig(),app=model.app,cards=["piano","drum","samul"].map(name=>{const card=model.node("card-"+name);card.dataset.instrument=name;card.attrs={};card.setAttribute=(key,value)=>card.attrs[key]=value;return card;});app.instrumentTabs.querySelectorAll=()=>cards;app.currentSong=null;app.currentInstrument="piano";app.practiceRequest=0;let roleRenders=0,loads=0;app.ensureInstrument=async name=>{assert.equal(name,"samul");loads++;};app.samulView={releaseInputs(){},renderRoles(){roleRenders++;}};
+ const client=rig({controlled:true,onModeChange:state=>app.handleOfflineMode(state)});app.offlineSave=client.api;return{...model,cards,client,get loads(){return loads;},get roleRenders(){return roleRenders;}};
+}
+test("confirmed ready offline first lobby selects Samul through shared selection with no focus or early module request",async()=>{
+ const m=lobbyRig();assert.equal(m.app.currentInstrument,"piano");assert.equal(m.loads,0);const active=m.environment.document.activeElement;m.client.reply(0,{ok:true,ready:true,offline:true});await flush();assert.equal(m.app.currentInstrument,"samul");assert.equal(m.loads,1);assert.equal(m.roleRenders,1);assert.equal(m.environment.document.activeElement,active);assert.equal(m.cards[2].attrs["aria-pressed"],"true");assert.equal(m.cards[0].attrs["aria-disabled"],"true");assert.equal(m.cards[0].querySelector(".active-badge").textContent,"연결 필요");
+ const save=m.client.button.fire("click");await flush();m.client.reply(1,{ok:true,ready:true,offline:false,reused:true});await save;assert.equal(m.app.currentInstrument,"samul");assert.equal(m.cards[0].attrs["aria-disabled"],"false");evidence.firstLobby={selected:m.app.currentInstrument,initialRequests:0,selectedRequests:1,focusUnchanged:true,recoveryKeepsChoice:true};
+});
+test("late offline status cannot override actual user choice, preparation, active practice or unready first document",async()=>{
+ for(const condition of ["user","preparing","playing","unready"]){const m=lobbyRig();if(condition==="user"){m.app.selectInstrument("samul");await flush();}if(condition==="preparing")m.app.practiceRequest=1;if(condition==="playing")m.app.practiceView.classList.add("active");const current=m.app.currentInstrument,loads=m.loads,active=m.environment.document.activeElement;m.client.reply(0,{ok:true,ready:condition!=="unready",offline:true});await flush();assert.equal(m.app.currentInstrument,current);assert.equal(m.environment.document.activeElement,active);if(condition!=="user")assert.equal(m.loads,loads);if(condition==="playing")assert.equal(m.roleRenders,0);}
+ evidence.lateLobby={userChoicePreserved:true,preparationPreserved:true,playingNotReplaced:true,unreadyNoAutoChoice:true};
 });

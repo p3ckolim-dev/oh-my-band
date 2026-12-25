@@ -63,6 +63,22 @@ async function save(client, id) {
   const cancelled = () => { if (job.abort.signal.aborted) throw Error('Cancelled'); };
   try {
     await verifyRelease(RELEASE); cancelled();
+    const state = await readState(); cancelled();
+    for (const item of state.versions.filter(x => x.release.version === RELEASE.version)) {
+      try { await complete(item); } catch { continue; }
+      cancelled();
+      // A local match is not proof that connectivity or the deployed version recovered.
+      const response = await fetch(url('offline-inventory.json'), { cache: 'no-store', credentials: 'same-origin', redirect: 'error', signal: job.abort.signal });
+      if (!response.ok || response.type === 'opaque' || response.redirected || response.url && response.url !== url('offline-inventory.json')) throw Error('Unconfirmed release');
+      const online = await response.json(); await verifyRelease(online); cancelled();
+      if (online.version !== RELEASE.version) throw Error('Different online release');
+      const commit = commitTail.catch(() => {}).then(async () => {
+        cancelled(); await (await caches.open(CONTROL)).put(STATE, json({ active: item.cache }));
+        job.committed = true;
+      });
+      commitTail = commit; await commit; modes.set(client.id, false);
+      return { ready: true, version: RELEASE.version, files: RELEASE.files.length, bytes: RELEASE.files.reduce((s, x) => s + x.bytes, 0), offline: false, reused: true };
+    }
     const cache = await caches.open(cacheName);
     for (const file of RELEASE.files) {
       cancelled();
@@ -73,6 +89,11 @@ async function save(client, id) {
     const item = { cache: cacheName, release: RELEASE }; await complete(item); cancelled();
     const commit = commitTail.catch(() => {}).then(async () => {
       cancelled(); const control = await caches.open(CONTROL);
+      // Two tabs can finish this worker's same release together. Publish it only once.
+      for (const prior of (await readState()).versions.filter(x => x.release.version === RELEASE.version)) {
+        try { await complete(prior); } catch { continue; }
+        cancelled(); await control.put(STATE, json({ active: prior.cache })); return;
+      }
       // Separate immutable completion records avoid losing older versions across workers.
       await control.put(MARKER + cacheName, json(item)); cancelled();
       // One pointer put publishes a whole verified unit; never reload or activate early.

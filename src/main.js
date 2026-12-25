@@ -58,7 +58,7 @@ class App {
     this.initViews();
     this.bindEvents();
     this.help = initInfoTip(() => this.releaseInputs());
-    this.offlineSave = initOfflineSave(() => { if (!this.practiceView.classList.contains('active')) this.loadPresetSongsList(); });
+    this.offlineSave = initOfflineSave(state => this.handleOfflineMode(state));
     this.initAccessibleControls();
     this.instrumentTabs.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
@@ -176,13 +176,7 @@ class App {
         const card = e.target.closest(".instrument-card");
         if (!card) return;
         
-        this.instrumentTabs.querySelectorAll(".instrument-card").forEach(el => el.classList.remove("active"));
-        card.classList.add("active");
-        this.instrumentTabs.querySelectorAll('button').forEach(button =>
-          button.setAttribute('aria-pressed', String(button === card)));
-        
-        this.currentInstrument = card.dataset.instrument;
-        this.handleInstrumentChanged();
+        this.selectInstrument(card.dataset.instrument);
       });
     }
 
@@ -445,6 +439,31 @@ class App {
         }
       });
     }
+  }
+
+  selectInstrument(instrument, user = true) {
+    if (this.offlineSave?.offline && instrument !== 'samul') return;
+    if (user) this.instrumentChoiceMade = true;
+    this.instrumentTabs.querySelectorAll('.instrument-card').forEach(card => {
+      const selected = card.dataset.instrument === instrument;
+      card.classList.toggle('active', selected);
+      card.setAttribute('aria-pressed', String(selected));
+    });
+    this.currentInstrument = instrument;
+    this.handleInstrumentChanged();
+  }
+
+  handleOfflineMode({ offline, ready }) {
+    this.instrumentTabs.querySelectorAll('.instrument-card').forEach(card => {
+      const unavailable = offline && card.dataset.instrument !== 'samul';
+      card.setAttribute('aria-disabled', String(unavailable));
+      const badge = card.querySelector('.active-badge');
+      badge.textContent = unavailable ? '연결 필요' : '선택됨';
+    });
+    if (this.practiceView.classList.contains('active')) return;
+    if (offline && ready && !this.instrumentChoiceMade && !this.practiceRequest && !this.currentSong) {
+      this.selectInstrument('samul', false);
+    } else this.loadPresetSongsList();
   }
 
   loadPresetSongsList() {

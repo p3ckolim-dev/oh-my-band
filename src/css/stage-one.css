@@ -33,6 +33,7 @@ header { padding: 0 20px; gap: 12px; }
 .instrument-card.piano-card.active, .instrument-card.drum-card.active { border-color: #78abff; box-shadow: none; }
 .instrument-card .active-badge { border: 0; color: #bdd5ff; background: transparent; }
 .instrument-card:not(.active) .active-badge { visibility: hidden; }
+.instrument-card[aria-disabled="true"] .active-badge { visibility: visible; opacity: 1; transform: none; }
 .instrument-card .card-glow { display: none; }
 .instrument-card .card-icon { font-size: 32px; }
 .instrument-card h3 { font-size: 20px; margin-bottom: 4px; }
@@ -95,6 +96,12 @@ body.light-theme .instrument-card.active { background: #dceaff; border-color: #2
 }
 
 /* Revision: one control row, a separate score surface, compact results. */
+@media (max-width: 600px) {
+  .instrument-cards .instrument-card { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .instrument-cards .card-details { width: 100%; }
+  .instrument-cards .instrument-card h3 { font-size: 16px; }
+  .instrument-cards .active-badge { position: static; padding: 0; transform: none; }
+}
 .card-icon svg { width: 40px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .card-icon svg .key-cap { fill: currentColor; }
 .instrument-card .card-icon { display: block; line-height: 1; filter: none; }
