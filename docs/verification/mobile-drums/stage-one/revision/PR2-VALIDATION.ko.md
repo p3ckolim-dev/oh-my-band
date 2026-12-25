@@ -1,4 +1,29 @@
-# PR #2 검증 후보와 공개 근거
+# PR #2 검증 근거: 현재 정확도와 결과의 실제 재시작 안내
+
+이전 공개 기준은 **`7477cbefa783d0a6353e3fcad660a7e7b5132ed9`**(제품 `a317e43ffbeabb6ba88349d89bfc8fcad5ae9aca`), 제품은 **`cfd6b9908393c6fc1569ff820e69b0f7ab2776bd`**다. 검토 범위는 보존한 `e84e399ae995375b910e961dce44fd801235d3c0`과 그 위 `cfd6b99` 두 커밋이다. **실제 source·기호/최소 DOM·보관 trusted 버튼 입력/색/화면 자료 범위의 독립 검토를 완료**했고 그 범위에서 새 수정요청 결함은 없었다. 실제 곡·장치·음향/FPS 검증이 아니며 PR OPEN 초안과 ready/마감/병합/배포 보류를 유지한다. 제품 SHA와 문서 SHA는 구분하고 문서 SHA는 PR 본문에 고정한다. 이번 게시 단계의 새 시험/build/browser/CI는 없으며 아래 기존60시험/build/audit/HTTP 자료를 재사용한다.
+
+- `e84e399`: 현재 드럼 정확도는 이미 판정한 목표의 가중평균, 진행은 전체 목표 기준이다. 판정 전은 미판정이고 틀린 패드는 목표를 소비하지 않는다. 두 정확 타격은2/45·100%·200점이며 나머지를 모두 MISS로 마치면 기존 최종4%다. 최종 정확도·등급·점수·콤보·오답 이력은 유지한다. 결과의 적중과 판정 진행을 구분하고 큰 등급의 색과 고정 여백을 정리했다.
+- `cfd6b99`: 재시작은 선택 마디가 아닌 현재 곡 전체의 처음이다. 일반 버튼은 ‘처음부터 다시 연습’, 템포에서 오답 이력이 있을 때의 대기 재시작은 ‘대기 모드로 처음부터’다. 대기 결과에서는 중복 버튼을 합치지만 교정 후100%의 복습 마디는 유지한다. 무실수·피아노 결과에는 일반 동작만 남는다. 재준비·초점 핸들러/판정/음악 자료는 바꾸지 않았다.
+- 안정된 색의 부족한 부분만 기존 토큰으로 보완했다. 작은 등급 라벨은 dark3.41→6.50:1, light2.56→7.58:1이며, light 드럼 카드의 제목/통계는1.05→16.30:1이다. light 진행·정확도 숫자는4.17→16.30:1이다. 실제 computed 전경/배경을 alpha 합성하고 관찰한 관련 animation이 없는 표본을 사용했다. 보통 글자4.5:1/큰 글자3:1 기준으로 선택한 DOM 핵심색을 검사했으며 모든 Canvas 글자·그라디언트·스크린리더를 포괄한 접근성 인증은 아니다.
+
+실제 source·기호/최소 DOM 시험은 **60/60 = 피아노35 + 기존 엔진5 + 드럼 목표9 + 현재 정확도/결과7 + 재시작4**다. build1회·public allowlist/sample hash/base/privacy audit와 보관16파일 HTTP 해시·범위 guard를 확인했다. 이전 e84의56시험/화면과 이번 새60시험/안정 화면의 대상을 구분한다. 단위 모형의 모든 timer가0이라고 하지 않으며, 대기 교정 사례에는 fake clock을 진행하지 않아 남은 기존150ms 박 표시 정리4개와 엔진 logic/frame 예약0을 구분했다.
+
+390×844·844×390·1280×800, dark/light에서 실제 제품 HTML/CSS·결과 메서드를 사용한 전후 모의 화면을 확인했다. 오디오 생성 경계를 순수 무음 대역으로 대체하고 native 오디오·장치 API에 위임하지 않았다. 별도3회 trusted 버튼 클릭은 실제 App handler→startPractice→실제 엔진 loadSong을 실행해 같은 기호 곡 전체/진행0/미판정/시작 버튼 초점 복귀를 확인했다. 모의 결과에서 Tab/Shift+Tab 순환과 Escape 뒤 보이는 로비 첫 곡 초점도 확인했다. 실제 곡 완주·실제 마이크/MIDI·음향·물리 입력 지연/FPS·실기기 검증은 아니며 새 음악/음원을 생성하거나 재생하지 않았다.
+
+| 같은 크기의 무음 표시 fixture | e84e399 이전 | cfd6b99 이후 |
+| --- | --- | --- |
+| 390×844 light 연주 HUD | ![이전](result-review/390-light-hud-before.png) | ![이후](result-review/390-light-hud-after.png) |
+| 844×390 light 결과 | ![이전](result-review/844-light-result-before.png) | ![이후](result-review/844-light-result-after.png) |
+| 1280×800 dark 결과 | ![이전](result-review/1280-dark-result-before.png) | ![이후](result-review/1280-dark-result-after.png) |
+
+**현재 정확도의 수식 변경은 a317→e84, 위 이미지 비교는 e84→cfd의 재시작 문구/색상 변경**이다. 위 이미지는 실제 연주 완주의 새 화면이 아니라 같은 기호/모의 결과를 실제 표시 source에 공급한 비교다. 이전26PNG 중 테마 전환 직후와 안정 표본은 별도로 보존하며 새 안정 표본과 섞지 않는다. 화면 관찰/DOM 갱신은 paint·물리 터치→소리 지연이나 FPS 측정이 아니다.
+
+[제품cfd 빌드 명세](drum-result-build-manifest.json)는 상대 경로16파일이다. 초기 HTML+entry+CSS **145387 B**, 전체 HTML/JS/CSS **679078 B**, CSS **55166 B**로 e84 대비 **+227/+227/+183 B**, 공개 제품a317 대비 **+576/+630/+270 B**다. 원문 정적 크기이며 압축/캐시 포함 전송량·새 readiness/준비 지연 실측이 아니다. 악보 지연 로딩과500kB 청크 경고, 기존1200ms 표시 정체/입력 전달 모형의 한계와 과거 제품별 성능 표본의 귀속은 유지한다.
+
+[공개 제품a317 요약·이전 피아노/드럼 근거](https://github.com/p3ckolim-dev/oh-my-band/blob/7477cbefa783d0a6353e3fcad660a7e7b5132ed9/docs/verification/mobile-drums/stage-one/revision/PR2-VALIDATION.ko.md) · [공개 a317 명세](https://github.com/p3ckolim-dev/oh-my-band/blob/7477cbefa783d0a6353e3fcad660a7e7b5132ed9/docs/verification/mobile-drums/stage-one/revision/drum-target-build-manifest.json)
+
+
+## 이전 공개7477cbe의 검증 기록
 
 ## 동일 드럼 목표의 반복 조회·쓰기 제거 — 제품a317e43
 
