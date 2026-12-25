@@ -449,17 +449,11 @@ class App {
     document.getElementById('songs-panel-title').textContent = this.currentInstrument === 'samul' ? '내 역할 선택' : '연습할 곡 선택';
     if (this.currentInstrument === 'samul') {
       const request = this.practiceRequest;
-      document.getElementById('song-count-badge').textContent = '내 역할 선택 · 무음';
+      document.getElementById('song-count-badge').textContent = '무음';
       this.songsListContainer.textContent = '역할 준비 중…';
       this.ensureInstrument('samul').then(() => {
         if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
-        this.songsListContainer.textContent = '';
-        for (const role of this.samulRoles) {
-          const button = document.createElement('button'); button.type = 'button'; button.className = 'song-item';
-          button.dataset.samulRole = role.id; button.textContent = `${role.name} · 내 역할로 시작`;
-          button.addEventListener('click', () => this.startPractice({ title: `${role.name} · 무음 시각 연습`, composer: '독자적 기본 도형 연습', role: role.id, tempo: 90 }));
-          this.songsListContainer.appendChild(button);
-        }
+        this.samulView.renderRoles(this);
       }).catch(() => {
         if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
         this.songsListContainer.textContent = '';
@@ -849,6 +843,7 @@ class App {
   }
 
   showResultModal(stats) {
+    if (this.currentInstrument !== 'samul') this.samulView?.restoreResultLabels();
     const accuracy = stats.accuracy;
     const totalNotes = stats.totalNotes;
     const isDemo = stats.isDemo || false;
@@ -888,12 +883,12 @@ class App {
     }
 
     // Setup visual header text content
-    const titleText = this.currentInstrument === 'samul' ? '시각 연습 완료' : isDemo ? "연주 감상 완료!" : "연습 완료";
+    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료";
     this.resultModal.querySelector(".modal-header h2").textContent = titleText;
 
     if (this.currentSong) {
       this.modalSongTitle.textContent = this.currentSong.title;
-      this.modalSongComposer.textContent = this.currentInstrument === 'samul' ? '음향 없는 기본 도형 신호' : `Composer: ${this.currentSong.composer || "Unknown"}`;
+      this.modalSongComposer.textContent = `Composer: ${this.currentSong.composer || "Unknown"}`;
     } else {
       this.modalSongTitle.textContent = "나의 커스텀 연습곡";
       this.modalSongComposer.textContent = "나의 피아노 연습";
@@ -911,15 +906,13 @@ class App {
     const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
     const isDrum = this.currentInstrument === "drum";
-    const isSamul = this.currentInstrument === 'samul';
-    document.getElementById("modal-progress-label").textContent = isSamul ? '내 신호 확인' : isDrum ? "적중" : "진행도";
+    document.getElementById("modal-progress-label").textContent = isDrum ? "적중" : "진행도";
     const judgedProgress = document.getElementById("modal-judged-progress");
     judgedProgress.hidden = !isDrum;
     if (isDrum) judgedProgress.textContent = `판정 ${stats.playedCount} / ${totalNotes}`;
     const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
     document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes || this.practiceMode !== "tempo";
-    document.getElementById("modal-drum-review").hidden = !isDrum && !isSamul;
-    if (isSamul) document.getElementById('modal-drum-review').textContent = `내 점수 ${stats.score} · 오입력 ${stats.wrongInputs}회 · 자동 3역할은 점수에서 제외`;
+    document.getElementById("modal-drum-review").hidden = !isDrum;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =
         `점수 ${stats.score} · 최대 콤보 ${stats.maxCombo} · ` +
@@ -928,7 +921,8 @@ class App {
 
     // Mode specific display
     const modeText = this.practiceMode === "wait" ? "대기 연습 (Wait)" : "템포 연습 (Tempo)";
-    this.modalPracticeMode.textContent = isSamul ? '무음 시각 연습 · 내 역할만 집계' : isDemo ? "자동 연주 (Demo)" : modeText;
+    this.modalPracticeMode.textContent = isDemo ? "자동 연주 (Demo)" : modeText;
+    if (this.currentInstrument === 'samul') this.samulView.decorateResult(this, stats);
 
     // Open Modal Overlay
     this.openModal(this.resultModal);
@@ -1025,10 +1019,9 @@ class App {
 
   ensureInstrument(instrument) {
     if (instrument === 'samul') {
-      this.samulModule ??= import('./js/samul.js').then(({ SamulController, SamulView, SAMUL_ROLES }) => {
-        this.samulRoles = SAMUL_ROLES;
-        this.samulController = new SamulController({ onChange: s => this.handleSamulState(s), onFinish: stats => this.handleSongFinished(stats) });
-        this.samulView = new SamulView(this.samulArea, this.samulController, () => this.currentInstrument === 'samul' && this.practiceView.classList.contains('active') && !this.help?.isOpen && !this.topModal());
+      this.samulModule ??= import('./js/samul-entry.js').then(({ createSamul }) => {
+        const { controller, view } = createSamul(this);
+        this.samulController = controller; this.samulView = view;
       }).catch(error => { this.samulModule = null; throw error; });
       return this.samulModule;
     }
@@ -1055,18 +1048,6 @@ class App {
         });
       }).catch(error => { this.drumModule = null; throw error; });
     return this.drumModule;
-  }
-
-  handleSamulState(state) {
-    if (this.currentInstrument !== 'samul' || !this.practiceView.classList.contains('active')) return;
-    this.samulView?.render(state);
-    document.getElementById('target-note-caption').textContent = '내 시각 신호';
-    const running = ['preparing', 'waiting', 'between'].includes(state.phase);
-    this.targetNoteName.textContent = state.phase === 'preparing' ? `준비 ${state.prep}` : state.phase === 'waiting' ? state.target : state.phase === 'paused' ? '일시정지' : state.phase === 'finished' ? '완료' : state.phase === 'between' ? '확인' : '준비 3회';
-    this.targetNoteInfo.textContent = state.role.name;
-    this.handleStatsChanged(state.accuracy, `${state.correct}/${state.total}`, 100 * state.correct / state.total);
-    this.btnPlayPauseTempo.textContent = running ? '⏸ 정지' : state.phase === 'paused' ? '▶ 이어서' : '▶ 시작';
-    this.btnPlayPauseTempo.className = running ? 'btn btn-secondary' : 'btn btn-primary';
   }
 
   async prepareDrums() {
@@ -1126,7 +1107,7 @@ class App {
       }
       this.showScreenDrumStatus();
     } else if (instrument === 'samul') {
-      this.statusDot.className = 'status-dot'; this.statusText.textContent = '무음 · 화면 시각 연습';
+      this.statusDot.className = 'status-dot'; this.statusText.textContent = '시각 신호';
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
     } else {
@@ -1135,7 +1116,7 @@ class App {
 
     this.practiceSongTitle.textContent = song.title;
     
-    const badgeText = instrument === 'samul' ? '무음 시각 연습' : this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
+    const badgeText = instrument === 'samul' ? '무음' : this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
     const badgeClass = this.practiceMode === "wait" ? "mode-chip wait" : "mode-chip tempo";
     this.practiceModeBadge.textContent = badgeText;
     this.practiceModeBadge.className = badgeClass;
@@ -1255,7 +1236,7 @@ class App {
         this.setupMidi();
       }
     } else if (this.currentInstrument === 'samul') {
-      this.statusDot.className = 'status-dot'; this.statusText.textContent = '무음 · 화면 시각 연습';
+      this.statusDot.className = 'status-dot'; this.statusText.textContent = '시각 신호';
       this.loadPresetSongsList();
     } else {
       this.showScreenDrumStatus();
@@ -1264,9 +1245,7 @@ class App {
 
   toggleMetronome() {
     if (this.currentInstrument === 'samul') {
-      this.samulView.releaseInputs();
-      if (['preparing', 'waiting', 'between'].includes(this.samulController.phase)) this.samulController.pause();
-      else this.samulController.start();
+      this.samulView.toggle();
       return;
     }
     if (this.currentInstrument === "drum") {

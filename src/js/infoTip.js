@@ -17,7 +17,7 @@ export function initInfoTip(releaseInput) {
     releaseInput();
     const touch = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
     tip.textContent = document.body.classList.contains('samul-mode')
-      ? '무음 도형 연습입니다. 준비 신호 뒤 내 패드의 같은 모양을 누르세요. F: 원, J: 마름모. 오입력은 진행·점수를 소모하지 않아요. 정확도는 정답/전체 입력입니다. 다른 3역할은 자동 시각 신호이며 점수에서 제외돼요. Enter: 시작·정지.'
+      ? (trigger.dataset.samulHelp || '무음 역할 준비 중')
       : document.body.classList.contains('drum-mode')
       ? (touch ? '시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.'
         : 'Enter: 시작·정지. S/D/J/K/Space: 하이햇/스네어/탐/크래시/킥.')

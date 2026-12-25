@@ -34,7 +34,7 @@ export function resultRetryRig({ loadSamul } = {}) {
     __loadSamul: loadSamul,
     performance: { now: () => 0 }, getComputedStyle: () => ({ getPropertyValue: () => '' }), setTimeout: add, clearTimeout: id => jobs.delete(id), requestAnimationFrame: fn => add(fn, Infinity), cancelAnimationFrame: id => jobs.delete(id) };
   const main = readFileSync(new URL('../main.js', import.meta.url), 'utf8');
-  const executable = loadSamul ? main.replace("import('./js/samul.js')", '__loadSamul()') : main;
+  const executable = loadSamul ? main.replace("import('./js/samul-entry.js')", '__loadSamul()') : main;
   const App = vm.runInNewContext(executable.replace(/^import[^\n]*\n/gm, '').replace('new App();', '') + '\nApp', context);
   const engine = readFileSync(new URL('./drumEngine.js', import.meta.url), 'utf8');
   const Engine = vm.runInNewContext(engine.replace('export class', 'class') + '\nDrumEngine', context);
