@@ -1,17 +1,18 @@
-// Silent, original shape-matching exercise. No music, audio or device API.
+// Original shape handoff with optional electronic strike approximations.
+import { SamulAudio } from './samulAudio.js';
 export const SAMUL_ROLES = [
   { id: 'kkwaenggwari', name: '꽹과리' }, { id: 'janggu', name: '장구' },
   { id: 'buk', name: '북' }, { id: 'jing', name: '징' },
 ];
 const SHAPES = ['●', '◇'];
 const PERIOD = 800, ROUNDS = 4;
-const HELP = '무음 도형 인계입니다. 꽹과리→장구→북→징 순서로 4바퀴 돌아요. 내 차례에만 같은 모양을 누르세요. F: 원, J: 마름모. 이른 입력은 집계하지 않고 오입력은 교정할 수 있어요. 정확도는 내 정답/전체 입력, 자동 표시는 점수에서 제외돼요. Enter: 시작·정지.';
+const HELP = '기본 무음 도형 인계입니다. 소리 켜기는 녹음이 아닌 전자 합성 근사음이에요. 북은 낮게, 장구는 원/마름모 양쪽을 다르게, 꽹과리는 짧고 밝게, 징은 길게 설계했어요. 정지하면 잔음을 끊고, 결과·재시작·역할 선택·이탈에서는 무음으로 돌아가요. 꽹과리→장구→북→징 순서로 4바퀴 돌아요. 내 차례에만 같은 모양을 누르세요. F: 원, J: 마름모. 이른 입력은 집계하지 않고 오입력은 교정할 수 있어요. 정확도는 내 정답/전체 입력, 자동 표시는 점수에서 제외돼요. Enter: 시작·정지.';
 
 export class SamulController {
-  constructor({ onChange = () => {}, onFinish = () => {}, now = () => performance.now(),
+  constructor({ onChange = () => {}, onFinish = () => {}, onStrike = () => {}, onSilence = () => {}, now = () => performance.now(),
     schedule = (fn, ms) => setTimeout(fn, ms), cancel = id => clearTimeout(id) } = {}) {
-    Object.assign(this, { onChange, onFinish, now, schedule, cancel });
-    this.generation = 0; this.phase = 'idle'; this.timer = null;
+    Object.assign(this, { onChange, onFinish, onStrike, onSilence, now, schedule, cancel });
+    this.session = 0; this.hit = 0; this.generation = 0; this.phase = 'idle'; this.timer = null;
   }
   load(role) {
     this.stop();
@@ -61,12 +62,12 @@ export class SamulController {
     // Derive from the original grid, so delayed display cannot accumulate time.
     const elapsed = Math.floor((this.now() - this.origin) / PERIOD);
     this.prep = Math.max(0, 3 - elapsed);
-    if (!this.prep) { this.openCue(); return; }
+    if (!this.prep) { this.openCue(this.origin + 3 * PERIOD); return; }
     this.feedback = `준비 신호 ${this.prep}`;
     this.arm(this.origin + (elapsed + 1) * PERIOD, () => this.prepareStep());
     this.emit();
   }
-  openCue() {
+  openCue(targetAt = this.now()) {
     if (this.turn === ROUNDS * 4) { this.finish(); return; }
     const { currentRole, target } = this.snapshot();
     this.cue++; this.signals[currentRole.id] = target;
@@ -75,15 +76,18 @@ export class SamulController {
     } else {
       this.phase = 'automatic'; this.autoCounts[currentRole.id]++;
       this.feedback = '내 차례를 기다려요'; this.passNext();
+      this.onStrike({ role: currentRole.id, side: target === '●' ? 'left' : 'right', kind: 'automatic', generation: this.session, turn: this.turn, key: `${this.session}:auto:${this.turn}`, targetAt });
     }
     this.emit();
   }
   passNext() {
     const next = Math.floor((this.now() - this.origin) / PERIOD) + 1;
-    this.arm(this.origin + next * PERIOD, () => { this.turn++; this.openCue(); });
+    const due = this.origin + next * PERIOD;
+    this.arm(due, () => { this.turn++; this.openCue(due); });
   }
   press(shape) {
     if (!this.snapshot().myTurn || !SHAPES.includes(shape)) return;
+    this.onStrike({ role: this.role.id, side: shape === '●' ? 'left' : 'right', kind: 'user', generation: this.session, turn: this.turn, key: `${this.session}:${this.turn}:user:${++this.hit}`, targetAt: this.now() });
     if (shape !== this.snapshot().target) {
       this.wrong++; this.combo = 0; this.feedback = '다른 모양이에요 · 다시 눌러요';
       this.emit(); return;
@@ -97,7 +101,7 @@ export class SamulController {
   finish() {
     if (this.phase === 'finished') return;
     this.phase = 'finished'; this.cancel(this.timer); this.timer = null; ++this.generation;
-    this.feedback = '완료'; this.emit();
+    this.onSilence(true); this.feedback = '완료'; this.emit();
     this.onFinish({ accuracy: this.snapshot().accuracy, totalNotes: ROUNDS, hitCount: this.correct,
       playedCount: this.correct, score: this.correct * 100, maxCombo: this.maxCombo,
       wrongInputs: this.wrong, mistakeMeasures: [], isDemo: false });
@@ -106,18 +110,18 @@ export class SamulController {
     if (!['preparing', 'waiting', 'between', 'automatic'].includes(this.phase)) return;
     this.pausedPhase = this.phase; this.pausedAt = this.now(); this.pausedTimer = this.timer !== null;
     this.cancel(this.timer); this.timer = null; ++this.generation;
-    this.phase = 'paused'; this.emit();
+    this.onSilence(false); this.phase = 'paused'; this.emit();
   }
-  stop() { this.cancel(this.timer); this.timer = null; ++this.generation; this.phase = 'idle'; }
+  stop() { ++this.session; this.onSilence(true); this.cancel(this.timer); this.timer = null; ++this.generation; this.phase = 'idle'; }
 }
 
 export class SamulView {
-  constructor(area, controller, canInput) {
-    Object.assign(this, { area, controller, canInput }); this.held = new Map();
+  constructor(area, controller, canInput, sound, app) {
+    Object.assign(this, { area, controller, canInput, sound, app }); this.held = new Map();
     this.resultLabels = ['modal-song-label', 'btn-modal-retry', 'btn-modal-lobby'].map(id => {
       const node = document.getElementById(id); return [node, node.textContent];
     });
-    area.innerHTML = `<div class="samul-heading"><h3 id="samul-role-title"></h3></div>
+    area.innerHTML = `<div class="samul-heading"><h3 id="samul-role-title"></h3><button id="samul-sound" type="button" aria-pressed="false">소리 켜기</button><span id="samul-sound-status" role="status">무음</span></div>
       <div class="samul-stats">내 진행 <b id="samul-progress">0/4</b> · 정확도 <b id="samul-accuracy">미판정</b> · 점수 <b id="samul-score">0</b></div>
       <div class="samul-board" role="list" aria-label="네 역할의 차례">${SAMUL_ROLES.map(r => `<div class="samul-role" data-role="${r.id}" role="listitem"><strong>${r.name}</strong><span class="samul-owner"></span><b class="samul-signal">—</b><span class="samul-turn">대기</span></div>`).join('')}</div>
       <p id="samul-feedback" role="status"></p><div class="samul-pads" role="group" aria-label="내 모양 패드">
@@ -125,6 +129,9 @@ export class SamulView {
         <button type="button" class="samul-pad" data-shape="◇" aria-label="내 마름모 패드">◇ <kbd>J</kbd></button></div>`;
     this.pads = [...area.querySelectorAll('.samul-pad')]; this.cards = [...area.querySelectorAll('.samul-role')];
     this.nodes = Object.fromEntries(['role-title', 'progress', 'accuracy', 'score', 'feedback'].map(id => [id, area.querySelector('#samul-' + id)]));
+    this.soundButton = area.querySelector('#samul-sound'); this.soundStatus = area.querySelector('#samul-sound-status');
+    this.soundButton.addEventListener('keydown', e => { if (['Enter', 'Space'].includes(e.code)) { e.stopPropagation(); if (e.repeat) e.preventDefault(); } });
+    this.soundButton.addEventListener('click', () => { if (this.canInput()) this.sound.toggle(); });
     for (const pad of this.pads) {
       pad.addEventListener('pointerdown', e => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -146,6 +153,13 @@ export class SamulView {
     window.addEventListener('keyup', e => this.up('key:' + e.code));
     window.addEventListener('blur', () => { this.releaseInputs(); this.controller.pause(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { this.releaseInputs(); this.controller.pause(); } });
+  }
+  renderSound(status) {
+    const names = { muted: ['소리 켜기', '무음'], pending: ['소리 취소', '켜는 중'], on: ['소리 끄기', '합성음'], retry: ['소리 재시도', '재시도'] };
+    const [button, label] = names[status];
+    this.soundButton.textContent = button; this.soundButton.setAttribute('aria-pressed', String(status === 'on'));
+    this.soundStatus.textContent = label;
+    if (this.app?.currentInstrument === 'samul') this.app.practiceModeBadge.textContent = label;
   }
   down(owner, pad) {
     if (!this.canInput() || this.held.has(owner)) return;
@@ -214,10 +228,11 @@ export class SamulView {
 
 export function createSamul(app, timing = {}) {
   let view;
-  const controller = new SamulController({ ...timing, onChange: s => {
+  const sound = new SamulAudio({ now: timing.now, ...timing.audio, onStatus: status => view?.renderSound(status) });
+  const controller = new SamulController({ ...timing, onStrike: event => sound.strike(event), onSilence: reset => sound.silence(reset), onChange: s => {
     if (app.currentInstrument === 'samul' && app.practiceView.classList.contains('active')) view.render(s, app);
   }, onFinish: stats => app.handleSongFinished(stats) });
-  view = new SamulView(app.samulArea, controller, () => app.currentInstrument === 'samul' && app.practiceView.classList.contains('active') && !app.help?.isOpen && !app.topModal());
+  view = new SamulView(app.samulArea, controller, () => app.currentInstrument === 'samul' && app.practiceView.classList.contains('active') && !app.help?.isOpen && !app.topModal(), sound, app);
   document.getElementById('play-help').dataset.samulHelp = HELP;
-  return { controller, view };
+  return { controller, view, sound };
 }

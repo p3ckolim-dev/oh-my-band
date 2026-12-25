@@ -2,6 +2,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { SamulController, createSamul, SAMUL_ROLES } from './samul.js';
+import { samulAudioRig } from './samulAudio.test-fixture.js';
 import { resultRetryRig } from './resultRetry.test-fixture.js';
 
 const evidence = {};
@@ -72,7 +73,7 @@ test('pause in automatic or own turn freezes counts and invalidates old timers t
   cancelled(); r.e.press('●'); assert.deepEqual(r.e.snapshot(), final); assert.equal(r.results.length, 1);
 });
 
-async function appRig({ pending = false } = {}) {
+async function appRig({ pending = false, audio } = {}) {
   const c = clock(); let resolve, reject;
   const module = new Promise((yes, no) => { resolve = yes; reject = no; });
   const r = resultRetryRig({ loadSamul: () => module }); delete r.app.ensureInstrument;
@@ -88,7 +89,7 @@ async function appRig({ pending = false } = {}) {
   r.app.samulArea.querySelectorAll = selector => selector === '.samul-pad' ? pads : cards;
   r.app.samulArea.querySelector = selector => r.node(selector);
   r.node('modal-song-label').textContent = '연주한 곡'; r.node('btn-modal-lobby').textContent = '곡 선택';
-  const exports = { createSamul: app => createSamul(app, c) };
+  const exports = { createSamul: app => createSamul(app, { ...c, audio }) };
   r.app.currentInstrument = 'samul'; r.app.practiceMode = 'wait';
   r.app.handleInstrumentChanged();
   if (!pending) { resolve(exports); await flush(); }
@@ -150,7 +151,7 @@ test('late module success/rejection and queued role preparation cannot overwrite
   assert.equal(r.app.samulController.phase, 'idle'); assert.equal(r.c.jobs.size, 0);
 });
 
-test('module failure exposes a user retry; no audio/device/network APIs or preload exist in the feature', async () => {
+test('module failure exposes a user retry; the view delegates optional audio and retains no device/network API', async () => {
   const r = await appRig({ pending: true }); r.reject(Error('fake import failure')); await flush();
   assert.equal(r.app.samulModule, null);
   assert.equal(r.app.songsListContainer.children[0].textContent, '역할 준비 실패 · 다시 준비');
@@ -200,4 +201,23 @@ test('initial shared CSS owns feature styles while JS and role help remain lazy'
   assert.match(shared, /\.samul-area\[hidden\]/);
   const info = readFileSync(new URL('./infoTip.js', import.meta.url), 'utf8');
   assert.match(info, /dataset\.samulHelp/); assert.doesNotMatch(info, /자동 표시는 점수/);
+});
+
+
+test('sound button actual App/view route is independent of start/score, cancels pending and resets on result/retry/exit', async () => {
+  const audio = samulAudioRig({ initial: 'suspended' });
+  const r = await appRig({ audio }); await r.prepare();
+  const sound = r.app.samulView.sound, button = r.app.samulView.soundButton;
+  await button.fire('click'); assert.equal(audio.pending.length, 1); assert.equal(button.textContent, '소리 취소');
+  assert.equal(r.app.samulController.phase, 'idle'); assert.equal(r.app.samulController.snapshot().attempts, 0);
+  await button.fire('keydown', r.event({ code: 'Enter', repeat: true })); assert.equal(audio.pending.length, 1);
+  await button.fire('click'); audio.pending[0].resolve(); await flush(); assert.equal(sound.enabled, false); assert.equal(button.textContent, '소리 켜기');
+  await button.fire('click'); assert.equal(sound.enabled, true); assert.equal(button.textContent, '소리 끄기');
+  r.app.help = { isOpen: true, close() {} }; await button.fire('click'); assert.equal(sound.enabled, true); r.app.help.isOpen = false;
+  r.app.toggleMetronome(); r.finishFlow(); assert.equal(sound.enabled, false); assert.equal(sound.voices.size, 0); assert.equal(button.textContent, '소리 켜기');
+  await r.node('btn-modal-retry').fire('click'); assert.equal(r.app.samulController.snapshot().attempts, 0); assert.equal(sound.enabled, false);
+  await button.fire('click'); assert.equal(sound.enabled, true); r.app.stopPractice(); assert.equal(sound.enabled, false);
+  audio.ctx.state = 'suspended'; await r.prepare(); await button.fire('click'); const pending = audio.pending.at(-1);
+  r.app.currentInstrument = 'drum'; r.app.stopPractice(); pending.reject(Error('old rejected')); await flush(); assert.equal(sound.enabled, false); assert.equal(sound.status, 'muted');
+  evidence.soundButton = { trace: audio.trace, finalStatus: sound.status, finalState: r.app.samulController.snapshot() };
 });

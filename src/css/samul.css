@@ -24,3 +24,6 @@ body.samul-mode .songs-list { display: grid; grid-template-columns: repeat(2, mi
 .samul-role.current { border-style: dashed; border-width: 3px; }
 .samul-turn { font-size: 11px; }
 body.samul-mode.practice-active .logo-text::after { content: "‹ 역할 선택"; }
+
+#samul-sound { flex-shrink: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; }
+#samul-sound-status { flex-shrink: 0; }
