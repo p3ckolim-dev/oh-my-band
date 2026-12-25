@@ -134,9 +134,9 @@ body.drum-mode .feedback-bar { padding: 12px; gap: 8px; min-width: 0; }
 #result-modal .modal-crown { display: none !important; }
 #result-modal .modal-header h2 { margin: 0; font: 650 22px var(--font-sans); background: none; -webkit-text-fill-color: currentColor; }
 #result-modal .modal-composer { margin: 4px 0; font-size: 12px; }
-#result-modal .modal-body { margin: 8px 0; }
-#result-modal .result-rank-wrapper { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 0 8px; }
-#result-modal .rank-badge { width: 40px; height: 40px; font-size: 26px; box-shadow: none; text-shadow: none; border: 0; background: transparent; }
+#result-modal .modal-body { margin: 12px 0; gap: 12px; }
+#result-modal .result-rank-wrapper { width: auto; height: auto; flex-direction: row; gap: 8px; margin: 0; }
+#result-modal .rank-badge { width: 44px; height: 44px; font-size: 28px; color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; text-shadow: none; border: 0; animation: none; }
 #result-modal .rank-label { margin: 0; font-size: 11px; }
 #result-modal .modal-stats-grid { gap: 8px; }
 #result-modal .modal-stat-item { border: 0; padding: 6px; gap: 2px; background: transparent; }
@@ -180,8 +180,8 @@ body.light-theme #result-modal .modal-content { background: #fff; }
   body.drum-mode .practice-side-controls { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
   body.drum-mode .feedback-bar { align-items: center; }
   #result-modal .modal-content { padding: 12px; max-width: 640px; }
-  #result-modal .modal-body { display: flex; gap: 12px; align-items: center; margin: 6px 0; }
-  #result-modal .result-rank-wrapper { margin: 0; }
+  #result-modal .modal-body { flex-direction: row; gap: 12px; align-items: center; margin: 6px 0; }
+  #result-modal .result-rank-wrapper { flex-direction: column; flex-shrink: 0; gap: 0; }
   #result-modal .modal-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #result-modal .modal-actions { flex-direction: row; flex-wrap: wrap; }
   #result-modal .modal-actions button { width: auto; flex: 1; }

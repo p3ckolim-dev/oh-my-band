@@ -288,7 +288,7 @@
           <div class="glass-card drum-canvas-card">
             <div class="drum-stats" aria-live="off">
               <span>진행 <b id="drum-stat-progress">0/0</b></span>
-              <span>정확도 <b id="drum-stat-accuracy">0%</b></span>
+              <span>정확도 <b id="drum-stat-accuracy">미판정</b></span>
               <span>점수 <b id="drum-stat-score">0</b></span>
               <span>콤보 <b id="drum-stat-combo">0</b></span>
             </div>
@@ -354,7 +354,7 @@
         <div class="modal-body">
           <div class="result-rank-wrapper">
             <div id="modal-rank" class="rank-badge rank-s">S</div>
-            <div class="rank-label">GRADE</div>
+            <div class="rank-label">등급</div>
           </div>
           <div class="modal-stats-grid">
             <div class="modal-stat-item">
@@ -366,8 +366,9 @@
               <span id="modal-accuracy" class="stat-val-num text-green">0%</span>
             </div>
             <div class="modal-stat-item">
-              <span class="stat-lbl">진행도</span>
+              <span id="modal-progress-label" class="stat-lbl">적중</span>
               <span id="modal-progress" class="stat-val-num text-cyan">0 / 0</span>
+              <span id="modal-judged-progress" class="stat-lbl" hidden></span>
             </div>
             <div class="modal-stat-item">
               <span class="stat-lbl">연습 모드</span>
@@ -378,7 +379,7 @@
         <p id="modal-drum-review" class="drum-pad-help" hidden></p>
         <div class="modal-actions">
           <button id="btn-modal-retry" class="btn btn-primary">다시 연습</button>
-          <button id="btn-modal-wait-retry" class="btn btn-secondary" hidden>틀린 마디 확인 · 대기 모드로 재도전</button>
+          <button id="btn-modal-wait-retry" class="btn btn-secondary" hidden>틀린 마디 다시 연습</button>
           <button id="btn-modal-lobby" class="btn btn-secondary">곡 선택</button>
         </div>
       </div>

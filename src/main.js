@@ -770,18 +770,18 @@ class App {
   }
 
   handleStatsChanged(accuracy, progressString, progressPercent) {
-    const accuracyText = `${accuracy}%`, width = `${progressPercent}%`;
+    const accuracyText = accuracy === null ? "미판정" : `${accuracy}%`, width = `${progressPercent}%`;
     if (this.statAccuracy.textContent !== accuracyText) this.statAccuracy.textContent = accuracyText;
     if (this.statProgress.textContent !== progressString) this.statProgress.textContent = progressString;
     if (this.progressBar.style.width !== width) this.progressBar.style.width = width;
     if (this.currentInstrument === "drum") {
       document.getElementById("drum-stat-progress").textContent = progressString;
-      document.getElementById("drum-stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("drum-stat-accuracy").textContent = accuracyText;
       document.getElementById("drum-stat-score").textContent = this.drumEngine?.score || 0;
       document.getElementById("drum-stat-combo").textContent = this.drumEngine?.combo || 0;
     }
     
-    const accuracyClass = accuracy >= 90 ? 'stat-val text-green' : accuracy >= 70 ? 'stat-val text-orange' : 'stat-val text-red';
+    const accuracyClass = accuracy === null ? 'stat-val' : accuracy >= 90 ? 'stat-val text-green' : accuracy >= 70 ? 'stat-val text-orange' : 'stat-val text-red';
     if (this.statAccuracy.className !== accuracyClass) this.statAccuracy.className = accuracyClass;
   }
 
@@ -872,13 +872,17 @@ class App {
     const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
     const isDrum = this.currentInstrument === "drum";
+    document.getElementById("modal-progress-label").textContent = isDrum ? "적중" : "진행도";
+    const judgedProgress = document.getElementById("modal-judged-progress");
+    judgedProgress.hidden = !isDrum;
+    if (isDrum) judgedProgress.textContent = `판정 ${stats.playedCount} / ${totalNotes}`;
     const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
     document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes;
     document.getElementById("modal-drum-review").hidden = !isDrum;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =
         `점수 ${stats.score} · 최대 콤보 ${stats.maxCombo} · ` +
-        (stats.mistakeMeasures.length ? `다시 볼 마디: ${stats.mistakeMeasures.join(", ")}. 대기 연습에서 빛나는 패드를 모두 쳐보세요.` : "모든 노트를 연주했어요!");
+        (stats.mistakeMeasures.length ? `복습 마디: ${stats.mistakeMeasures.join(", ")}` : "모든 노트를 연주했어요!");
     }
 
     // Mode specific display

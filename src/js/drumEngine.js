@@ -378,7 +378,8 @@ export class DrumEngine {
   }
 
   updateStatsHUD() {
-    const accuracy = this.getOverallAccuracy();
+    // Live feedback uses judged targets; the final result keeps the whole-song denominator.
+    const accuracy = this.playedNotesCount > 0 ? Math.round(this.accuracySum / this.playedNotesCount) : null;
     const progressString = `${this.playedNotesCount}/${this.totalNotesCount}`;
     const progressPercent = this.totalNotesCount > 0 ? (this.playedNotesCount / this.totalNotesCount) * 100 : 0;
     
