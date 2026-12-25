@@ -157,6 +157,7 @@ class App {
     this.pianoPracticeArea = document.querySelector(".sheet-music-outer");
     this.pianoRollCard = document.querySelector(".piano-roll-card");
     this.drumPracticeArea = document.getElementById("drum-practice-area");
+    this.samulArea = document.getElementById('samul-practice-area');
     this.drumTipsGroup = document.getElementById("drum-tips-group");
   }
 
@@ -357,6 +358,13 @@ class App {
       if (e.target.closest('input, textarea, select, summary, [contenteditable="true"]')) return;
       if (e.target.closest('button, [role="button"], a[href]') && ['Enter', 'Space'].includes(e.code)) return;
 
+      if (this.currentInstrument === 'samul') {
+        if (e.repeat) return;
+        if (['KeyF', 'KeyJ'].includes(e.code)) { e.preventDefault(); this.samulView?.key(e.code); }
+        else if (e.code === 'Enter') { e.preventDefault(); this.toggleMetronome(); }
+        return;
+      }
+
       if (this.currentInstrument === "drum") {
         if (e.repeat) return;
         // Let focused buttons keep their native Enter/Space activation.
@@ -438,6 +446,29 @@ class App {
 
   loadPresetSongsList() {
     this.songsListContainer.innerHTML = "";
+    document.getElementById('songs-panel-title').textContent = this.currentInstrument === 'samul' ? '내 역할 선택' : '연습할 곡 선택';
+    if (this.currentInstrument === 'samul') {
+      const request = this.practiceRequest;
+      document.getElementById('song-count-badge').textContent = '내 역할 선택 · 무음';
+      this.songsListContainer.textContent = '역할 준비 중…';
+      this.ensureInstrument('samul').then(() => {
+        if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
+        this.songsListContainer.textContent = '';
+        for (const role of this.samulRoles) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'song-item';
+          button.dataset.samulRole = role.id; button.textContent = `${role.name} · 내 역할로 시작`;
+          button.addEventListener('click', () => this.startPractice({ title: `${role.name} · 무음 시각 연습`, composer: '독자적 기본 도형 연습', role: role.id, tempo: 90 }));
+          this.songsListContainer.appendChild(button);
+        }
+      }).catch(() => {
+        if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
+        this.songsListContainer.textContent = '';
+        const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'song-item';
+        retry.textContent = '역할 준비 실패 · 다시 준비'; retry.addEventListener('click', () => this.loadPresetSongsList());
+        this.songsListContainer.appendChild(retry);
+      });
+      return;
+    }
     
     const songs = this.currentInstrument === "piano" ? PRESET_SONGS : DRUM_SONGS;
     document.getElementById("song-count-badge").textContent = `${songs.length} 곡 로드됨`;
@@ -466,6 +497,11 @@ class App {
   handleInstrumentChanged() {
     // Stop all active sessions
     this.stopPractice();
+    document.body.classList.toggle('samul-mode', this.currentInstrument === 'samul');
+    if (this.currentInstrument === 'samul') {
+      document.body.classList.add('drum-mode'); document.body.classList.remove('piano-mode');
+      return;
+    }
     document.getElementById('sample-status').hidden = this.currentInstrument !== 'drum';
     
     // Rebuild songs list
@@ -686,6 +722,7 @@ class App {
   }
 
   handlePlayedNote(noteNumber, source = 'direct') {
+    if (this.currentInstrument === 'samul') return;
     if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
         !this.changelogModal.classList.contains('hidden')) return;
     if (!this.practiceView.classList.contains("active")) return;
@@ -711,6 +748,7 @@ class App {
   }
 
   handleMidiNoteOn(noteNumber, velocity) {
+    if (this.currentInstrument === 'samul') return;
     if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
         !this.changelogModal.classList.contains('hidden')) return;
     if (this.currentInstrument === "drum") {
@@ -732,6 +770,7 @@ class App {
   }
 
   handleMidiNoteOff(noteNumber) {
+    if (this.currentInstrument === 'samul') return;
     if (this.currentInstrument === "piano") {
       this.pianoRoll.stopSynthSound(noteNumber);
       this.pianoRoll.releasePlay(noteNumber);
@@ -849,12 +888,12 @@ class App {
     }
 
     // Setup visual header text content
-    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료";
+    const titleText = this.currentInstrument === 'samul' ? '시각 연습 완료' : isDemo ? "연주 감상 완료!" : "연습 완료";
     this.resultModal.querySelector(".modal-header h2").textContent = titleText;
 
     if (this.currentSong) {
       this.modalSongTitle.textContent = this.currentSong.title;
-      this.modalSongComposer.textContent = `Composer: ${this.currentSong.composer || "Unknown"}`;
+      this.modalSongComposer.textContent = this.currentInstrument === 'samul' ? '음향 없는 기본 도형 신호' : `Composer: ${this.currentSong.composer || "Unknown"}`;
     } else {
       this.modalSongTitle.textContent = "나의 커스텀 연습곡";
       this.modalSongComposer.textContent = "나의 피아노 연습";
@@ -872,13 +911,15 @@ class App {
     const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
     const isDrum = this.currentInstrument === "drum";
-    document.getElementById("modal-progress-label").textContent = isDrum ? "적중" : "진행도";
+    const isSamul = this.currentInstrument === 'samul';
+    document.getElementById("modal-progress-label").textContent = isSamul ? '내 신호 확인' : isDrum ? "적중" : "진행도";
     const judgedProgress = document.getElementById("modal-judged-progress");
     judgedProgress.hidden = !isDrum;
     if (isDrum) judgedProgress.textContent = `판정 ${stats.playedCount} / ${totalNotes}`;
     const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
     document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes || this.practiceMode !== "tempo";
-    document.getElementById("modal-drum-review").hidden = !isDrum;
+    document.getElementById("modal-drum-review").hidden = !isDrum && !isSamul;
+    if (isSamul) document.getElementById('modal-drum-review').textContent = `내 점수 ${stats.score} · 오입력 ${stats.wrongInputs}회 · 자동 3역할은 점수에서 제외`;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =
         `점수 ${stats.score} · 최대 콤보 ${stats.maxCombo} · ` +
@@ -887,7 +928,7 @@ class App {
 
     // Mode specific display
     const modeText = this.practiceMode === "wait" ? "대기 연습 (Wait)" : "템포 연습 (Tempo)";
-    this.modalPracticeMode.textContent = isDemo ? "자동 연주 (Demo)" : modeText;
+    this.modalPracticeMode.textContent = isSamul ? '무음 시각 연습 · 내 역할만 집계' : isDemo ? "자동 연주 (Demo)" : modeText;
 
     // Open Modal Overlay
     this.openModal(this.resultModal);
@@ -903,6 +944,7 @@ class App {
 
   // --- Practice Session Transitions ---
   releaseInputs() {
+    this.samulView?.releaseInputs();
     const targets = [...document.querySelectorAll('.piano-key.target')];
     this.pianoRoll?.stopAll();
     targets.forEach(key => key.classList.add('target'));
@@ -982,6 +1024,14 @@ class App {
   }
 
   ensureInstrument(instrument) {
+    if (instrument === 'samul') {
+      this.samulModule ??= import('./js/samul.js').then(({ SamulController, SamulView, SAMUL_ROLES }) => {
+        this.samulRoles = SAMUL_ROLES;
+        this.samulController = new SamulController({ onChange: s => this.handleSamulState(s), onFinish: stats => this.handleSongFinished(stats) });
+        this.samulView = new SamulView(this.samulArea, this.samulController, () => this.currentInstrument === 'samul' && this.practiceView.classList.contains('active') && !this.help?.isOpen && !this.topModal());
+      }).catch(error => { this.samulModule = null; throw error; });
+      return this.samulModule;
+    }
     if (instrument === 'piano') {
       this.pianoModule ??= import('./js/sheetMusic.js').then(({ SheetMusicController }) => {
         this.sheetController = new SheetMusicController('sheet-music-container', {
@@ -1007,6 +1057,18 @@ class App {
     return this.drumModule;
   }
 
+  handleSamulState(state) {
+    if (this.currentInstrument !== 'samul' || !this.practiceView.classList.contains('active')) return;
+    this.samulView?.render(state);
+    document.getElementById('target-note-caption').textContent = '내 시각 신호';
+    const running = ['preparing', 'waiting', 'between'].includes(state.phase);
+    this.targetNoteName.textContent = state.phase === 'preparing' ? `준비 ${state.prep}` : state.phase === 'waiting' ? state.target : state.phase === 'paused' ? '일시정지' : state.phase === 'finished' ? '완료' : state.phase === 'between' ? '확인' : '준비 3회';
+    this.targetNoteInfo.textContent = state.role.name;
+    this.handleStatsChanged(state.accuracy, `${state.correct}/${state.total}`, 100 * state.correct / state.total);
+    this.btnPlayPauseTempo.textContent = running ? '⏸ 정지' : state.phase === 'paused' ? '▶ 이어서' : '▶ 시작';
+    this.btnPlayPauseTempo.className = running ? 'btn btn-secondary' : 'btn btn-primary';
+  }
+
   async prepareDrums() {
     const request = this.preparationRequest = (this.preparationRequest ?? 0) + 1;
     this.sampleStatusEnabled = true;
@@ -1029,6 +1091,7 @@ class App {
   }
  
   async startPractice(song) {
+    this.samulController?.stop(); this.samulView?.releaseInputs();
     if (this.drumEngine?.startPending) this.drumEngine.stop();
     const request = this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     const instrument = this.currentInstrument;
@@ -1062,6 +1125,8 @@ class App {
         } else this.prepareDrums();
       }
       this.showScreenDrumStatus();
+    } else if (instrument === 'samul') {
+      this.statusDot.className = 'status-dot'; this.statusText.textContent = '무음 · 화면 시각 연습';
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
     } else {
@@ -1070,7 +1135,7 @@ class App {
 
     this.practiceSongTitle.textContent = song.title;
     
-    const badgeText = this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
+    const badgeText = instrument === 'samul' ? '무음 시각 연습' : this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
     const badgeClass = this.practiceMode === "wait" ? "mode-chip wait" : "mode-chip tempo";
     this.practiceModeBadge.textContent = badgeText;
     this.practiceModeBadge.className = badgeClass;
@@ -1090,7 +1155,12 @@ class App {
     this.playedNoteName.textContent = "연주 대기";
     document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "현재 타격" : "현재 음";
     
-    if (this.currentInstrument === "drum") {
+    this.samulArea.hidden = instrument !== 'samul';
+    if (instrument === 'samul') {
+      this.pianoPracticeArea.style.display = 'none'; this.pianoRollCard.style.display = 'none';
+      this.drumPracticeArea.classList.remove('active'); this.btnDemoAutoplay.style.display = 'none';
+      this.samulView.releaseInputs(); this.samulController.load(song.role);
+    } else if (this.currentInstrument === "drum") {
       // Hide Piano, Show Drum Practice Area
       this.pianoPracticeArea.style.display = "none";
       this.pianoRollCard.style.display = "none";
@@ -1129,6 +1199,7 @@ class App {
   }
 
   stopPractice() {
+    this.samulController?.stop(); this.samulView?.releaseInputs();
     this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     this.preparationRequest = (this.preparationRequest ?? 0) + 1;
     this.sampleStatusEnabled = false;
@@ -1183,12 +1254,21 @@ class App {
       } else {
         this.setupMidi();
       }
+    } else if (this.currentInstrument === 'samul') {
+      this.statusDot.className = 'status-dot'; this.statusText.textContent = '무음 · 화면 시각 연습';
+      this.loadPresetSongsList();
     } else {
       this.showScreenDrumStatus();
     }
   }
 
   toggleMetronome() {
+    if (this.currentInstrument === 'samul') {
+      this.samulView.releaseInputs();
+      if (['preparing', 'waiting', 'between'].includes(this.samulController.phase)) this.samulController.pause();
+      else this.samulController.start();
+      return;
+    }
     if (this.currentInstrument === "drum") {
       if (this.drumEngine.isPlaying || this.drumEngine.startPending) {
         this.drumEngine.pause();

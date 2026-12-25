@@ -70,6 +70,10 @@
               </div>
               <div class="active-badge">선택됨</div>
             </button>
+            <button type="button" class="instrument-card samul-card" data-instrument="samul">
+              <div class="card-details"><h3>사물놀이</h3><p>무음 · 네 역할 시각 연습</p></div>
+              <div class="active-badge">선택됨</div>
+            </button>
           </div>
         </div>
 
@@ -79,7 +83,7 @@
           <!-- 왼쪽: 연습곡 선택 리스트 -->
           <div class="glass-card songs-card">
             <div class="panel-title">
-              <span>연습할 곡 선택</span>
+              <span id="songs-panel-title">연습할 곡 선택</span>
               <span class="text-cyan" style="font-size: 13px;" id="song-count-badge">5 곡 로드됨</span>
             </div>
             
@@ -281,6 +285,8 @@
             <!-- javascript에서 건반들을 자동으로 렌더링합니다. -->
           </div>
         </div>
+
+        <section id="samul-practice-area" class="glass-card samul-area" aria-label="사물놀이 무음 시각 연습" hidden></section>
 
         <!-- 3. DRUM PRACTICE AREA (Oh My Band) -->
         <div id="drum-practice-area" class="drum-practice-area">
