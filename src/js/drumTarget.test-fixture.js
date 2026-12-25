@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-export function drumTargetRig({ mode = 'wait', notes = [{ beat: 0, type: 'A' }, { beat: 1, type: 'B' }], maxBeat = 2, sources = {} } = {}) {
+export function drumTargetRig({ mode = 'wait', notes = [{ beat: 0, type: 'A' }, { beat: 1, type: 'B' }], maxBeat = 2, padTypes = ['A', 'B', 'C', 'D', 'E'], sources = {} } = {}) {
   let now = 0, serial = 0, phase = 'prepare';
   const jobs = new Map(), trace = [], results = [], stack = [];
   const log = (kind, data = {}) => trace.push({ at: now, phase, scope: stack.at(-1) ?? '', kind, ...data });
@@ -14,7 +14,7 @@ export function drumTargetRig({ mode = 'wait', notes = [{ beat: 0, type: 'A' }, 
     get className() { return cls; }, set className(value) { cls = value; log('className write', { name, value }); },
     get offsetWidth() { log('rating layout', { name }); return 1; } }; };
   let pads;
-  function newPads() { return ['A', 'B', 'C', 'D', 'E'].map(type => { const pad = element('pad-' + type); let connected = true; return Object.assign(pad, { dataset: { drum: type },
+  function newPads() { return padTypes.map(type => { const pad = element('pad-' + type); let connected = true; return Object.assign(pad, { dataset: { drum: type },
     get isConnected() { return connected; }, disconnect() { connected = false; } }); }); }
   pads = newPads();
   // Define connection getters separately so every cache-lifetime check is counted.

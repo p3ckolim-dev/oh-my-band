@@ -413,10 +413,6 @@ export class DrumEngine {
         this.ctx.lineTo(x, h);
         this.ctx.stroke();
         
-        // Draw beat number indicator on top
-        this.ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
-        this.ctx.font = "9px monospace";
-        this.ctx.fillText(`${b}`, x + 4, 12);
       }
     }
 
@@ -429,13 +425,6 @@ export class DrumEngine {
       this.ctx.lineTo(w, i * laneHeight);
       this.ctx.stroke();
     }
-
-    // Draw Lane names labels on the left background
-    LANES_ORDER.forEach((lane, index) => {
-      this.ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      this.ctx.font = "bold 11px 'Outfit', sans-serif";
-      this.ctx.fillText(lane.toUpperCase(), 12, index * laneHeight + laneHeight / 2 + 4);
-    });
 
     // Draw scrolling notes
     this.notesList.forEach(note => {
@@ -464,6 +453,30 @@ export class DrumEngine {
         this.ctx.fill();
       }
     });
+
+    // Keep fixed labels readable above moving notes, with an opaque halo on the dark track.
+    this.ctx.shadowBlur = 0;
+    this.ctx.fillStyle = "#f3f4f6";
+    this.ctx.strokeStyle = "#0f1016";
+    this.ctx.lineJoin = "round";
+    this.ctx.lineWidth = 4;
+    this.ctx.font = "bold 11px sans-serif";
+    LANES_ORDER.forEach((lane, index) => {
+      const label = lane === "hihat" ? "HI-HAT" : lane.toUpperCase();
+      const y = index * laneHeight + laneHeight / 2 + 4;
+      this.ctx.strokeText(label, 12, y);
+      this.ctx.fillText(label, 12, y);
+    });
+    this.ctx.font = "11px monospace";
+    for (let b = startBeat; b <= endBeat; b++) {
+      const x = this.judgmentLineX + (b - this.currentBeat) * this.pixelsPerBeat;
+      const label = `${b}`;
+      // Leave the judgment marker clear and omit partially clipped numbers without layout reads.
+      if (x > this.judgmentLineX + 24 && x + 4 + label.length * 7 <= w - 4) {
+        this.ctx.strokeText(label, x + 4, 12);
+        this.ctx.fillText(label, x + 4, 12);
+      }
+    }
 
     // Draw vertical judgment line (판정선) on top
     this.ctx.shadowBlur = 15;
