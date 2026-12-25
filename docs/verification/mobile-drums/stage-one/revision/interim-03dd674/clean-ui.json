@@ -1,0 +1,724 @@
+{
+  "method": "trusted browser mouse and keyboard; mobile viewport emulation; no physical touch or acoustic measurement",
+  "records": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "firstSong": {
+        "bottom": 447.09375,
+        "height": 80,
+        "ownsCenter": true,
+        "right": 370,
+        "selector": ".song-item:first-child",
+        "visible": true,
+        "width": 354,
+        "x": 16,
+        "y": 367.09375
+      },
+      "practiceLayout": [
+        {
+          "bottom": 210.296875,
+          "height": 41,
+          "ownsCenter": true,
+          "right": 378,
+          "selector": ".feedback-bar",
+          "visible": true,
+          "width": 366,
+          "x": 12,
+          "y": 169.296875
+        },
+        {
+          "bottom": 0,
+          "height": 0,
+          "ownsCenter": false,
+          "right": 0,
+          "selector": ".feedback-right",
+          "visible": false,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "bottom": 669.796875,
+          "height": 218.5,
+          "ownsCenter": true,
+          "right": 378,
+          "selector": ".drum-kit-card",
+          "visible": true,
+          "width": 366,
+          "x": 12,
+          "y": 451.296875
+        },
+        {
+          "bottom": 443.296875,
+          "height": 225,
+          "ownsCenter": true,
+          "right": 378,
+          "selector": ".drum-canvas-card",
+          "visible": true,
+          "width": 366,
+          "x": 12,
+          "y": 218.296875
+        },
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "ownsCenter": true,
+          "right": 119,
+          "selector": ".pad-crash",
+          "visible": true,
+          "width": 80,
+          "x": 39,
+          "y": 490.796875
+        },
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "ownsCenter": true,
+          "right": 235,
+          "selector": ".pad-hihat",
+          "visible": true,
+          "width": 80,
+          "x": 155,
+          "y": 490.796875
+        },
+        {
+          "bottom": 570.796875,
+          "height": 80,
+          "ownsCenter": true,
+          "right": 351,
+          "selector": ".pad-tom",
+          "visible": true,
+          "width": 80,
+          "x": 271,
+          "y": 490.796875
+        },
+        {
+          "bottom": 658.796875,
+          "height": 80,
+          "ownsCenter": true,
+          "right": 177,
+          "selector": ".pad-snare",
+          "visible": true,
+          "width": 80,
+          "x": 97,
+          "y": 578.796875
+        },
+        {
+          "bottom": 658.796875,
+          "height": 80,
+          "ownsCenter": true,
+          "right": 293,
+          "selector": ".pad-kick",
+          "visible": true,
+          "width": 80,
+          "x": 213,
+          "y": 578.796875
+        }
+      ],
+      "help": "시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.",
+      "result": {
+        "events": {
+          "engineAtNaturalFinish": {
+            "accuracy": 100,
+            "mistakeMeasures": [],
+            "notes": [
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "tom"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "tom"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "crash"
+              },
+              {
+                "played": true,
+                "rating": "perfect",
+                "type": "kick"
+              }
+            ],
+            "total": 45
+          },
+          "inputs": [
+            {
+              "at": 4680.800000190735,
+              "trusted": true
+            },
+            {
+              "at": 6465,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 7486.199999809265,
+              "trusted": true
+            },
+            {
+              "at": 12507.900000572205,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 14541.699999809265,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 16555,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 18575.300000190735,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 20574.800000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 22594.900000572205,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 24596.699999809265,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 26612.10000038147,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 28627.300000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 30629.199999809265,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 32657.10000038147,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 34662.400000572205,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 36697.800000190735,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 38698,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 40712.800000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 42713.5,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 44714.400000572205,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 46733.800000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 48752.199999809265,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 50785.300000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 52786.800000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 54802,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 56818.10000038147,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 58817.300000190735,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 60835.900000572205,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 62855.199999809265,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 64891.60000038147,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 66906.80000019073,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 68924.5,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 70941.69999980927,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 72959.5,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 74972.69999980927,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 76973.19999980927,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 79005.80000019073,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 81010.80000019073,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 83024.30000019073,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 85047,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 87056.80000019073,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 89074.19999980927,
+              "pad": "hihat",
+              "trusted": true
+            },
+            {
+              "at": 91102.30000019073,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 93096.69999980927,
+              "pad": "snare",
+              "trusted": true
+            },
+            {
+              "at": 95129,
+              "pad": "tom",
+              "trusted": true
+            },
+            {
+              "at": 97142.9000005722,
+              "pad": "tom",
+              "trusted": true
+            },
+            {
+              "at": 99143,
+              "pad": "crash",
+              "trusted": true
+            },
+            {
+              "at": 101163.80000019073,
+              "pad": "kick",
+              "trusted": true
+            }
+          ],
+          "samples": 46,
+          "ticks": [
+            {
+              "at": 7821.800000190735,
+              "clock": 6.362666666666667,
+              "scheduled": 6.357333333333333
+            },
+            {
+              "at": 8393.800000190735,
+              "clock": 6.933333333333334,
+              "scheduled": 7.024
+            },
+            {
+              "at": 9054.699999809265,
+              "clock": 7.594666666666667,
+              "scheduled": 7.690666666666666
+            },
+            {
+              "at": 9726.10000038147,
+              "clock": 8.266666666666667,
+              "scheduled": 8.357333333333333
+            },
+            {
+              "at": 10401.300000190735,
+              "clock": 8.944,
+              "scheduled": 9.024
+            },
+            {
+              "at": 16801.900000572205,
+              "clock": 15.344,
+              "scheduled": 15.432
+            },
+            {
+              "at": 22837.699999809265,
+              "clock": 21.381333333333334,
+              "scheduled": 21.474666666666664
+            },
+            {
+              "at": 28870.199999809265,
+              "clock": 27.413333333333334,
+              "scheduled": 27.50133333333333
+            },
+            {
+              "at": 34907.400000572205,
+              "clock": 33.45066666666666,
+              "scheduled": 33.53866666666667
+            },
+            {
+              "at": 40954.10000038147,
+              "clock": 39.49333333333333,
+              "scheduled": 39.586666666666666
+            },
+            {
+              "at": 46976.900000572205,
+              "clock": 45.52,
+              "scheduled": 45.608000000000004
+            },
+            {
+              "at": 53029,
+              "clock": 51.57333333333333,
+              "scheduled": 51.66133333333334
+            },
+            {
+              "at": 59062.800000190735,
+              "clock": 57.605333333333334,
+              "scheduled": 57.693333333333335
+            },
+            {
+              "at": 65136.699999809265,
+              "clock": 63.68,
+              "scheduled": 63.768
+            },
+            {
+              "at": 71187.69999980927,
+              "clock": 69.728,
+              "scheduled": 69.81599999999999
+            },
+            {
+              "at": 77216.5,
+              "clock": 75.76,
+              "scheduled": 75.848
+            },
+            {
+              "at": 83268.69999980927,
+              "clock": 81.81333333333333,
+              "scheduled": 81.90666666666665
+            },
+            {
+              "at": 89317.9000005722,
+              "clock": 87.86133333333333,
+              "scheduled": 87.94933333333333
+            },
+            {
+              "at": 93339.10000038147,
+              "clock": 91.88266666666667,
+              "scheduled": 91.97066666666666
+            },
+            {
+              "at": 97386.9000005722,
+              "clock": 95.93066666666667,
+              "scheduled": 96.01866666666666
+            }
+          ]
+        },
+        "focus": "",
+        "retry": {
+          "bottom": 603.5,
+          "height": 44,
+          "ownsCenter": true,
+          "right": 349.5,
+          "selector": "#btn-modal-retry",
+          "visible": true,
+          "width": 309,
+          "x": 40.5,
+          "y": 559.5
+        },
+        "review": false,
+        "reviewText": "점수 4500 · 최대 콤보 45 · 모든 노트를 연주했어요!",
+        "text": "연습 완료\n\nComposer: Oh My Band\n\nS\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n100%\n진행도\n45 / 45\n연습 모드\n대기 연습 (Wait)\n\n점수 4500 · 최대 콤보 45 · 모든 노트를 연주했어요!\n\n다시 연습\n곡 선택"
+      },
+      "tabInside": true,
+      "retry": {
+        "focus": "btn-play-pause-tempo",
+        "inert": false,
+        "progress": "0/45"
+      }
+    }
+  ]
+}

@@ -38,6 +38,9 @@ export class DrumAudio {
 
   async preloadSamples() {
     this.init();
+    const generation = (this.sampleLoadGeneration ?? 0) + 1;
+    this.sampleLoadGeneration = generation;
+    this.loaded = false;
     const promises = Object.keys(SAMPLE_URLS).map(async (key) => {
       try {
         const response = await fetch(SAMPLE_URLS[key]);
@@ -46,28 +49,76 @@ export class DrumAudio {
         }
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
-        this.buffers[key] = audioBuffer;
+        if (generation === this.sampleLoadGeneration) this.buffers[key] = audioBuffer;
         console.log(`Drum sample [${key}] loaded successfully.`);
       } catch (err) {
-        delete this.buffers[key];
+        if (generation === this.sampleLoadGeneration) delete this.buffers[key];
         console.warn(`Failed to load drum sample [${key}]. Synthesizer fallback will be used.`, err);
       }
     });
 
     await Promise.all(promises);
+    if (generation !== this.sampleLoadGeneration) return;
     this.loaded = true;
+    const detail = this.preparationStatus();
+    document.dispatchEvent(new CustomEvent('drum-samples-state', { detail }));
+    return detail;
+  }
+
+  preparationStatus() {
+    const missing = Object.keys(SAMPLE_URLS).filter(key => !this.buffers[key]);
+    return missing.length
+      ? `음원 준비 실패: ${missing.join(', ')}. 기본 대체음 사용 중. 음원을 다시 준비해 주세요.`
+      : '드럼 준비 완료';
   }
 
   resume() {
     this.init();
-    if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume();
+    if (this.ctx.state === "running") return null;
+    if (this.resumeRequest?.ctx === this.ctx) return this.resumeRequest.promise;
+    const request = { ctx: this.ctx };
+    this.resumeRequest = request;
+    try {
+      // Request inside the user's input task; share an outstanding request.
+      request.promise = Promise.resolve(request.ctx.resume()).then(() => {
+        if (request.ctx.state !== "running") throw new Error('Drum audio did not resume');
+      }).finally(() => {
+        if (this.resumeRequest === request) this.resumeRequest = null;
+      });
+      return request.promise;
+    } catch (error) {
+      this.resumeRequest = null;
+      throw error;
     }
+  }
+
+  // The existing metronome tone/envelope, now scheduled against the audio clock.
+  playMetronomeTick(when, isStrong) {
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.frequency.setValueAtTime(isStrong ? 1000 : 700, when);
+    gain.gain.setValueAtTime(.08, when);
+    gain.gain.exponentialRampToValueAtTime(.001, when + .05);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    this.metronomeNodes ??= new Set();
+    this.metronomeNodes.add(osc);
+    osc.onended = () => { this.metronomeNodes.delete(osc); osc.disconnect(); gain.disconnect(); };
+    osc.start(when);
+    osc.stop(when + .06);
+  }
+
+  cancelMetronome() {
+    for (const osc of this.metronomeNodes ?? []) {
+      try { osc.stop(); } catch { /* Already ended. */ }
+    }
+    this.metronomeNodes?.clear();
   }
 
   play(type) {
     this.init();
-    this.resume();
+    // Pad feedback and scoring stay synchronous, including a rejected resume.
+    try { this.resume()?.catch(() => {}); } catch { /* A later start can retry. */ }
 
     // If real sample is loaded, play it!
     if (this.buffers[type]) {

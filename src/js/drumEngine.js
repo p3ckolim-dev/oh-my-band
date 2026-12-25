@@ -29,6 +29,8 @@ export class DrumEngine {
     this.bpm = 90;
     this.isMetronomeSoundOn = true;
     this.isPlaying = false;
+    this.startPending = false;
+    this.startRequest = null;
     
     // Game loop timing
     this.currentBeat = 0;
@@ -42,6 +44,8 @@ export class DrumEngine {
     this.playedNotesCount = 0;
     this.totalNotesCount = 0;
     this.accuracySum = 0;
+    this.targetDirty = true;
+    this.targetKey = undefined;
     
     // Last metronome beat tracked
     this.lastMetronomeBeat = -1;
@@ -58,6 +62,8 @@ export class DrumEngine {
 
   resizeCanvas() {
     if (!this.canvas) return;
+    // Assigning canvas dimensions clears its pixels, even when the size is unchanged.
+    this.lastDraw = null;
     const rect = this.canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const height = parseFloat(getComputedStyle(this.canvas).getPropertyValue("--drum-track-height")) || 240;
@@ -101,50 +107,110 @@ export class DrumEngine {
     }));
     
     this.totalNotesCount = this.notesList.length;
+    this.targetDirty = true;
+    this.targetKey = undefined;
     this.updateTarget();
     this.updateStatsHUD();
     this.draw();
   }
 
   start() {
-    if (this.isPlaying) return;
-    this.isPlaying = true;
-    this.lastTime = performance.now();
-    this.drumAudio.resume();
-    
-    // Update Play Button State
-    const btnPlay = document.getElementById("btn-play-pause-tempo");
-    if (btnPlay) {
-      btnPlay.textContent = "⏸ 연습 일시정지 (Enter)";
-      btnPlay.className = "btn btn-primary btn-play active";
+    if (this.isPlaying || this.startPending) return;
+    const request = this.startRequest = {};
+    this.startPending = true;
+    const failed = () => {
+      if (this.startRequest !== request) return;
+      this.startRequest = null;
+      this.startPending = false;
+      this.setPlayButton("시작 실패 · 다시 시도");
+    };
+    const ready = () => {
+      if (this.startRequest !== request) return;
+      this.startRequest = null;
+      this.startPending = false;
+      this.beginPlayback();
+    };
+    try {
+      const resuming = this.drumAudio.resume();
+      if (resuming && typeof resuming.then === 'function') {
+        this.setPlayButton("준비 중 · 취소");
+        return resuming.then(ready).catch(failed);
+      }
+      ready(); // Already running: no Promise/frame delay in the input task.
+    } catch {
+      failed();
     }
+  }
 
+  setPlayButton(text, playing = false) {
+    const button = document.getElementById("btn-play-pause-tempo");
+    if (button) {
+      button.textContent = text;
+      button.className = `btn btn-primary btn-play${playing ? ' active' : ''}`;
+    }
+  }
+
+  beginPlayback() {
+    this.isPlaying = true;
+    this.lastTime = this.clockNow();
+    this.lastScheduledBeat = Math.ceil(this.currentBeat) - 1;
+    this.setPlayButton("⏸ 일시정지", true);
+    this.clockLoop();
     this.gameLoop();
   }
 
   pause() {
-    if (!this.isPlaying) return;
+    if (!this.isPlaying && !this.startPending) return;
     this.stop();
-    
-    // Update Play Button State
-    const btnPlay = document.getElementById("btn-play-pause-tempo");
-    if (btnPlay) {
-      btnPlay.textContent = "▶ 연습 시작 (Enter)";
-      btnPlay.className = "btn btn-primary btn-play";
-    }
+    this.setPlayButton("▶ 연주 시작");
   }
 
   gameLoop() {
     if (!this.isPlaying) return;
-    
-    const now = performance.now();
-    const dt = (now - this.lastTime) / 1000; // seconds elapsed
-    this.lastTime = now;
-    
-    this.update(dt);
     this.draw();
     
     if (this.isPlaying) this.frameId = requestAnimationFrame(() => this.gameLoop());
+  }
+
+  clockNow() {
+    return this.drumAudio.ctx ? this.drumAudio.ctx.currentTime : performance.now() / 1000;
+  }
+
+  syncClock() {
+    if (!this.isPlaying) return;
+    const now = this.clockNow();
+    const dt = Math.max(0, now - this.lastTime);
+    this.lastTime = now;
+    this.update(dt);
+  }
+
+  clockLoop() {
+    if (!this.isPlaying) return;
+    this.syncClock();
+    this.scheduleMetronome();
+    if (this.isPlaying) this.logicTimer = setTimeout(() => this.clockLoop(), 25);
+  }
+
+  scheduleMetronome() {
+    if (!this.isPlaying || !this.drumAudio.ctx || !this.isMetronomeSoundOn) return;
+    const rate = this.bpm / 60;
+    const next = this.notesList.find(note => !note.played);
+    const ceiling = this.practiceMode === 'wait' && next ? next.beat : this.song.maxBeat;
+    const horizon = Math.min(ceiling, this.currentBeat + rate * .1);
+    // Skip overdue beats after a throttled timer; never emit a catch-up burst.
+    let beat = Math.max(this.lastScheduledBeat + 1, Math.ceil(this.currentBeat - .02));
+    while (beat <= horizon && beat < this.song.maxBeat) {
+      const when = this.drumAudio.ctx.currentTime + Math.max(0, (beat - this.currentBeat) / rate);
+      this.drumAudio.playMetronomeTick(when, beat % 4 === 0);
+      this.lastScheduledBeat = beat++;
+    }
+  }
+
+  setBPM(bpm) {
+    this.syncClock();
+    this.bpm = bpm;
+    this.drumAudio.cancelMetronome?.();
+    this.lastScheduledBeat = Math.floor(this.currentBeat);
   }
 
   update(dt) {
@@ -183,6 +249,7 @@ export class DrumEngine {
       this.notesList.forEach(n => {
         if (!n.played && n.beat < this.currentBeat - 0.35) {
           n.played = true;
+          this.targetDirty = true;
           n.rating = "miss";
           this.triggerRating("miss");
           this.playedNotesCount++;
@@ -211,6 +278,7 @@ export class DrumEngine {
 
   // Handle a user hit event (keyboard, mouse or MIDI)
   hit(type) {
+    this.syncClock();
     if (!this.isPlaying || !this.song) {
       // Play sound even if not playing for sandbox feeling
       this.drumAudio.play(type);
@@ -230,6 +298,7 @@ export class DrumEngine {
         if (matchingNote) {
           // HIT!
           matchingNote.played = true;
+          this.targetDirty = true;
           matchingNote.rating = "perfect";
           this.triggerRating("perfect");
           this.playedNotesCount++;
@@ -252,6 +321,7 @@ export class DrumEngine {
         
         if (diff <= 0.35) {
           closestNote.played = true;
+          this.targetDirty = true;
           this.playedNotesCount++;
           
           let scorePercent = 0;
@@ -290,8 +360,13 @@ export class DrumEngine {
   }
 
   updateTarget() {
+    if (!this.targetDirty) return;
+    this.targetDirty = false;
     const next = this.notesList.find(n => !n.played);
     const types = next ? this.notesList.filter(n => !n.played && n.beat === next.beat).map(n => n.type) : [];
+    const key = next ? `${next.id}:${types.join(',')}` : null;
+    if (key === this.targetKey) return;
+    this.targetKey = key;
     this.onTargetChanged(next ? { name: types.map(t => t.toUpperCase()).join(" + "), types } : null);
   }
 
@@ -328,7 +403,8 @@ export class DrumEngine {
   }
 
   updateStatsHUD() {
-    const accuracy = this.getOverallAccuracy();
+    // Live feedback uses judged targets; the final result keeps the whole-song denominator.
+    const accuracy = this.playedNotesCount > 0 ? Math.round(this.accuracySum / this.playedNotesCount) : null;
     const progressString = `${this.playedNotesCount}/${this.totalNotesCount}`;
     const progressPercent = this.totalNotesCount > 0 ? (this.playedNotesCount / this.totalNotesCount) * 100 : 0;
     
@@ -337,9 +413,22 @@ export class DrumEngine {
 
   draw() {
     if (!this.canvas) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const previous = this.lastDraw;
+    if (this.practiceMode === 'wait' && previous &&
+        previous.notes === this.notesList && previous.played === this.playedNotesCount &&
+        previous.beat === this.currentBeat && previous.width === this.canvas.width &&
+        previous.height === this.canvas.height && previous.dpr === dpr &&
+        previous.spacing === this.pixelsPerBeat && previous.line === this.judgmentLineX) return;
+    this.lastDraw = this.practiceMode === 'wait' ? {
+      notes: this.notesList, played: this.playedNotesCount, beat: this.currentBeat,
+      width: this.canvas.width, height: this.canvas.height, dpr,
+      spacing: this.pixelsPerBeat, line: this.judgmentLineX
+    } : null;
     
-    const w = this.canvas.width / (window.devicePixelRatio || 1);
-    const h = this.canvas.height / (window.devicePixelRatio || 1);
+    const w = this.canvas.width / dpr;
+    const h = this.canvas.height / dpr;
     
     // Clear canvas
     this.ctx.clearRect(0, 0, w, h);
@@ -362,10 +451,6 @@ export class DrumEngine {
         this.ctx.lineTo(x, h);
         this.ctx.stroke();
         
-        // Draw beat number indicator on top
-        this.ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
-        this.ctx.font = "9px monospace";
-        this.ctx.fillText(`${b}`, x + 4, 12);
       }
     }
 
@@ -379,16 +464,9 @@ export class DrumEngine {
       this.ctx.stroke();
     }
 
-    // Draw Lane names labels on the left background
-    LANES_ORDER.forEach((lane, index) => {
-      this.ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      this.ctx.font = "bold 11px 'Outfit', sans-serif";
-      this.ctx.fillText(lane.toUpperCase(), 12, index * laneHeight + laneHeight / 2 + 4);
-    });
-
     // Draw scrolling notes
     this.notesList.forEach(note => {
-      if (note.played && this.practiceMode === "tempo") return; // hide hit notes in tempo mode
+      if (note.played) return; // Only unplayed targets remain on the track in either mode.
       
       const laneIndex = LANES_ORDER.indexOf(note.type);
       const x = this.judgmentLineX + (note.beat - this.currentBeat) * this.pixelsPerBeat;
@@ -414,6 +492,30 @@ export class DrumEngine {
       }
     });
 
+    // Keep fixed labels readable above moving notes, with an opaque halo on the dark track.
+    this.ctx.shadowBlur = 0;
+    this.ctx.fillStyle = "#f3f4f6";
+    this.ctx.strokeStyle = "#0f1016";
+    this.ctx.lineJoin = "round";
+    this.ctx.lineWidth = 4;
+    this.ctx.font = "bold 11px sans-serif";
+    LANES_ORDER.forEach((lane, index) => {
+      const label = lane === "hihat" ? "HI-HAT" : lane.toUpperCase();
+      const y = index * laneHeight + laneHeight / 2 + 4;
+      this.ctx.strokeText(label, 12, y);
+      this.ctx.fillText(label, 12, y);
+    });
+    this.ctx.font = "11px monospace";
+    for (let b = startBeat; b <= endBeat; b++) {
+      const x = this.judgmentLineX + (b - this.currentBeat) * this.pixelsPerBeat;
+      const label = `${b}`;
+      // Leave the judgment marker clear and omit partially clipped numbers without layout reads.
+      if (x > this.judgmentLineX + 24 && x + 4 + label.length * 7 <= w - 4) {
+        this.ctx.strokeText(label, x + 4, 12);
+        this.ctx.fillText(label, x + 4, 12);
+      }
+    }
+
     // Draw vertical judgment line (판정선) on top
     this.ctx.shadowBlur = 15;
     this.ctx.shadowColor = "rgba(0, 240, 255, 0.6)";
@@ -437,7 +539,11 @@ export class DrumEngine {
 
   finish() {
     this.stop();
-    this.onTargetChanged(null);
+    this.targetDirty = false;
+    if (this.targetKey !== null) {
+      this.targetKey = null;
+      this.onTargetChanged(null);
+    }
     
     const accuracy = this.getOverallAccuracy();
     let rank = "D";
@@ -461,7 +567,13 @@ export class DrumEngine {
   }
 
   stop() {
+    if (this.startPending) this.setPlayButton("▶ 연주 시작");
+    this.startRequest = null;
+    this.startPending = false;
     this.isPlaying = false;
+    clearTimeout(this.logicTimer);
+    this.logicTimer = null;
+    this.drumAudio.cancelMetronome?.();
     cancelAnimationFrame(this.frameId);
     this.frameId = null;
   }

@@ -12,6 +12,8 @@ export class PianoRoll {
     this.onKeyTriggered = onKeyTriggered; // Callback when a virtual key is clicked/held
     this.audioCtx = null;
     this.activeOscillators = {}; // Keep track of playing virtual notes
+    this.mousePress = null;
+    this.centerTargetOnReveal = false;
     
     this.initKeyboard();
   }
@@ -37,6 +39,19 @@ export class PianoRoll {
       const keyEl = document.createElement("div");
       keyEl.classList.add("piano-key", isBlack ? "black" : "white");
       keyEl.dataset.note = note;
+      keyEl.setAttribute('role', 'button');
+      keyEl.setAttribute('aria-label', PianoRoll.getNoteName(note));
+      keyEl.tabIndex = 0;
+      keyEl.addEventListener('keydown', e => {
+        if (!['Enter', 'Space'].includes(e.code)) return;
+        e.preventDefault(); e.stopPropagation();
+        if (!e.repeat) this.triggerNoteStart(note);
+      });
+      keyEl.addEventListener('keyup', e => {
+        if (!['Enter', 'Space'].includes(e.code)) return;
+        e.preventDefault(); e.stopPropagation(); this.triggerNoteEnd(note);
+      });
+      keyEl.addEventListener('blur', () => this.triggerNoteEnd(note));
       
       // Label only white C keys to keep it clean, and Middle C (C4)
       if (!isBlack) {
@@ -52,18 +67,34 @@ export class PianoRoll {
       // Set up click & touch events to play synth sounds
       keyEl.addEventListener("mousedown", (e) => {
         e.preventDefault();
+        this.releaseMousePress();
+        const press = { note, sound: null };
+        this.mousePress = press;
         this.triggerNoteStart(note);
+        press.sound = this.activeOscillators[note];
       });
-      keyEl.addEventListener("mouseup", () => this.triggerNoteEnd(note));
-      keyEl.addEventListener("mouseleave", () => this.triggerNoteEnd(note));
+      keyEl.addEventListener("mouseup", () => this.releaseMousePress());
+      keyEl.addEventListener("mouseleave", () => {
+        if (this.mousePress?.note === note) this.releaseMousePress();
+      });
       
       keyEl.addEventListener("touchstart", (e) => {
         e.preventDefault();
         this.triggerNoteStart(note);
       }, { passive: false });
       keyEl.addEventListener("touchend", () => this.triggerNoteEnd(note));
+      keyEl.addEventListener('touchcancel', () => this.triggerNoteEnd(note));
 
       this.container.appendChild(keyEl);
+    }
+  }
+
+  releaseMousePress() {
+    const press = this.mousePress;
+    this.mousePress = null;
+    // A key under the pointer after scrolling may belong to a different input.
+    if (press && this.activeOscillators[press.note] === press.sound) {
+      this.triggerNoteEnd(press.note);
     }
   }
 
@@ -108,16 +139,29 @@ export class PianoRoll {
   }
 
   // Highlight the target key in orange that the user is supposed to play next
-  highlightTarget(note) {
-    this.clearTargets();
+  highlightTarget(note, { deferLayout = false } = {}) {
+    const previousTarget = this.container.querySelector('.piano-key.target');
     const keyEl = this.container.querySelector(`.piano-key[data-note="${note}"]`);
-    if (keyEl) {
-      keyEl.classList.add("target");
+    if (previousTarget !== keyEl) {
+      this.clearTargets();
+      if (keyEl) keyEl.classList.add("target");
+      this.centerTargetOnReveal = !previousTarget;
+    }
+    if (keyEl && !deferLayout) {
+      // Center the first target, then leave visible keys under the player's fingers.
+      const left = keyEl.offsetLeft, right = left + keyEl.offsetWidth;
+      const viewLeft = this.container.scrollLeft, viewRight = viewLeft + this.container.clientWidth;
+      if (this.centerTargetOnReveal || left < viewLeft || right > viewRight) {
+        this.container.scrollLeft = Math.max(0,
+          left - this.container.clientWidth / 2 + keyEl.offsetWidth / 2);
+      }
+      this.centerTargetOnReveal = false;
     }
   }
 
   // Clear all target highlights
   clearTargets() {
+    this.centerTargetOnReveal = false;
     const targets = this.container.querySelectorAll(".piano-key.target");
     targets.forEach(el => el.classList.remove("target"));
   }
@@ -181,6 +225,7 @@ export class PianoRoll {
   }
 
   stopAll() {
+    this.mousePress = null;
     // Stop all oscillators
     for (const note in this.activeOscillators) {
       this.stopSynthSound(Number(note));

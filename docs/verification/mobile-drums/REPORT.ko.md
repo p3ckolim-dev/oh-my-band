@@ -1,5 +1,51 @@
 # 모바일 드럼 5패드와 기본 곡 완주 검증
 
+
+## PR #2 보완·첫 성능 묶음 — 최신 기준
+
+최종 제품 SHA: `9d0143bd20be076018137e259a990fd55c19076c`. 기존 `80d106e`와 원문은 보존한다. 아래의 과거 655437/655489는 이전 제품 수치이며 현재 최종 값이 아니다. 현재 수치는 [동일 불변 production build의 전체 파일·크기·SHA-256](stage-one/revision/build-manifest.json), [자동 집계 summary](stage-one/revision/summary.json)가 원본이다. `stage-one/summary.json`의 authoritativeRevision도 같은 데이터를 가리킨다. 이 제품 뒤의 문서/근거 커밋은 제품 코드 변경과 구분한다.
+
+변경 묶음은 `349865d`의 화면/복습/P2, `03dd674`의 선택 시 모듈 로딩과 드럼 시계/렌더 분리, `742b408`·`201e16e`의 헤더 도움말/모바일 피아노 폭 보완, `9d0143b`의 오류/복구 상태를 로비 앞에 배치한 HTML 변경이다. PR은 초안이며 독립 최종 delta 검토 전이다. 1단계 마감/병합/배포를 승인받았다고 보고하지 않는다.
+
+- 844×390 로비의 제목/악기 선택을 압축하고 첫 곡 시작을 fold 안에 배치했다. 결과창은 순서를 일반 재도전 우선으로 바꾸고 크기·간격·등급 장식을 줄였다.
+- 1280×800의 제어/현재 타격과 패드 패널을 서로 다른 grid 행으로 분리했다. 작은 세로는 정상 준비를 세 단어로 줄이고 장문/괄호 안내를 도움말로 옮겼으며 로비 진입은 헤더 하나로 줄였다. 현재 곡·다음 타격·짧은 시작/정지·실패/복구는 노출한다.
+- 도움말은 모바일 탭 안내, PC 단축키 안내다. 열릴 때 같은 헤더 영역의 배경 로고/곡 문구는 visibility로 감춰 시각 중첩을 제거하고 닫으면 복구한다. 음원 오류 행은 별도로 남는다. 로컬 SVG 악기 그림, system font, 같은 밝은 파랑 동작 버튼을 사용하며 패드 식별색은 유지한다. 판정 문구는 악보 아래쪽에 두었다. 모바일 피아노는 한 열로 표시해 viewport 확장을 막는다.
+- 무실수 복습 CTA는 정확도 대신 원래 stats.mistakeMeasures 배열이 비었는지로 결정한다. 오타 후 45/45·100%도 mistakeMeasures가 있으면 복습을 유지한다. 성공 분모·정확도·판정은 바꾸지 않았다.
+- 독립 P2 피아노 Space 탈취는 공통 단축키에서 native button/role=button/input/summary의 Enter·Space를 보존해 수정했다. 실제 Escape→Space와 Escape→Enter, 피아노 건반 Enter/Space, 배경 Space 메트로놈, 드럼 native 패드를 분리한 원문은 `revision/native-input.json`이다.
+- 독립 P2 재시도는 세대 번호가 최신인 요청만 버퍼 저장/삭제·loaded·상태 이벤트를 갱신한다. `revision/retry-ordering.json`은 실제 HTTP kick 응답 #2를 지연하고 #3을 먼저 완료한 두 순서를 담는다. 오래된 실패 뒤 최신 성공, 오래된 성공 뒤 최신 실패가 각각 최신 상태를 보존했고 네 번째 정상 요청으로 복구 후 킥 sample start를 확인했다. 경고를 숨기는 방식이 아니다. 첫 손상·정상 나머지 4종·버튼 복구를 함께 검사했다.
+
+### 초기 다운로드와 준비 대기 — 같은 환경의 별도 지표
+
+기준 cafb56c와 제품 9d0143b를 같은 Python HTTP/no-store/무압축 localhost, 무제한 CPU·네트워크, 새로고침한 390×844 모바일 모의 viewport, 기본 8비트 락/대기/90 BPM 조건에서 각각 3회 측정했다. 내부 브라우저 이벤트 시각으로 계산하므로 CLI 캡처·대기 시간을 readiness로 더하지 않았다. 각 초기 snapshot은 document.fonts.ready 뒤의 관찰이다. 실제 물리 터치/출력 장치, foreground/저사양 환경은 없다.
+
+| 구분 | cafb56c | 최종 제품 |
+| --- | ---: | ---: |
+| 초기 HTML+entry JS+CSS 원문 bytes | 644602 | 138421 |
+| 관찰 초기 전송 bytes (3회 모두 같음) | 645502 + 외부 미상 | 139321 |
+| 초기 요청 수 (navigation 포함) | 4 (외부 font CSS 1 포함) | 3 (모두 local) |
+| 드럼 선택 추가 요청 / 본문 bytes | 5 / 3266480 | 7 / 3280407 |
+| 피아노 첫 곡 추가 요청 / 본문 bytes | 0 / 0 | 1 / 513691 |
+| 드럼 decode 준비 ms 3회 / 중앙값 | 88.8, 78.2, 85.2 / 85.2 | 62.3, 66.1, 87.2 / 66.1 |
+| 피아노 악보 준비 ms 3회 / 중앙값 | 31.2, 42.9, 28.6 / 31.2 | 89.5, 74.7, 67.3 / 74.7 |
+
+초기 원문은 HTML 35514 + CSS 50666 + entry JS 52241이다. 지연 모듈까지 모두 합친 HTML/JS/CSS는 666039이며 초기 다운로드와 구분한다. offline gzip 초기 budget 33306 bytes는 예측 비교용이고 실제 서버 전송은 무압축이다. 초기 전송은 Navigation/Resource Timing의 transferSize 합계이며 통상적 300-byte 브라우저 overhead가 포함된다. 기준 외부 font CSS의 transferSize=0은 Timing-Allow-Origin/캐시 제약으로 미상이지 실제 0 다운로드가 아니다. 따라서 기준의 완전한 외부 포함 총 전송량을 단정하지 않는다. 최종의 관찰된 초기 페이지 요청은 모두 local이다. 이 합계는 브라우저 Navigation/Resource Timing 기준이며 패킷 wire bytes나 페이지 timing 밖 browser chrome/favicon 트래픽까지 포함한 전체 네트워크 총량은 아니다. 캐시를 쓴 실제 운영 서비스의 다운로드·압축 조건은 이번 측정이 아니다.
+
+드럼 시작은 악기 버튼의 trusted pointerdown, 종료는 기존 5 sample decodeAudioData Promise의 전부 완료다. 로딩 중인 드럼 모듈 2개도 이 구간에 포함된다. 피아노 시작은 첫 곡 trusted pointerdown, 종료는 sheet SVG 삽입 MutationObserver다. 둘 다 내부 readiness이며 최초 음향 출력·최소 인간 대기·물리 지연이 아니다. 원문 `baseline-readiness.json`·`final-readiness.json`에 각 endpoint·요청·bytes·시각·AudioContext state가 있다. 초기 다운로드는 크게 줄지만 피아노 첫 선택은 지연 import/parse 비용을 받는 trade-off다. 3회 표본으로 준비시간의 유의한 개선을 주장하지 않는다.
+
+### 시계/렌더 분리와 최종 회귀 범위
+
+드럼은 AudioContext.currentTime을 기준으로 25ms 논리 루프에서 진행하고 입력 직전에도 같은 시계로 동기화한다. 이는 Canvas와 판정/진행 시계의 1차 분리이며 상태 콜백의 DOM 갱신까지 별도 렌더 계층으로 옮긴 것은 아니다. rAF는 draw만 수행한다. 기존 메트로놈 톤/엔벨로프를 그대로 옮겨 100ms lookahead로 예약하며 정지·BPM/음소거 때 대기 노드를 취소하고 늦은 timer에서는 몰아치지 않는다. 새 음악·효과음 합성은 추가하지 않았다. rAF를 실행하지 않은 fake audio-clock 단위 시험은 시계 진행과 예약 시각을 확인한다. 브라우저 원문의 ticks는 예약 시각 관찰이지 실제 출력 파형/드리프트 측정이 아니다. timer 자체의 background throttle과 시각 표시 지연 한계가 남으며 일반 60fps/저사양 30fps·물리 30/50ms 목표는 미검증이다. 피아노의 기존 tempo/demo timer는 이번 드럼 시계 분리와 별개로 남는다.
+
+최종 화면/직접 입력 근거는 `revision/final/clean-ui.json`, `wrong-ui.json`, `miss-ui.json`과 같은 디렉터리의 로비/연주/도움말/결과/재도전/피아노 PNG다. 각각 실제 입력이거나 자연 MISS 종료이며 hit/finish/게임 시간 조작으로 결과를 만들지 않았다. 별도 playing-layout.json/playing-*.png는 실제 부분 연주 중 일시정지 버튼/판정 문구의 배치와 정지 후 박자 유지를 확인하며 45음 완주 횟수에 추가하지 않는다. finish wrapper는 엔진이 자연히 호출할 때 원래 함수를 그대로 실행하며 원본 mistakeMeasures·45개 판정만 관찰한다. 무실수·오타 후 100%·MISS의 CTA와 원본 상태를 대조한다. `revision/help-raw.json`, `final-controls.json`, `native-input.json`, `retry-ordering.json`은 최종 서버에서 별도로 실행했다. touch burst/chord는 합성 이벤트로 명시하며 trusted mouse/keyboard와 실물 터치를 구분한다. 실제 스크린리더 청취·마이크/MIDI 하드웨어·모든 장치 오류 경로는 미검증이다.
+
+모달 관찰 순서: 결과 표시(class hidden 제거) → 동기 focus 요청 → MutationObserver의 배경 inert 설정 → 다음 task의 focus 요청이다. 재도전/닫기는 hidden 추가 → observer의 inert 해제 → async startPractice의 준비/화면 전환 → 다음 task의 보이는 조작 focus 요청 순서다. 요소를 DOM에서 제거하지 않으며 visibility/opacity 전환으로 감춘다. 자동 진입 코드는 다시 변경하지 않았고, 독립 보고서가 따로 지적한 종료 후 복귀 요청만 추가했다. **자동 진입과 종료 후 복귀 모두 미확인**으로 유지한다. Tab 자체 접근과 순환 성공을 자동 초점 성공으로 확대하지 않는다. 최종 modal-keys.json에는 BODY에서 Escape만 누르면 닫히지 않고, Tab으로 모달에 들어간 뒤 Escape는 닫힌 관찰도 남겼다. 이를 모달 Escape 전체 통과로 보고하지 않으며 자동 진입 원인과 함께 독립 대조/총괄 판단에 인계한다. 총괄 프로토콜의 native dialog 대조는 구현자가 수행하지 않았으며 최종 독립 검토에서만 1회 허용된다.
+
+초기 수집 실패는 통과에서 제외했다. display:contents 컨테이너를 visible selector로 기다린 수집기 오류는 실제 pad selector로 보정했다. viewport 전환 때 남은 visual zoom으로 입력이 HTML로 가는 경우는 fresh task-owned tab/scale=1 확인으로 분리했다. 현재 버튼 touch-action은 manipulation이고 pad는 기존 none이다. 이전 중간 JSON 측정은 revision/interim-* 아래와 각 제품 SHA에 남기며 최신 판정에 섞지 않는다. 중간 PNG 원본은 작업자 로컬 archive에 보존하고 공개 PR에는 최종 PNG를 중심으로 남긴다. 공개 내용은 전체 파일 allowlist·기존 sample hash·개인 경로/일반 secret 패턴으로 검사하고 로그의 줄끝 공백만 정규화한다.
+
+후속은 최종 독립 delta 검토와 허용된 모달 대조, 피아노 시계/예약의 추가 분리와 실제 foreground/저사양·음향 계측이다. 합주·선택무대·PWA는 수행하지 않았다. PR 초안·마감/병합/배포 보류를 유지한다.
+
+
+
 2026-12-19 KST, Orca 내장 Chromium 브라우저, 이 Mac에서 실행했다. 시작 기준은 원격 `main`의 `c430b93188ba9a700f4f3cf3c3ac00d01614db37`이다. 전용 브랜치 `fix/mobile-drum-pads`에서 작업했고 기존 사용자 변경은 없었다. `DESIGN.md`를 읽었으며 저장소와 상위 경로에 별도 `AGENTS.md`는 없었다.
 
 ## 증상과 개선
@@ -130,3 +176,55 @@ python3 docs/verification/mobile-drums/verify-browser.py regression
 ## 남은 한계
 
 실제 폰, 실제로 들리는 음향과 출력 지연, 마이크 음역 감지, 전자드럼/피아노 MIDI 장치, trusted 멀티터치 제스처는 미검증이다. 브라우저 이벤트·판정 통과가 음향이나 MIDI 통과를 의미하지 않는다. 모바일 Safari/Android Chrome 실기기 호환성도 별도 확인이 필요하다. 844×390 결과 안내 숨김은 위 CSS 수정 뒤의 새 실제 화면 증거로 해소를 확인했다. 후속 실행 후 누적 console에는 5악기 샘플의 `EncodingError: Unable to decode audio data` 및 합성음 fallback 경고가 있으며, 실제 소리의 정상 여부를 청취 검증하지 않았다. 병합과 공개 배포는 수행하지 않는다.
+
+
+## 초기 ASTRYX 1단계 기록 — 80d106e 역사 근거 (최신 수치는 위 보완 기록 참조)
+
+기준은 원격 main `cafb56c4939c5d586be2f30df0d580c7348b80c7`이다. 시작 작업 트리는 깨끗했고 별도 `astryx-stage-one` 작업공간/브랜치를 만들었다. 제품 수정 전에 production 기준 빌드를 별도 로컬 서버에 보존하고 세 크기 직접 완주, 키보드/피아노, 합성 연타/동시입력 및 손상 음원 관찰을 끝냈다. 과거 작업공간·개인 설정·공개 서비스·의존성 잠금 파일·음악 자료는 변경하지 않았다.
+
+첫 화면 비교: [이전 390×844](stage-one/before-lobby-390x844.png) → [이후 390×844](stage-one/after-lobby-390x844.png). 같은 디렉터리의 `before/after-lobby-{844x390,1280x800}.png`와 `ready/playing/result/retry` 캡처를 함께 볼 수 있다. 긴 카드 설명을 짧은 악기 버튼으로 줄이고 곡 전체를 이름 있는 시작 버튼으로 만들었다. 설정과 커스텀 악보는 native details로 접었다. 드럼 5패드, 기존 피아노/악보/자동연주/메트로놈과 음원 권리 링크를 보존했다. 음원 준비 실패가 콘솔에만 남던 문제에는 항상 보이는 상태와 다시 준비 버튼을 추가했다. PC 로비 버튼은 기존처럼 로고 홈으로도 접근한다.
+
+### 실제 참고 관찰과 적용
+
+[Astryx 홈](https://astryx.atmeta.com/)과 [InfoTip](https://astryx.atmeta.com/components/InfoTip)을 Orca 실제 브라우저로 열었다. `astryx-home.png`, `astryx-infotip.png`, `astryx-observations.json`에 출처·실제 동작·계산 스타일을 보존했다. 중립 배경과 파란 강조, 큰 제목/작은 보조문구, 넉넉한 그룹 간격, 둥근 컨트롤, 이름 있는 정보 버튼을 관찰했다. InfoTip은 hover/focus 미리보기 중 expanded=false, Enter 고정 후 true, Escape 후 false 및 초점 유지, 모바일 viewport의 바깥 클릭 후 false였다. DOM tooltip 노드가 닫힌 뒤 남는 것은 표시 중이라는 의미가 아니다. 계산 스타일은 노드별 값이며 Astryx 전체 토큰의 정확한 복제라고 주장하지 않는다.
+
+적용은 system font, 중립 표면, 12/16/24px 중심 간격, 선택 테두리와 명시적 focus-visible, 44px 정보 버튼, hover/focus 및 탭 고정/닫기이다. 짧은 도움말은 헤더 내부 높이 56px에 제한해 패드와 겹치지 않는다. 긴 도움말/선택적 장치 설정은 접으며 필수 다음 음·진행·음원 오류/복구는 연주 영역에 남긴다. React/StyleX와 새 런타임은 설치하지 않았다.
+
+### 조건·방법·첫 측정
+
+Orca Chromium desktop, 로컬 production `/oh-my-band/`, 390×844·844×390 모바일 viewport emulation과 1280×800 PC, CPU/네트워크 무제한(localhost), 크기별 기본 8비트 락 90 BPM 대기 모드 1회씩 전후 비교다. 모든 직접 완주는 trusted mouse pointer이며 실제 폰 손가락 입력은 아니다. reload 캐시는 warm/304일 수 있다. 최초 탭 로딩과 내부 캡처 대기/다른 탭 작업이 포함되며, 백그라운드 탭 scheduling 상태까지 강제로 같게 통제하지 못했다. 따라서 프레임/실제 준비시간의 유효한 성능 개선 판정은 하지 않는다.
+
+`before-raw.json`, `after-raw.json`에는 전체 입력 시각, AudioBufferSourceNode.start 관찰 시각/WebAudio clock, rAF 간격, long task, 리소스, 결과·재도전 값을 보존했다. 패드 입력은 준비 중 5종 + 완주 45회 = 50회이고 sample start도 각각 50회였다. 계측 wrapper는 원래 start를 그대로 실행한다. hit/finish 호출, 게임 시간 변경 또는 합성 이벤트로 완주를 대신하지 않았다. `after-final-raw.json`은 최종 JS의 390×844 추가 직접 완주와 결과 초점/배경 inert 관찰이다. 나머지 두 크기 완주 뒤의 변경은 비선택 배지 visibility, 도움말 종료 시 피아노 target 보존, 곡 시작 scroll reset 및 기록 모달 입력 가드다. 이 경계는 별도 controls/help와 추가 세로 완주로 검사했고, 두 크기의 정상 완주 엔진·곡·판정 로직은 변경하지 않아 직접 완주 근거를 재사용한다.
+
+| 내부 브라우저 지표 | 이전 | 이후 | 해석 |
+| --- | --- | --- | --- |
+| 390×844 입력→sample 예약 중앙값 / p95 | 0.1 / 0.3 ms | 0.1 / 0.2 ms | 음향 출력 지연 아님 |
+| 844×390 입력→sample 예약 중앙값 / p95 | 0.1 / 0.5 ms | 0.1 / 0.2 ms | 50회 입력, 표본 작음 |
+| 1280×800 입력→sample 예약 중앙값 / p95 | 0.1 / 0.2 ms | 0.1 / 0.2 ms | 실물 터치 통과 주장 없음 |
+| rAF p95 (세 크기) | 약 1017 ms | 약 1017 ms | 백그라운드 제한 포함, FPS 판정 불가 |
+| 최초 scripted pad→예약 시점(nav 기준, 세 크기) | 4002–5126 ms | 4215–5518 ms | 캡처·CLI 대기 포함, 최소 연주 준비시간 아님 |
+
+`summary.json`은 마지막 전후 원문의 집계다. 첫 연주 가능 시점은 최소 readiness를 직접 검출하지 못했으며 위 최초 실제 sample 예약을 관찰 상한으로 남긴다. 별도 `before/after-budget.json` navigation 1회에서는 DOMContentLoaded 48.8 / 78.9 ms, 버튼 존재 관찰 약 700 / 689 ms로 초기화 근거를 보존한다. DOMContentLoaded는 샘플 decode나 물리 출력 준비를 보장하지 않는다. 실제 출력 드리프트/끊김, 물리 터치→음향 중앙값/p95는 **미측정(null)** 이며 0으로 기록하지 않았다. 오디오 clock은 예약 시각 관찰용이고 이상적인 박자와 실제 출력 파형 비교 자료가 없다. 일반 60fps/저사양 30fps 및 물리 30/50ms 목표는 미검증이다.
+
+| 본문 byte budget (별도 cache:reload fetch, 압축 없는 로컬 서버) | 이전 | 이후 |
+| --- | ---: | ---: |
+| HTML+JS+CSS | 644602 | 655489 |
+| JS | 569662 | 575316 |
+| CSS | 39940 | 44987 |
+| 기본 피아노 악기 sample 요청 | 0 | 0 |
+| 드럼 선택 추가 sample 요청 / 본문 합계 | 5 / 3266480 | 5 / 3266480 |
+
+본문은 약 10.8 kB 증가했다. Google font CSS 요청은 1→0으로 줄고 system font를 사용한다. 이것을 총 전송량 개선으로 보고하지 않는다. warm 리소스 transferSize=0/300은 캐시/304 또는 외부 Timing-Allow-Origin 제한일 수 있어 다운로드 0으로 해석하지 않는다. 강제 fetch budget은 UI 흐름의 warm 전송과 별도 시행이다. sample별 bytes와 duration은 budget 원문에 있다. 아직 500 kB 초과 JS 경고가 남는다.
+
+### 회귀와 한계
+
+- 세 크기 모두 45음 trusted 화면 패드 직접 완주, 100%, 45/45 결과 및 재도전 0/45 초기화를 확인했다. 준비 상태의 기존 5패드 각각 직접 입력도 포함한다.
+- 전후 S/D/J/K/Space trusted 키보드와 피아노 C4 진행·악보 SVG·메트로놈/자동연주 시작정지를 확인했다. `before/after-controls.json` 참조. 합성 touch pointer 20회 연타+2패드 same-task 입력은 각 22회 예약이었다. 실제 동시 멀티터치, 사람 연타 속도, 소리 중복 인지 검증은 아니다. 권한 가드 관찰에서 마이크/MIDI 요청은 0회다.
+- `help-raw.json`의 세 크기 도움말 열림/aria-controls·describedby·이름, 바깥 패드 탭 닫기 시 예약 0회, 초점 복귀, 다음 새 패드 1회, Escape, Enter/Space가 모두 통과했다. `hover-focus.json`은 PC hover/focus 미리보기다. 패드 최소 폭은 80/60/100px, 도움말 버튼 최소 44px이고 도움말 rect와 패드 rect는 겹치지 않는다. ARIA/DOM·키보드 검증이며 실제 스크린리더 음성 청취는 미검증이다.
+- 닫기/전환/blur/숨김/결과·기록 모달에서 입력을 정리하며 피아노 건반 keyboard activation과 touchcancel을 지원한다. 결과 모달은 이름·aria-modal·초점 이동·Tab 순환과 배경 inert를 구현했지만 추가 직접 완주의 modalFocus는 backgroundInert=true / focus=빈 문자열이었다. 두 차례 보완 후에도 같은 관찰이 남아 앱 초점 동작과 Orca 입력 후 초점 보호의 영향을 아직 분리하지 못했다. 결과 모달 초점 이동·Tab 순환은 통과로 보고하지 않으며 독립 검토/코디네이터 판단을 기다린다. 물리 MIDI/마이크 및 장시간 모든 중단 조합은 미검증이다.
+- 격리된 local server의 kick.wav만 손상시켰다. 기준은 EncodingError 콘솔 경고에도 준비 완료를 표시했다. 수정판은 실패+다시 준비가 보였고 원본 복원 뒤 직접 버튼으로 준비 완료를 확인했다. `before/after-failure.json`, `sample-failure.png` 참조. 기존 대체음 코드만 유지하며 새 음원/효과음은 만들지 않았다.
+- production base path에서 위 검사를 실행했고 build, 기존 node 3개 시험, 기존 production allowlist/sample hash/privacy audit, diff check가 통과했다. 최종 원문은 `stage-one/checks.txt`이다. 새 증거에 개인 경로/비밀값이 없는지 추가 검사했다. 기존 audit 결과도 현재 dist로 갱신했다.
+
+초기 자체 검증에서 잘못 변환한 instrument-cards 컨테이너 때문에 드럼 선택이 연결되지 않는 오류를 발견해 수정했다. 재검증 중 고정 헤더에 가려진 reload 스크롤은 상단 정렬로, PC에서 기존에 숨겨지는 로비 버튼은 로고 홈 입력으로 수집기를 보정했다. 새 sample 상태가 작은 가로에서 헤더 뒤에 들어가던 것은 곡 시작 시 scroll reset으로 수정했다. 실패 시행을 통과 수에 넣지 않았다. 독립/블라인드 검토가 아닌 구현자의 자체 검증이며 별도 독립 검토는 코디네이터 담당이다.
+
+다음 단계에서 합의할 것은 (1) foreground 측정 환경 확보와 실물 터치/음향 계측 가능 장치, (2) abcjs가 포함된 초기 JS의 지연 로딩 경계, (3) WebAudio 시계·렌더 분리 및 메트로놈 예약 기준이다. 후속 전체 범위인 필요 sample 재생 전 준비·무대/악기 지연 로딩·기기별 품질·GemJam의 오디오 지침 검토·장구 1인 합주·선택적 경량 3D·PWA/오프라인/캐시 갱신은 이번 단계 완료가 아니다. 외부 샘플 수집, 설치·추가 과금, 병합·배포·운영 변경은 하지 않았다.

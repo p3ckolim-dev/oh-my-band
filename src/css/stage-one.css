@@ -1,0 +1,260 @@
+/* Astryx-inspired hierarchy with native controls; no component runtime required. */
+:root { --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body.piano-mode, body.drum-mode { background-image: none; background-color: #101114; }
+body.light-theme { background-color: #f6f7f9; }
+button, summary { font: inherit; touch-action: manipulation; }
+button { color: inherit; }
+button:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #78abff; outline-offset: 3px;
+}
+button:active { transform: translateY(1px); }
+header { padding: 0 20px; gap: 12px; }
+.logo-section { min-width: 0; }
+.logo-section h1 { font-size: 20px; flex-wrap: nowrap; }
+.logo-text { background: none; color: var(--text-primary); -webkit-text-fill-color: currentColor; font-size: 20px; white-space: nowrap; }
+.logo-icon { font-size: 20px; }
+#header-version { font-size: 10px; }
+.header-actions { gap: 8px; flex-shrink: 0; }
+.header-actions button { min-width: 44px; min-height: 44px; }
+.status-badge { max-width: 260px; }
+.help-trigger { border: 1px solid #667084; border-radius: 50%; background: transparent; cursor: pointer; }
+#play-help-tip { position: fixed; z-index: 1100; top: 4px; left: 12px; width: min(480px, calc(100vw - 188px)); height: 56px; overflow: auto; padding: 8px 12px; border: 1px solid #78abff; border-radius: 8px; background: #242832; color: #fff; font-size: 12px; line-height: 18px; text-align: left; }
+.instrument-selection-section { margin-bottom: 24px; }
+.selection-title-group { text-align: left; margin-bottom: 20px; }
+.selection-title-group h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 650; letter-spacing: -.04em; background: none; color: var(--text-primary); -webkit-text-fill-color: currentColor; }
+.selection-title-group p { font-size: 14px; margin-top: 8px; }
+.instrument-cards { flex-direction: row; gap: 12px; }
+.instrument-card { width: 50%; min-width: 0; min-height: 96px; padding: 20px; text-align: left; border-radius: 12px; background: #1c1f26; border: 1px solid #454b59; box-shadow: none; gap: 16px; transition: background-color .15s; }
+.instrument-card.active, .instrument-card:hover { border-color: #78abff; box-shadow: none; transform: none; background: #23334d; }
+.instrument-card.piano-card.active, .instrument-card.drum-card.active { border-color: #78abff; box-shadow: none; }
+.instrument-card .active-badge { border: 0; color: #bdd5ff; background: transparent; }
+.instrument-card:not(.active) .active-badge { visibility: hidden; }
+.instrument-card .card-glow { display: none; }
+.instrument-card .card-icon { font-size: 32px; }
+.instrument-card h3 { font-size: 20px; margin-bottom: 4px; }
+.instrument-card p { font-size: 13px; line-height: 1.4; }
+.active-badge { position: static; font-size: 11px; padding: 4px 8px; color: #bdd5ff; border: 0; background: transparent; white-space: nowrap; }
+.lobby-dashboard-grid { display: flex; flex-direction: column; gap: 16px; }
+.glass-card { box-shadow: none; backdrop-filter: none; transition: none; }
+.modal-overlay { transition: none; }
+.modal-content { animation: none; }
+#result-modal .modal-actions .btn { transition-property: background-color, color, border-color, box-shadow, filter, transform; }
+.songs-card { background: transparent; border: 0; padding: 0; }
+.songs-list { max-height: none; gap: 8px; overflow: visible; }
+.song-item { width: 100%; min-height: 80px; padding: 16px; text-align: left; border: 1px solid #454b59; border-radius: 10px; background: #1c1f26; box-shadow: none; }
+.song-item:hover { transform: none; box-shadow: none !important; }
+.song-info { min-width: 0; }
+.song-title { font-size: 16px; overflow-wrap: anywhere; }
+.song-meta { flex-wrap: wrap; font-size: 12px; }
+.song-item .play-btn { width: auto; height: auto; padding: 10px 16px; border-radius: 24px; flex-shrink: 0; font-size: 14px; background: #bad3ff; color: #112340; border: 0; box-shadow: none; }
+summary { cursor: pointer; min-height: 44px; padding: 12px 0; font-weight: 600; }
+.control-card { padding: 0 16px; }
+.control-card > .panel-title { display: none; }
+.custom-song-box { padding-top: 0; border-top: 0; }
+.custom-song-box .panel-title { display: none; }
+#sample-status { font-size: 12px; line-height: 1.4; padding: 8px 12px; border-left: 3px solid #78abff; margin-bottom: 8px; }
+#retry-samples { min-height: 44px; padding: 6px 12px; background: #23334d; border: 1px solid #78abff; border-radius: 8px; }
+.selector-option { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.feedback-bar { border-color: #454b59; box-shadow: none; }
+.target-note-label { text-shadow: none; }
+.drum-kit-card .panel-title, .drum-canvas-card .panel-title { font-size: 13px !important; }
+.drum-canvas-card .panel-title > span + span, .piano-roll-card .panel-title > span + span { display: none; }
+body.light-theme .instrument-card, body.light-theme .song-item { background: #fff; border-color: #a0a9b8; color: #182130; }
+body.light-theme .instrument-card.active { background: #dceaff; border-color: #2463be; }
+@media (max-width: 900px) {
+  .container { padding: 84px 16px 24px; }
+  header { padding: 0 12px; }
+  .logo-section h1 { gap: 6px; }
+  .logo-icon, #header-version { display: none; }
+  .logo-text { font-size: 17px; }
+  .status-badge { display: none !important; }
+  .instrument-card { padding: 14px 10px; min-height: 96px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .instrument-card .card-icon { display: none; }
+  .instrument-card h3 { font-size: 20px; }
+  .instrument-card p { font-size: 12px; }
+  .active-badge { padding: 0; }
+  .instrument-selection-section { margin-bottom: 20px; }
+  .selection-title-group h2 { font-size: 25px; }
+  .song-item { padding: 12px; }
+  .song-item .play-btn { padding: 10px 12px; }
+  #header-song-title { display: none !important; }
+  body.drum-mode.practice-active .container { padding-top: 72px; }
+  body.drum-mode.practice-active #sample-status { margin-bottom: 4px; padding: 4px 8px; }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  body.drum-mode.practice-active #sample-status { font-size: 11px; padding: 2px 8px; }
+  body.drum-mode .practice-view { gap: 6px; }
+  body.drum-mode .practice-control-bar { padding: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Revision: one control row, a separate score surface, compact results. */
+.card-icon svg { width: 40px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.card-icon svg .key-cap { fill: currentColor; }
+.instrument-card .card-icon { display: block; line-height: 1; filter: none; }
+.instrument-card:hover .card-icon { transform: none; }
+.logo-icon { display: none; }
+.logo-section .logo-text { color: var(--text-primary); }
+.logo-section .logo-icon { display: none !important; }
+.logo-section .logo-text { -webkit-text-fill-color: var(--text-primary) !important; }
+header:has(#play-help-tip:not([hidden])) .logo-section { visibility: hidden; }
+.lobby-view .song-item:hover { border-color: #78abff; }
+.theme-toggle-icon, .fullscreen-icon { font-size: 0; }
+.theme-toggle-icon::after { content: '☾'; font-size: 24px; }
+.fullscreen-icon::after { content: '⛶'; font-size: 24px; }
+.btn-primary, .btn-play, .btn-play:hover { background: #bad3ff; color: #112340; border-color: #bad3ff; box-shadow: none; }
+.btn, .btn:hover { box-shadow: none; text-shadow: none; font-family: var(--font-sans); }
+.text-cyan, .text-green, .text-orange { text-shadow: none; }
+#target-note-info, .drum-kit-card .drum-pad-help { display: none; }
+body.drum-mode #btn-back-lobby { display: none; }
+body.drum-mode.practice-active .practice-view {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'side-control side-control' 'main-play instrument';
+  height: auto; min-height: 0; gap: 16px;
+}
+body.drum-mode .practice-side-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+body.drum-mode .practice-control-bar { flex-direction: row; align-items: center; padding: 12px; gap: 12px; }
+body.drum-mode .metronome-control-group { flex-direction: row; align-items: center; width: auto; min-width: 0; padding: 0; gap: 8px; border: 0; background: transparent; }
+body.drum-mode .bpm-slider-container { min-width: 0; }
+body.drum-mode .practice-action-group { width: auto; }
+body.drum-mode .feedback-bar { padding: 12px; gap: 8px; min-width: 0; }
+.feedback-left, .feedback-right { flex-wrap: wrap; min-width: 0; }
+.drum-canvas-card, .drum-kit-card { padding: 12px; background: #191c22; border: 1px solid #454b59; }
+body.light-theme .drum-canvas-card, body.light-theme .drum-kit-card { background: var(--bg-secondary); }
+body.light-theme .drum-stats b { color: var(--text-primary); }
+.drum-pad { box-shadow: none !important; filter: none; }
+.drum-pad.target { filter: none; border-style: dashed; }
+.drum-pad.active { box-shadow: none !important; filter: brightness(1.15); }
+.drum-pad .pad-name, .drum-pad .pad-key { color: #f3f4f6; background: #0f1016; opacity: 1; padding: 1px 4px; border-radius: 3px; }
+.drum-rating-container { top: auto; bottom: 8px; transform: translateX(-50%); }
+.drum-rating-text { font-size: 20px; text-shadow: none; }
+.drum-rating-text.show { animation: none; transform: none; opacity: 1; }
+#sample-status { flex: 0 0 auto; }
+#result-modal .modal-content { padding: 20px; border-radius: 12px; background: #1c1f26; box-shadow: none; animation: none; }
+#result-modal .modal-crown { display: none !important; }
+#result-modal .modal-header h2 { margin: 0; font: 650 22px var(--font-sans); background: none; -webkit-text-fill-color: currentColor; }
+#result-modal .modal-composer { margin: 4px 0; font-size: 12px; }
+#result-modal .modal-body { margin: 12px 0; gap: 12px; }
+#result-modal .result-rank-wrapper { width: auto; height: auto; flex-direction: row; gap: 8px; margin: 0; }
+#result-modal .rank-badge { width: 44px; height: 44px; font-size: 28px; color: var(--text-primary); background: var(--bg-secondary); box-shadow: none; text-shadow: none; border: 0; animation: none; }
+#result-modal .rank-label { margin: 0; font-size: 11px; color: var(--text-secondary); }
+#result-modal .modal-stats-grid { gap: 8px; }
+#result-modal .modal-stat-item { border: 0; padding: 6px; gap: 2px; background: transparent; }
+#result-modal .modal-actions { gap: 8px; }
+#result-modal .modal-actions button { min-height: 44px; padding: 8px 12px; }
+#result-modal #modal-drum-review { margin: 8px 0; }
+body.light-theme #result-modal .modal-content { background: #fff; }
+@media (max-width: 900px) {
+  .instrument-card .card-icon { display: block; }
+  .instrument-card .card-icon svg { width: 28px; height: 22px; }
+  .instrument-card { flex-direction: row; align-items: center; }
+  body.practice-active #header-song-title { display: inline-block !important; font-size: 12px; max-width: 180px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body.practice-active .logo-text { font-size: 0; }
+  body.practice-active .logo-text::after { content: '‹ 곡 선택'; font-size: 13px; }
+  body.drum-mode .practice-side-controls { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.drum-mode.practice-active .practice-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: 'side-control' 'main-play' 'instrument'; gap: 8px; }
+  body.drum-mode .feedback-bar { flex-direction: row; padding: 8px 12px; }
+  body.drum-mode .feedback-right { display: none; }
+  body.drum-mode .feedback-left { justify-content: space-between; }
+  body.drum-mode .drum-canvas-card, body.drum-mode .drum-kit-card { padding: 10px; }
+  body.drum-mode .practice-control-bar { flex-wrap: nowrap; padding: 8px; }
+  body.drum-mode .practice-action-group { width: auto; flex-shrink: 0; }
+  .drum-stats { margin-bottom: 8px; }
+  header .logo-section { flex: 1; min-width: 0; }
+  header .logo-section h1 { min-width: 0; overflow: hidden; }
+  #header-mode-badge { display: none !important; }
+  body.practice-active #header-song-title { max-width: 140px; }
+  .piano-roll-card, .sheet-music-card { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  .container { padding-top: 72px; }
+  .selection-title-group { margin-bottom: 8px; }
+  .selection-title-group h2 { font-size: 22px; margin: 0; }
+  .selection-title-group p { display: none; }
+  .instrument-selection-section { gap: 8px; margin-bottom: 8px; }
+  .instrument-card { min-height: 60px; padding: 8px 12px; }
+  .instrument-card .active-badge, .instrument-card p { display: none; }
+  .songs-card > .panel-title { margin-bottom: 8px; }
+  .song-item { min-height: 64px; }
+  body.drum-mode.practice-active .practice-view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: 'side-control side-control' 'main-play instrument'; }
+  body.drum-mode .practice-side-controls { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; }
+  body.drum-mode .feedback-bar { align-items: center; }
+  #result-modal .modal-content { padding: 12px; max-width: 640px; }
+  #result-modal .modal-body { flex-direction: row; gap: 12px; align-items: center; margin: 6px 0; }
+  #result-modal .result-rank-wrapper { flex-direction: column; flex-shrink: 0; gap: 0; }
+  #result-modal .modal-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #result-modal .modal-actions { flex-direction: row; flex-wrap: wrap; }
+  #result-modal .modal-actions button { width: auto; flex: 1; }
+  #result-modal #btn-modal-wait-retry { flex-basis: 100%; }
+}
+
+/* Piano: keep the current score and a usable keybed in the same viewport. */
+body.piano-mode.practice-active .container { height: 100dvh; min-height: 0; padding: 76px 16px 12px; overflow: hidden; }
+body.piano-mode.practice-active .practice-view { flex: 1; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: 'main-play side-control' 'instrument instrument'; gap: 12px; }
+body.piano-mode #btn-back-lobby { display: none; }
+body.piano-mode .practice-side-controls { min-height: 0; gap: 8px; }
+body.piano-mode .feedback-bar { order: -1; padding: 8px 12px; gap: 8px; }
+body.piano-mode .feedback-left { gap: 12px; }
+body.piano-mode #target-note-caption { font-size: 12px; white-space: nowrap; }
+body.piano-mode .target-note-label { font-size: 20px; }
+body.piano-mode .feedback-right { font-size: 12px; }
+body.piano-mode .practice-control-bar { padding: 12px; gap: 8px; }
+body.piano-mode .metronome-control-group { padding: 0; border: 0; background: transparent; }
+body.piano-mode .practice-action-group { gap: 8px; }
+body.piano-mode .practice-action-group .btn { min-height: 44px; font-size: 13px; }
+body.piano-mode #btn-demo-autoplay { color: #bdd5ff !important; border-color: #667084 !important; box-shadow: none; }
+body.piano-mode .sheet-music-outer { display: flex !important; flex-direction: column; min-height: 0; padding-top: 0; gap: 4px; }
+body.piano-mode .sheet-music-boundary-hud { position: static; flex: 0 0 24px; gap: 12px; }
+body.piano-mode .boundary-badge { padding: 3px 10px; box-shadow: none; backdrop-filter: none; }
+body.piano-mode .boundary-progress-container { top: 26px; height: 3px; }
+body.piano-mode .sheet-music-card { flex: 1; min-height: 0; height: auto; padding: 8px; overflow: auto; justify-content: flex-start; }
+body.piano-mode #sheet-music-container, body.piano-mode .sheet-music-header { flex-shrink: 0; }
+body.piano-mode .sheet-music-header { margin: 0 0 4px; padding: 0; border: 0; text-align: left; }
+body.piano-mode .sheet-music-header h3 { display: none; }
+body.piano-mode .sheet-music-header span { font-size: 11px; }
+body.piano-mode .piano-roll-card { padding: 8px; min-width: 0; }
+body.piano-mode .piano-roll-card .panel-title { margin-bottom: 4px !important; font-size: 12px !important; }
+body.piano-mode .piano-keys-container { height: 160px; overflow-x: auto; overflow-y: hidden; box-shadow: none; border-radius: 6px; }
+body.piano-mode .piano-key.white { flex: 1 0 44px; }
+body.piano-mode .piano-key.black { flex: 0 0 28px; width: 28px; max-width: 28px; margin-left: -14px; margin-right: -14px; }
+body.piano-mode .piano-key.target { box-shadow: none; }
+@media (max-width: 900px) {
+  body.piano-mode.practice-active .container { padding: 72px 12px 8px; }
+  body.piano-mode.practice-active .practice-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'side-control' 'main-play' 'instrument'; gap: 8px; }
+  body.piano-mode .feedback-bar { flex-direction: row; align-items: center; }
+  body.piano-mode .feedback-left, body.piano-mode .feedback-right { width: auto; }
+  body.piano-mode .feedback-right { margin-left: auto; }
+  body.piano-mode .practice-control-bar { flex-direction: row; gap: 8px; padding: 6px; }
+  body.piano-mode .metronome-control-group { flex: 1; min-width: 0; width: auto; flex-direction: row; gap: 6px; }
+  body.piano-mode .bpm-slider-container { width: auto; min-width: 0; flex: 1; gap: 4px; }
+  body.piano-mode .bpm-display { font-size: 11px; white-space: nowrap; min-width: 44px; }
+  body.piano-mode .tempo-slider { min-width: 0; width: 100%; }
+  body.piano-mode .btn-icon-toggle { flex-shrink: 0; width: 44px; height: 44px; }
+  body.piano-mode .practice-action-group { width: auto; flex-direction: row; }
+  body.piano-mode .practice-action-group .btn { padding: 6px 8px; white-space: nowrap; width: auto; flex: 1; }
+}
+@media (max-width: 599px) {
+  body.piano-mode .practice-control-bar { flex-wrap: wrap; }
+  body.piano-mode .metronome-control-group { flex-basis: 100%; }
+  body.piano-mode .practice-action-group { width: 100%; }
+}
+@media (max-width: 900px) and (max-height: 500px) {
+  body.piano-mode .practice-side-controls { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; }
+  body.piano-mode .feedback-bar { padding: 6px 8px; }
+  body.piano-mode .feedback-right { display: none; }
+  body.piano-mode .practice-control-bar { padding: 2px 6px; }
+  body.piano-mode .piano-keys-container { height: 112px; }
+  body.piano-mode .piano-roll-card .panel-title { display: none; }
+  body.piano-mode .sheet-music-header { display: none; }
+}
+@media (min-width: 600px) and (max-width: 900px) and (max-height: 500px) {
+  body.piano-mode.practice-active .practice-view {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'side-control side-control' 'main-play instrument';
+  }
+  body.piano-mode .piano-roll-card { align-self: end; }
+}

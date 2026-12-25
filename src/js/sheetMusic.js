@@ -1,4 +1,4 @@
-import abcjs from 'abcjs';
+import renderAbc from 'abcjs/src/api/abc_tunebook_svg.js';
 import { PianoRoll } from './pianoRoll.js';
 
 export class SheetMusicController {
@@ -27,6 +27,23 @@ export class SheetMusicController {
     this.isDemoPlaying = false;      // Auto Play Demo flag
     this.tempoBPM = 80;
     this.tempoTimer = null;
+    this.waitTickAt = null;
+    this.metronomeFrame = null;
+    this.metronomeDisplayTick = null;
+    this.metronomeGeneration = 0;
+    this.tempoWindowStart = null;
+    this.tempoWindowEnd = null;
+    this.tempoTimerVersion = 0;
+    this.tempoFrame = null;
+    this.tempoMarks = new Map();
+    this.tempoWindowStatus = null;
+    this.tempoDisplayTick = null;
+    this.tempoResultSent = false;
+    this.tempoDisplayedIndex = null;
+    this.tempoDisplayedDeadline = null;
+    this.tempoCursorDestination = null;
+    this.tempoSvgNotes = null;
+    this.tempoCueIndex = null;
     this.mode = "wait"; // 'wait' or 'tempo'
     
     // Metronome Sound details
@@ -40,17 +57,42 @@ export class SheetMusicController {
     // Playback Cursor
     this.cursorEl = null;
     
-    // Cooldown window to prevent double-triggering / skipping notes
-    this.lastCorrectNoteTime = 0;
+    this.resetInputHistory();
+  }
+
+  resetInputHistory() {
+    this.directInputTimes = new Map();
+    this.lastCorrectNoteTime = -Infinity;
+    this.lastMicInputTime = -Infinity;
+    this.lastMicNote = null;
+    this.noteWindowPlayed = false;
   }
 
   setMode(mode) {
     this.mode = mode;
     this.stopMetronome();
+    this.resetInputHistory();
   }
 
   setBPM(bpm) {
-    this.tempoBPM = Number(bpm);
+    const nextBPM = Number(bpm);
+    if (!Number.isFinite(nextBPM) || nextBPM <= 0) return;
+    if (this.mode === 'tempo' && this.isTempoPlaying && this.tempoWindowEnd !== null) {
+      const now = performance.now();
+      this.syncTempoClock(now);
+      if (this.isTempoPlaying) {
+        const fraction = Math.min(1, Math.max(0, (now - this.tempoWindowStart) / (this.tempoWindowEnd - this.tempoWindowStart)));
+        this.tempoBPM = nextBPM;
+        const duration = this.tempoDuration();
+        this.tempoWindowStart = now - fraction * duration;
+        this.tempoWindowEnd = this.tempoWindowStart + duration;
+        this.reserveTempoWindow();
+        this.publishTempoCue();
+        this.queueTempoDisplay();
+      } else this.tempoBPM = nextBPM;
+      return;
+    }
+    this.tempoBPM = nextBPM;
     if (this.isMetronomePlaying) {
       this.restartMetronomeTimer();
     }
@@ -68,6 +110,7 @@ export class SheetMusicController {
     this.notesPlayed = 0;
     this.correctNotesPlayed = 0;
     this.accuracy = 100;
+    this.resetInputHistory();
 
     this.cursorEl = document.getElementById("playback-cursor");
     if (this.cursorEl) {
@@ -78,15 +121,19 @@ export class SheetMusicController {
     let staffWidth = 800; // Fallback width
     if (container) {
       // Set the staff width to match the interior client space of the container (minus standard margins)
-      staffWidth = Math.max(container.clientWidth - 48, 800);
+      staffWidth = Math.max(container.clientWidth - 24, 240);
     }
 
-    this.visualObj = abcjs.renderAbc(this.containerId, this.abcString, {
+    // The app already shows the title and credit; avoid reserving invisible SVG headings.
+    const scoreABC = this.abcString.split('\n').filter(line => !/^[TC]:/.test(line)).join('\n');
+    this.visualObj = renderAbc(this.containerId, scoreABC, {
       responsive: "resize", // Stretch and scale beautifully matching the parent card's width
       add_classes: true,
-      scale: 1.25, // Rich, crisp legibility scale for perfect reading distance
-      paddingright: 40, // Elegant 40px right margin for classical breathing room
-      paddingleft: 40,  // Elegant 40px left margin for classical breathing room
+      scale: 1,
+      paddingtop: 8,
+      paddingbottom: 8,
+      paddingright: 12,
+      paddingleft: 12,
       staffwidth: staffWidth,
       stretchlast: 1, // Stretch last line to match the full width of preceding staff lines
       wrap: {
@@ -111,21 +158,17 @@ export class SheetMusicController {
   parseNotes() {
     this.notes = [];
     if (!this.visualObj || this.visualObj.length === 0) {
-      console.log("parseNotes: visualObj is empty!");
       return;
     }
     
     const tune = this.visualObj[0];
-    console.log("parseNotes: tune=", tune);
     const lines = tune.lines || [];
-    console.log("parseNotes: lines count=", lines.length);
     
     const offsetMap = [0, 2, 4, 5, 7, 9, 11]; // C, D, E, F, G, A, B
     
     for (const line of lines) {
       const staffs = line.staff || line.staffs || [];
       const staffsArray = Array.isArray(staffs) ? staffs : [staffs];
-      console.log("parseNotes: staffsArray count=", staffsArray.length);
       
       for (const staff of staffsArray) {
         // Parse key signature accidentals for this staff
@@ -143,19 +186,15 @@ export class SheetMusicController {
         }
         
         const voices = staff.voices || [];
-        console.log("parseNotes: voices count=", voices.length);
         for (const voice of voices) {
           if (!Array.isArray(voice)) {
-            console.log("parseNotes: voice is not an array:", voice);
             continue;
           }
           
           for (const el of voice) {
             if (el.el_type === "note") {
-              console.log("parseNotes: found note el=", el);
               if (el.pitches && el.pitches.length > 0) {
                 const pitchObj = el.pitches[0];
-                console.log("parseNotes: pitchObj=", pitchObj);
                 
                 if (pitchObj.pitch !== undefined) {
                   const p = pitchObj.pitch;
@@ -196,7 +235,6 @@ export class SheetMusicController {
                   }
 
                   const midiVal = baseMidi + accidentalOffset;
-                  console.log("parseNotes: pushing note with calculated midi=", midiVal);
                   
                   this.notes.push({
                     midi: midiVal,
@@ -205,35 +243,48 @@ export class SheetMusicController {
                     element: el
                   });
                 } else {
-                  console.log("parseNotes: pitchObj does not have pitch!");
                 }
               } else {
-                console.log("parseNotes: note el has no pitches or pitches.length == 0!");
               }
             }
           }
         }
       }
     }
-    console.log("parseNotes final: parsed notes count=", this.notes.length);
   }
 
   // Core Practice Judgment Hook
-  checkPlayedNote(midiNote) {
+  checkPlayedNote(midiNote, source = 'mic') {
+    const now = performance.now();
+    // Screen input starts a sound even when judgment is wrong or already filled.
+    // Keep every pitch so another direct key cannot replace its echo protection.
+    if (source === 'direct') this.directInputTimes.set(midiNote, now);
+    if (this.isTempoPlaying && this.tempoWindowEnd !== null && this.syncTempoClock(now) && this.isTempoPlaying) {
+      this.reserveTempoWindow();
+      this.publishTempoCue();
+      this.queueTempoDisplay();
+    }
+    if (source === 'mic' && now - (this.directInputTimes.get(midiNote) ?? -Infinity) < 280) return null;
     if (this.isDemoPlaying) return null; // Ignore external inputs during automated play
     if (this.notes.length === 0 || this.currentIndex >= this.notes.length) return null;
 
     const target = this.notes[this.currentIndex];
+    if (this.mode !== 'wait' && !(this.mode === 'tempo' && this.isTempoPlaying)) return null;
+    if (this.mode === 'tempo' && this.noteWindowPlayed) return null;
+    if (source === 'mic') {
+      // Detector emissions are signals, not discrete presses. Keep the noise gate
+      // source-local and reject duplicates before they affect attempts/accuracy.
+      if (midiNote === this.lastMicNote && now - this.lastMicInputTime < 280) return null;
+      if (midiNote === target.midi && now - this.lastCorrectNoteTime < 280) return null;
+      this.lastMicNote = midiNote;
+      this.lastMicInputTime = now;
+    }
     
     if (this.mode === "wait") {
       this.notesPlayed++;
       
       if (midiNote === target.midi) {
-        const now = performance.now();
-        if (now - this.lastCorrectNoteTime < 280) {
-          return null; // Ignore rapid double-triggers from mic harmonics/noise
-        }
-        this.lastCorrectNoteTime = now;
+        if (source === 'mic') this.lastCorrectNoteTime = now;
         
         this.correctNotesPlayed++;
         this.markNoteElement("correct");
@@ -263,21 +314,19 @@ export class SheetMusicController {
     } 
     else if (this.mode === "tempo" && this.isTempoPlaying) {
       if (midiNote === target.midi) {
-        const now = performance.now();
-        if (now - this.lastCorrectNoteTime < 280) {
-          return null; // Ignore rapid double-triggers
-        }
         if (!this.noteWindowPlayed) {
-          this.lastCorrectNoteTime = now;
+          if (source === 'mic') this.lastCorrectNoteTime = now;
           this.noteWindowPlayed = true;
           this.correctNotesPlayed++;
-          this.markNoteElement("correct");
-          this.updateStats();
+          this.setTempoMark('correct');
+          this.calculateAccuracy();
+          this.queueTempoDisplay();
           return { isMatch: true, targetNote: target };
         }
       } else {
-        this.markNoteElement("wrong");
-        this.updateStats();
+        this.setTempoMark('wrong');
+        this.calculateAccuracy();
+        this.queueTempoDisplay();
         return { isMatch: false, targetNote: target };
       }
     }
@@ -285,9 +334,16 @@ export class SheetMusicController {
     return null;
   }
 
+  scoreNoteElements() {
+    const select = () => document.querySelectorAll(`#${this.containerId} .abcjs-note`);
+    // The rendered score is stable during a tempo run; render/stop clears this list.
+    if (this.isTempoPlaying) return this.tempoSvgNotes ??= select();
+    return select();
+  }
+
   // Highlight active note and advance SVG class styling
   highlightTargetNote(durationMs = 0) {
-    const svgNotes = document.querySelectorAll(`#${this.containerId} .abcjs-note`);
+    const svgNotes = this.scoreNoteElements();
     svgNotes.forEach(el => {
       el.classList.remove("abcjs-target");
     });
@@ -300,11 +356,14 @@ export class SheetMusicController {
         svgNote.classList.add("abcjs-target");
         
         // Auto scroll to active note
-        svgNote.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center"
-        });
+        const scoreViewport = svgNote.closest('.sheet-music-card');
+        if (scoreViewport) {
+          const noteBox = svgNote.getBoundingClientRect();
+          const viewBox = scoreViewport.getBoundingClientRect();
+          if (noteBox.top < viewBox.top + 30 || noteBox.bottom > viewBox.bottom - 24) {
+            scoreViewport.scrollTop += noteBox.top - viewBox.top - 36;
+          }
+        }
 
         // Update Playback Cursor position
         if (!this.cursorEl) {
@@ -362,6 +421,9 @@ export class SheetMusicController {
               }
               
               // Force CSS transition reflow sequence:
+              if (this.isTempoPlaying) {
+                this.tempoCursorDestination = { left: `${destX}px`, top: `${destY}px`, height: `${destHeight}px` };
+              }
               // 1. Temporarily disable transitions
               this.cursorEl.style.transition = 'none';
               // 2. Set position instantly to the START of the current note (currX)
@@ -402,9 +464,9 @@ export class SheetMusicController {
     }
   }
 
-  markNoteElement(status) {
-    const svgNotes = document.querySelectorAll(`#${this.containerId} .abcjs-note`);
-    const el = svgNotes[this.currentIndex];
+  markNoteElement(status, index = this.currentIndex) {
+    const svgNotes = this.scoreNoteElements();
+    const el = svgNotes[index];
     
     if (el) {
       if (status === "correct") {
@@ -421,12 +483,20 @@ export class SheetMusicController {
   }
 
   updateStats() {
+    this.calculateAccuracy();
+    if (this.notesPlayed === 0) this.resetInputHistory();
+    this.publishStats();
+  }
+
+  calculateAccuracy() {
     if (this.notesPlayed > 0) {
       this.accuracy = Math.round((this.correctNotesPlayed / this.notesPlayed) * 100);
     } else {
       this.accuracy = 100;
     }
+  }
 
+  publishStats() {
     const progressStr = `${this.currentIndex} / ${this.notes.length}`;
     const progressPercent = this.notes.length > 0 
       ? Math.round((this.currentIndex / this.notes.length) * 100)
@@ -475,18 +545,15 @@ export class SheetMusicController {
     this.metronomeTickCount = 0;
     
     if (this.mode === "wait") {
+      this.waitTickAt = performance.now();
       this.waitModeMetronomeStep();
     } else if (this.mode === "tempo") {
       this.currentIndex = 0;
       this.notesPlayed = 0;
       this.correctNotesPlayed = 0;
       this.accuracy = 100;
-      this.updateStats();
-      
-      const targetNote = this.notes[0];
-      const durationMs = targetNote ? (targetNote.duration * 4 * 60000) / this.tempoBPM : 0;
-      this.highlightTargetNote(durationMs);
-      
+      this.resetInputHistory();
+      this.tempoResultSent = false;
       this.isTempoPlaying = true;
       this.tempoModeMetronomeStep();
     }
@@ -495,89 +562,219 @@ export class SheetMusicController {
   stopMetronome() {
     this.isMetronomePlaying = false;
     this.isTempoPlaying = false;
+    this.metronomeGeneration++;
+    this.waitTickAt = null;
+    this.tempoTimerVersion++;
+    this.tempoWindowStart = null;
+    this.tempoWindowEnd = null;
+    this.tempoWindowStatus = null;
+    this.tempoDisplayedIndex = null;
+    this.tempoDisplayedDeadline = null;
+    this.tempoCursorDestination = null;
+    this.tempoSvgNotes = null;
+    this.tempoCueIndex = null;
+    if (this.tempoFrame !== null) cancelAnimationFrame(this.tempoFrame);
+    this.tempoFrame = null;
+    this.tempoDisplayTick = null;
+    this.tempoMarks.clear();
     if (this.tempoTimer) {
       clearTimeout(this.tempoTimer);
       this.tempoTimer = null;
     }
+    if (this.metronomeFrame !== null) cancelAnimationFrame(this.metronomeFrame);
+    this.metronomeFrame = null;
+    this.metronomeDisplayTick = null;
   }
 
   restartMetronomeTimer() {
     if (this.tempoTimer) clearTimeout(this.tempoTimer);
     if (this.mode === "wait") {
-      this.waitModeMetronomeStep();
+      this.metronomeGeneration++;
+      if (this.metronomeFrame !== null) cancelAnimationFrame(this.metronomeFrame);
+      this.metronomeFrame = null;
+      this.waitTickAt = performance.now() + 60000 / this.tempoBPM;
+      this.reserveWaitTick();
     } else {
       this.tempoModeMetronomeStep();
     }
+  }
+
+  reserveWaitTick() {
+    const generation = this.metronomeGeneration;
+    this.tempoTimer = setTimeout(() => {
+      if (generation === this.metronomeGeneration) this.waitModeMetronomeStep();
+    }, Math.max(0, this.waitTickAt - performance.now()));
   }
 
   // Wait Mode Metronome: steady background ticking only, no progression
   waitModeMetronomeStep() {
     if (!this.isMetronomePlaying || this.mode !== "wait") return;
     
-    const isStrong = (this.metronomeTickCount % 4 === 0);
-    this.playClickSound(isStrong);
-    
-    if (this.onMetronomeTick) {
-      this.onMetronomeTick(this.metronomeTickCount);
-    }
-    
-    this.metronomeTickCount++;
     const intervalMs = 60000 / this.tempoBPM;
-    
-    this.tempoTimer = setTimeout(() => {
-      this.waitModeMetronomeStep();
-    }, intervalMs);
-  }
-
-  // Tempo Mode Metronome: steady ticking AND automatic sheet music note progression
-  tempoModeMetronomeStep() {
-    if (!this.isMetronomePlaying || !this.isTempoPlaying || this.mode !== "tempo") return;
-
-    if (this.currentIndex >= this.notes.length) {
-      this.stopMetronome();
-      if (this.onSongFinished) {
-        this.onSongFinished({
-          accuracy: this.accuracy,
-          totalNotes: this.notes.length
-        });
-      }
+    const now = performance.now();
+    this.waitTickAt ??= now;
+    // Skip overdue beats instead of replaying a backlog or shifting every deadline.
+    const skipped = Math.max(0, Math.floor((now - this.waitTickAt) / intervalMs));
+    this.metronomeTickCount += skipped;
+    this.waitTickAt += skipped * intervalMs;
+    // A beat at least half an interval late would crowd the next on-time beat.
+    if (now - this.waitTickAt >= intervalMs / 2) {
+      this.metronomeTickCount++;
+      this.waitTickAt += intervalMs;
+      this.reserveWaitTick();
       return;
     }
+    const tick = this.metronomeTickCount;
+    this.playClickSound(tick % 4 === 0);
+    this.metronomeTickCount++;
+    this.waitTickAt += intervalMs;
+    const generation = this.metronomeGeneration;
+    this.reserveWaitTick();
 
-    const targetNote = this.notes[this.currentIndex];
-    
-    const isStrong = (this.currentIndex % 4 === 0);
-    this.playClickSound(isStrong);
-    
-    if (this.onMetronomeTick) {
-      this.onMetronomeTick(this.currentIndex);
+    this.metronomeDisplayTick = tick;
+    if (this.onMetronomeTick && this.metronomeFrame === null) {
+      this.metronomeFrame = requestAnimationFrame(() => {
+        this.metronomeFrame = null;
+        if (generation === this.metronomeGeneration && this.isMetronomePlaying && this.mode === 'wait') {
+          this.onMetronomeTick(this.metronomeDisplayTick);
+        }
+      });
     }
-    
-    this.noteWindowPlayed = false;
-    this.notesPlayed++; // missed is counted
+  }
 
-    // Beat length timing window (multiply by 4 to map whole notes back to standard quarter note beats)
-    const durationMs = (targetNote.duration * 4 * 60000) / this.tempoBPM;
-    
+  tempoDuration() {
+    return ((this.notes[this.currentIndex]?.duration || 1) * 4 * 60000) / this.tempoBPM;
+  }
+
+  openTempoWindow(start, now) {
+    this.tempoWindowStart = start;
+    this.tempoWindowEnd = start + this.tempoDuration();
+    this.noteWindowPlayed = false;
+    this.tempoWindowStatus = null;
+    this.notesPlayed++;
+    // A late callback still accounts for every judgment window, but not old clicks.
+    if (now - start < (this.tempoWindowEnd - start) / 2) {
+      this.playClickSound(this.currentIndex % 4 === 0);
+      this.tempoDisplayTick = this.currentIndex;
+    }
+  }
+
+  setTempoMark(status) {
+    if (this.tempoWindowStatus === status) return;
+    this.tempoWindowStatus = status;
+    this.tempoMarks.set(this.currentIndex, status);
+  }
+
+  reserveTempoWindow() {
+    if (!this.isTempoPlaying) return;
+    if (this.tempoTimer !== null) clearTimeout(this.tempoTimer);
+    const version = ++this.tempoTimerVersion;
+    const generation = this.metronomeGeneration;
     this.tempoTimer = setTimeout(() => {
-      if (!this.noteWindowPlayed) {
-        this.markNoteElement("wrong");
-      }
-      
-      this.currentIndex++;
-      this.updateStats();
-      
-      // Pass the next note's duration to make the playhead cursor slide smoothly without stopping
-      if (this.currentIndex < this.notes.length) {
-        const nextNote = this.notes[this.currentIndex];
-        const nextDurationMs = (nextNote.duration * 4 * 60000) / this.tempoBPM;
-        this.highlightTargetNote(nextDurationMs);
-      } else {
-        this.highlightTargetNote();
-      }
-      
+      if (version !== this.tempoTimerVersion || generation !== this.metronomeGeneration || !this.isTempoPlaying) return;
+      this.tempoTimer = null;
       this.tempoModeMetronomeStep();
-    }, durationMs);
+    }, Math.max(0, this.tempoWindowEnd - performance.now()));
+  }
+
+  publishTempoCue() {
+    if (!this.isTempoPlaying || this.tempoCueIndex === this.currentIndex) return;
+    const generation = this.metronomeGeneration;
+    this.tempoCueIndex = this.currentIndex;
+    // Reserve the deadline first; this callback only updates text and key classes.
+    this.publishStats();
+    if (generation === this.metronomeGeneration && this.isTempoPlaying) {
+      this.onTargetChanged?.(this.notes[this.currentIndex], { deferLayout: true });
+    }
+  }
+
+  queueTempoDisplay() {
+    if (this.tempoFrame !== null || !this.isTempoPlaying) return;
+    const generation = this.metronomeGeneration;
+    this.tempoFrame = requestAnimationFrame(() => {
+      const active = () => generation === this.metronomeGeneration && this.isTempoPlaying;
+      if (!active()) return;
+      this.tempoFrame = null;
+      const marks = [...this.tempoMarks];
+      this.tempoMarks.clear();
+      const tick = this.tempoDisplayTick;
+      this.tempoDisplayTick = null;
+      for (const [index, status] of marks) this.markNoteElement(status, index);
+      this.publishStats();
+      if (!active()) return;
+      const remaining = Math.max(0, this.tempoWindowEnd - performance.now());
+      if (this.tempoDisplayedIndex !== this.currentIndex) {
+        this.tempoDisplayedIndex = this.currentIndex;
+        this.tempoDisplayedDeadline = this.tempoWindowEnd;
+        this.highlightTargetNote(remaining);
+      } else if (this.tempoDisplayedDeadline !== this.tempoWindowEnd) {
+        this.tempoDisplayedDeadline = this.tempoWindowEnd;
+        this.retimeTempoCursor(remaining);
+      }
+      if (active() && tick !== null) this.onMetronomeTick?.(tick);
+    });
+  }
+
+  retimeTempoCursor(durationMs) {
+    if (!this.cursorEl || !this.tempoCursorDestination) return;
+    // Freeze the interpolated position, then continue to the existing destination.
+    // Scoring alone never enters this path or measures the score layout again.
+    const current = getComputedStyle(this.cursorEl);
+    const position = { left: current.left, top: current.top, height: current.height };
+    this.cursorEl.style.transition = 'none';
+    Object.assign(this.cursorEl.style, position);
+    this.cursorEl.offsetHeight;
+    this.cursorEl.style.transition = `left ${durationMs}ms linear, top 0.3s ease-out, height 0.3s ease-out, opacity 0.25s ease`;
+    Object.assign(this.cursorEl.style, this.tempoCursorDestination);
+  }
+
+  finishTempo() {
+    if (this.tempoResultSent) return;
+    this.tempoResultSent = true;
+    const marks = [...this.tempoMarks];
+    const stats = { accuracy: this.accuracy, totalNotes: this.notes.length };
+    this.stopMetronome();
+    // Final UI has no subsequent judgment deadline to delay.
+    for (const [index, status] of marks) this.markNoteElement(status, index);
+    this.publishStats();
+    this.cursorEl?.classList.remove('active');
+    document.querySelectorAll(`#${this.containerId} .abcjs-target`).forEach(el => el.classList.remove('abcjs-target'));
+    this.onTargetChanged?.(null);
+    this.onSongFinished?.(stats);
+  }
+
+  syncTempoClock(now) {
+    if (!this.isTempoPlaying || this.tempoWindowEnd === null) return false;
+    let changed = false;
+    while (now >= this.tempoWindowEnd) {
+      const end = this.tempoWindowEnd;
+      if (!this.noteWindowPlayed) this.setTempoMark('wrong');
+      this.currentIndex++;
+      this.calculateAccuracy();
+      changed = true;
+      if (this.currentIndex >= this.notes.length) {
+        this.finishTempo();
+        return true;
+      }
+      this.openTempoWindow(end, now);
+    }
+    return changed;
+  }
+
+  // Judgment deadlines are independent of the coalesced score/cursor display.
+  tempoModeMetronomeStep() {
+    if (!this.isMetronomePlaying || !this.isTempoPlaying || this.mode !== 'tempo') return;
+    const now = performance.now();
+    if (this.currentIndex >= this.notes.length) {
+      this.finishTempo();
+      return;
+    }
+    if (this.tempoWindowStart === null) this.openTempoWindow(now, now);
+    this.syncTempoClock(now);
+    if (!this.isTempoPlaying) return;
+    this.reserveTempoWindow();
+    this.publishTempoCue();
+    this.queueTempoDisplay();
   }
 
   // --- AUTO-PLAY DEMO ENGINE ---
@@ -586,6 +783,7 @@ export class SheetMusicController {
     this.stopDemoPlay();
     
     this.isDemoPlaying = true;
+    this.resetInputHistory();
     this.currentIndex = 0;
     this.notesPlayed = 0;
     this.correctNotesPlayed = 0;

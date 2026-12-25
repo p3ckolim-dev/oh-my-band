@@ -1,0 +1,203 @@
+{
+  "productSHA": "9d0143bd20be076018137e259a990fd55c19076c",
+  "baselineSHA": "cafb56c4939c5d586be2f30df0d580c7348b80c7",
+  "build": {
+    "files": [
+      {
+        "path": "assets/drumAudio-B24BKtrv.js",
+        "bytes": 4740,
+        "sha256": "3bf2171f5eae11d0e629fe1ee4bbee0f161fb874f3ead52bdf639a5a72e8fa9b",
+        "gzipBytes": 1504
+      },
+      {
+        "path": "assets/drumEngine-FHckXJKr.js",
+        "bytes": 9187,
+        "sha256": "5a0c8cc45dda826893ea9c671df6bdb809d6d8d94717d40a0f14402d1dfd5955",
+        "gzipBytes": 2914
+      },
+      {
+        "path": "assets/index-B1bGbnrm.css",
+        "bytes": 50666,
+        "sha256": "63142fbfc00362d875e358fbd72422bff6ed978a95a6c17eff27a378282c651d",
+        "gzipBytes": 9973
+      },
+      {
+        "path": "assets/index-BuRtHiZd.js",
+        "bytes": 52241,
+        "sha256": "71eed86517a080d912a7ac279defa21fa976bbefcf2f88350f9e0ea44c46f114",
+        "gzipBytes": 13453
+      },
+      {
+        "path": "assets/sheetMusic-CRf7ePzh.js",
+        "bytes": 513691,
+        "sha256": "301a83a2961b09992340535f7579ce41186c236c20e455dc58b9273e116d270b",
+        "gzipBytes": 148303
+      },
+      {
+        "path": "audio/drums/ATTRIBUTION.md",
+        "bytes": 2083,
+        "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9",
+        "gzipBytes": 1062
+      },
+      {
+        "path": "audio/drums/LICENSE.txt",
+        "bytes": 22239,
+        "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74",
+        "gzipBytes": 7401
+      },
+      {
+        "path": "audio/drums/crash.wav",
+        "bytes": 2212480,
+        "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+        "gzipBytes": 1100647
+      },
+      {
+        "path": "audio/drums/hihat.wav",
+        "bytes": 112572,
+        "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+        "gzipBytes": 65908
+      },
+      {
+        "path": "audio/drums/kick.wav",
+        "bytes": 87344,
+        "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+        "gzipBytes": 63209
+      },
+      {
+        "path": "audio/drums/manifest.json",
+        "bytes": 3945,
+        "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5",
+        "gzipBytes": 1119
+      },
+      {
+        "path": "audio/drums/snare.wav",
+        "bytes": 323468,
+        "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c",
+        "gzipBytes": 153348
+      },
+      {
+        "path": "audio/drums/tom.wav",
+        "bytes": 530616,
+        "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+        "gzipBytes": 291520
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 9523,
+        "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff",
+        "gzipBytes": 1502
+      },
+      {
+        "path": "icons.svg",
+        "bytes": 5031,
+        "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "gzipBytes": 2161
+      },
+      {
+        "path": "index.html",
+        "bytes": 35514,
+        "sha256": "137848f34d4c1ddc79f279485449d58b48ef942fe2dcc8c54ba86435c522366d",
+        "gzipBytes": 9875
+      }
+    ],
+    "initialFiles": [
+      "index.html",
+      "assets/index-BuRtHiZd.js",
+      "assets/index-B1bGbnrm.css"
+    ],
+    "initialBodyBytes": 138421,
+    "initialGzipBudgetBytes": 33301,
+    "allHtmlJsCssBytes": 666039
+  },
+  "baseline": {
+    "files": [
+      {
+        "path": "assets/index-BCcIKChN.js",
+        "bytes": 569662,
+        "sha256": "d608b696d7f97a3ebd82915d4533cdb080f910eb9a43f8578d0032d8180dc1f7",
+        "gzipBytes": 162347
+      },
+      {
+        "path": "assets/index-BQ3Dzaop.css",
+        "bytes": 39940,
+        "sha256": "58aace1802a7d85495e0ff1a0697e613c8b1566c5016d65eac8d08ae582a280d",
+        "gzipBytes": 8089
+      },
+      {
+        "path": "audio/drums/ATTRIBUTION.md",
+        "bytes": 2083,
+        "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9",
+        "gzipBytes": 1062
+      },
+      {
+        "path": "audio/drums/LICENSE.txt",
+        "bytes": 22239,
+        "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74",
+        "gzipBytes": 7401
+      },
+      {
+        "path": "audio/drums/crash.wav",
+        "bytes": 2212480,
+        "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1",
+        "gzipBytes": 1100647
+      },
+      {
+        "path": "audio/drums/hihat.wav",
+        "bytes": 112572,
+        "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a",
+        "gzipBytes": 65908
+      },
+      {
+        "path": "audio/drums/kick.wav",
+        "bytes": 87344,
+        "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713",
+        "gzipBytes": 63209
+      },
+      {
+        "path": "audio/drums/manifest.json",
+        "bytes": 3945,
+        "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5",
+        "gzipBytes": 1119
+      },
+      {
+        "path": "audio/drums/snare.wav",
+        "bytes": 323468,
+        "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c",
+        "gzipBytes": 153348
+      },
+      {
+        "path": "audio/drums/tom.wav",
+        "bytes": 530616,
+        "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb",
+        "gzipBytes": 291520
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 9523,
+        "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff",
+        "gzipBytes": 1502
+      },
+      {
+        "path": "icons.svg",
+        "bytes": 5031,
+        "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+        "gzipBytes": 2161
+      },
+      {
+        "path": "index.html",
+        "bytes": 35000,
+        "sha256": "1a577c570ad3629f86332a9eacf2d440d0cc07bd19cb95371d44772c8739291a",
+        "gzipBytes": 9636
+      }
+    ],
+    "initialFiles": [
+      "index.html",
+      "assets/index-BCcIKChN.js",
+      "assets/index-BQ3Dzaop.css"
+    ],
+    "initialBodyBytes": 644602,
+    "initialGzipBudgetBytes": 180072,
+    "allHtmlJsCssBytes": 644602
+  },
+  "compression": "actual server: none; gzipBytes is a separate offline budget, not observed HTTP transfer"
+}

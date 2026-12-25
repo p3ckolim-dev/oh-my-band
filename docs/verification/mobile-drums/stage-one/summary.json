@@ -1,0 +1,211 @@
+{
+  "before": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 5124.599999427795,
+      "firstBufferStartMs": 5125.599999427795,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.3,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 1016.9,
+      "longTasks": 3,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4642.5,
+      "firstBufferStartMs": 4643,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.5,
+      "frameMedianMs": 550.2,
+      "frameP95Ms": 1017,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4002.199999809265,
+      "firstBufferStartMs": 4002.4000005722046,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 32.5,
+      "frameP95Ms": 1016.9,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    }
+  ],
+  "after": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4796.400000572205,
+      "firstBufferStartMs": 4796.800000190735,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 1000.3,
+      "frameP95Ms": 1016.9,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 5517.299999237061,
+      "firstBufferStartMs": 5517.699999809265,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 50,
+      "frameP95Ms": 1016.4,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "padInputs": 50,
+      "bufferStarts": 50,
+      "firstPadInputMs": 4214.800000190735,
+      "firstBufferStartMs": 4215.099999427795,
+      "inputToScheduleMedianMs": 0.1,
+      "inputToScheduleP95Ms": 0.2,
+      "frameMedianMs": 33.3,
+      "frameP95Ms": 1017,
+      "longTasks": 0,
+      "physicalLatencyMs": null
+    }
+  ],
+  "authoritativeRevision": {
+    "productSHA": "9d0143bd20be076018137e259a990fd55c19076c",
+    "manifest": "revision/build-manifest.json",
+    "baselineSHA": "cafb56c4939c5d586be2f30df0d580c7348b80c7",
+    "physicalTouchToAcousticMs": null,
+    "foregroundFPS": null,
+    "audioOutputDrift": null,
+    "baseline": {
+      "initialBodyBytes": 644602,
+      "observedInitialTransferBytes": [
+        645502,
+        645502,
+        645502
+      ],
+      "externalInitialRequests": [
+        1,
+        1,
+        1
+      ],
+      "initialRequests": [
+        4,
+        4,
+        4
+      ],
+      "drumAdditionalRequests": [
+        5,
+        5,
+        5
+      ],
+      "drumAdditionalBodyBytes": [
+        3266480,
+        3266480,
+        3266480
+      ],
+      "drumDecodeReadinessMs": [
+        88.79999923706055,
+        78.19999980926514,
+        85.20000076293945
+      ],
+      "drumDecodeMedianMs": 85.20000076293945,
+      "pianoAdditionalRequests": [
+        0,
+        0,
+        0
+      ],
+      "pianoAdditionalBodyBytes": [
+        0,
+        0,
+        0
+      ],
+      "pianoSheetReadyMs": [
+        31.199999809265137,
+        42.90000057220459,
+        28.59999942779541
+      ],
+      "pianoSheetMedianMs": 31.199999809265137
+    },
+    "final": {
+      "initialBodyBytes": 138421,
+      "observedInitialTransferBytes": [
+        139321,
+        139321,
+        139321
+      ],
+      "externalInitialRequests": [
+        0,
+        0,
+        0
+      ],
+      "initialRequests": [
+        3,
+        3,
+        3
+      ],
+      "drumAdditionalRequests": [
+        7,
+        7,
+        7
+      ],
+      "drumAdditionalBodyBytes": [
+        3280407,
+        3280407,
+        3280407
+      ],
+      "drumDecodeReadinessMs": [
+        62.29999923706055,
+        66.10000038146973,
+        87.19999980926514
+      ],
+      "drumDecodeMedianMs": 66.10000038146973,
+      "pianoAdditionalRequests": [
+        1,
+        1,
+        1
+      ],
+      "pianoAdditionalBodyBytes": [
+        513691,
+        513691,
+        513691
+      ],
+      "pianoSheetReadyMs": [
+        89.5,
+        74.69999980926514,
+        67.30000019073486
+      ],
+      "pianoSheetMedianMs": 74.69999980926514
+    },
+    "transferLimitation": "Uncompressed, Cache-Control:no-store localhost. Observed Navigation/Resource Timing transferSize sum, not packet-level wire bytes. Cross-origin font CSS timing can be unavailable, so baseline external-byte total is unknown. Final observed initial page resources are local. Browser-chrome/favicon traffic outside page timing is not counted. Requests include navigation."
+  }
+}

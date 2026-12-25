@@ -1,0 +1,57 @@
+{
+  "method": "trusted keyboard after natural MISS result; no forced focus or native dialog control",
+  "automaticEntryAndReturn": "unconfirmed; final independent comparison pending",
+  "beforeKeys": {
+    "active": "",
+    "backgroundInert": true
+  },
+  "tabOrder": [
+    {
+      "key": "Tab",
+      "active": "btn-modal-retry",
+      "inside": true
+    },
+    {
+      "key": "Shift+Tab",
+      "active": "btn-modal-lobby",
+      "inside": true
+    },
+    {
+      "key": "Tab",
+      "active": "btn-modal-retry",
+      "inside": true
+    },
+    {
+      "key": "Tab",
+      "active": "btn-modal-wait-retry",
+      "inside": true
+    },
+    {
+      "key": "Tab",
+      "active": "btn-modal-lobby",
+      "inside": true
+    },
+    {
+      "key": "Tab",
+      "active": "btn-modal-retry",
+      "inside": true
+    }
+  ],
+  "afterEnter": {
+    "active": "btn-play-pause-tempo",
+    "inert": false,
+    "modalHidden": true,
+    "mode": "대기 연습",
+    "progress": "0/45"
+  },
+  "bodyEscape": {
+    "active": "",
+    "inert": true,
+    "lobby": false
+  },
+  "afterTabThenEscape": {
+    "active": "",
+    "inert": false,
+    "lobby": true
+  }
+}

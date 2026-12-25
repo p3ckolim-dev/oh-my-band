@@ -1,0 +1,101 @@
+{
+  "productSHA": "a317e43ffbeabb6ba88349d89bfc8fcad5ae9aca",
+  "baselineProductSHA": "5dc0c9558fca935e2b743fd2cc7b36213b79d50c",
+  "publishedHead": "361b6819b4722e67135cb00d71b6a69e0a314130",
+  "files": [
+    {
+      "path": "assets/drumAudio-DDSTtIy3.js",
+      "bytes": 4809,
+      "sha256": "6f152a290545feb83025a1434aa96b85238f2a52f1ee14a0f0d1cc0220027139"
+    },
+    {
+      "path": "assets/drumEngine-6GJWiVrV.js",
+      "bytes": 9517,
+      "sha256": "00906b810791de695aa291077b946811b423f73ec4e70fa7febaafeb0dcaa1b3"
+    },
+    {
+      "path": "assets/index-B9hksnOa.js",
+      "bytes": 54354,
+      "sha256": "d3656841e52c2125b9390471c1bc92252341c120ebebd4588fb742e5ca22b348"
+    },
+    {
+      "path": "assets/index-BUyOotaw.css",
+      "bytes": 54896,
+      "sha256": "9f41d8a757be0f500cd478ad6268b5a9aefeb3a234374169952e68e63d14a9e5"
+    },
+    {
+      "path": "assets/sheetMusic-BdLYHs8A.js",
+      "bytes": 519311,
+      "sha256": "3f0b3a342df470de785a725c73355701f0d454d546c6fe31e7b533d933cb1e37"
+    },
+    {
+      "path": "audio/drums/ATTRIBUTION.md",
+      "bytes": 2083,
+      "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9"
+    },
+    {
+      "path": "audio/drums/LICENSE.txt",
+      "bytes": 22239,
+      "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74"
+    },
+    {
+      "path": "audio/drums/crash.wav",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1"
+    },
+    {
+      "path": "audio/drums/hihat.wav",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a"
+    },
+    {
+      "path": "audio/drums/kick.wav",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713"
+    },
+    {
+      "path": "audio/drums/manifest.json",
+      "bytes": 3945,
+      "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5"
+    },
+    {
+      "path": "audio/drums/snare.wav",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c"
+    },
+    {
+      "path": "audio/drums/tom.wav",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 35561,
+      "sha256": "85305fbf6ecdba360060232807b0d9d16b15016b016fdb15778e3bd554a39651"
+    }
+  ],
+  "initialFiles": [
+    "index.html",
+    "assets/index-B9hksnOa.js",
+    "assets/index-BUyOotaw.css"
+  ],
+  "initialBodyBytes": 144811,
+  "allHtmlJsCssBytes": 678448,
+  "cssBytes": 54896,
+  "measurement": "static uncompressed build body sizes, not transfer/readiness/browser/physical audio latency or FPS",
+  "delta5dc0c95": {
+    "initialBodyBytes": 210,
+    "allHtmlJsCssBytes": 540,
+    "cssBytes": 0
+  }
+}

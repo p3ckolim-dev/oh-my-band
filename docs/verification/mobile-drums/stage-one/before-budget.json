@@ -1,0 +1,107 @@
+{
+  "domReadyMs": 48.80000019073486,
+  "files": [
+    {
+      "bodyBytes": 35000,
+      "path": "/oh-my-band/",
+      "status": 200
+    },
+    {
+      "bodyBytes": 569662,
+      "path": "/oh-my-band/assets/index-BCcIKChN.js",
+      "status": 200
+    },
+    {
+      "bodyBytes": 39940,
+      "path": "/oh-my-band/assets/index-BQ3Dzaop.css",
+      "status": 200
+    }
+  ],
+  "method": "one navigation; DOMContentLoaded is a lower-level upper bound on module init, observedActionable includes CLI overhead; forced-fetch body bytes are a separate byte budget, not warm transfer",
+  "observedActionableAtMs": 700.1000003814697,
+  "resources": [
+    {
+      "decoded": 17587,
+      "duration": 2.1000003814697266,
+      "encoded": 934,
+      "path": "/css2",
+      "transfer": 0
+    },
+    {
+      "decoded": 569662,
+      "duration": 4.90000057220459,
+      "encoded": 569662,
+      "path": "/oh-my-band/assets/index-BCcIKChN.js",
+      "transfer": 300
+    },
+    {
+      "decoded": 39940,
+      "duration": 3,
+      "encoded": 39940,
+      "path": "/oh-my-band/assets/index-BQ3Dzaop.css",
+      "transfer": 300
+    },
+    {
+      "decoded": 35000,
+      "duration": 4.5,
+      "encoded": 35000,
+      "path": "/oh-my-band/",
+      "transfer": 35300
+    },
+    {
+      "decoded": 569662,
+      "duration": 5,
+      "encoded": 569662,
+      "path": "/oh-my-band/assets/index-BCcIKChN.js",
+      "transfer": 569962
+    },
+    {
+      "decoded": 39940,
+      "duration": 2.1999998092651367,
+      "encoded": 39940,
+      "path": "/oh-my-band/assets/index-BQ3Dzaop.css",
+      "transfer": 40240
+    }
+  ],
+  "instrument": {
+    "readyObservedMs": 2941.199999809265,
+    "requests": [
+      {
+        "decoded": 87344,
+        "duration": 21.300000190734863,
+        "encoded": 87344,
+        "path": "/oh-my-band/audio/drums/kick.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 323468,
+        "duration": 21.899999618530273,
+        "encoded": 323468,
+        "path": "/oh-my-band/audio/drums/snare.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 112572,
+        "duration": 22,
+        "encoded": 112572,
+        "path": "/oh-my-band/audio/drums/hihat.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 530616,
+        "duration": 24.199999809265137,
+        "encoded": 530616,
+        "path": "/oh-my-band/audio/drums/tom.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 2212480,
+        "duration": 64,
+        "encoded": 2212480,
+        "path": "/oh-my-band/audio/drums/crash.wav",
+        "transfer": 300
+      }
+    ],
+    "status": null
+  }
+}
