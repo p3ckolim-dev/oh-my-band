@@ -1,4 +1,4 @@
-import abcjs from 'abcjs';
+import renderAbc from 'abcjs/src/api/abc_tunebook_svg.js';
 import { PianoRoll } from './pianoRoll.js';
 
 export class SheetMusicController {
@@ -126,7 +126,7 @@ export class SheetMusicController {
 
     // The app already shows the title and credit; avoid reserving invisible SVG headings.
     const scoreABC = this.abcString.split('\n').filter(line => !/^[TC]:/.test(line)).join('\n');
-    this.visualObj = abcjs.renderAbc(this.containerId, scoreABC, {
+    this.visualObj = renderAbc(this.containerId, scoreABC, {
       responsive: "resize", // Stretch and scale beautifully matching the parent card's width
       add_classes: true,
       scale: 1,

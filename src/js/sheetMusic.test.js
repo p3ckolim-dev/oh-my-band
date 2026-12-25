@@ -13,7 +13,7 @@ function setup(mode = 'wait', same = true) {
     performance: { now: () => now }, setTimeout: () => 1, clearTimeout() {},
     requestAnimationFrame: fn => { frames.set(++frameId, fn); return frameId; }, cancelAnimationFrame: id => frames.delete(id),
     document: { getElementById: () => null, querySelectorAll: () => [] },
-    abcjs: { renderAbc: () => [{ lines: [] }] }, console: { warn() {} },
+    renderAbc: () => [{ lines: [] }], console: { warn() {} },
     window: { AudioContext: class { constructor() { throw new Error('No audio in judgment tests'); } } }
   });
   const c = new Controller('unused');
