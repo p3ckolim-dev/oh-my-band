@@ -590,10 +590,15 @@ class App {
       : "템포 연습: 정한 BPM에 맞춰 악보가 흐릅니다. 판정선에 맞춰 연주하세요.";
   }
 
+  setInputStatus(text, attention = false) {
+    this.statusText.textContent = text;
+    this.statusText.dataset.attention = String(attention);
+  }
+
   showScreenDrumStatus() {
     this.stopMicrophone();
     this.statusDot.className = "status-dot";
-    this.statusText.textContent = "🥁 화면 패드 · 키보드 준비 완료";
+    this.setInputStatus("🥁 화면 패드 · 키보드 준비 완료");
   }
 
   handleDrumHit(type) {
@@ -626,13 +631,13 @@ class App {
       // the user will need to explicitly click the mic button to trigger the prompt.
       if (permState === 'denied') {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨 (브라우저 설정에서 허용 필요)";
+        this.setInputStatus("마이크 권한 거부됨", true);
         return;
       }
       if (permState === 'prompt' || permState === 'unknown') {
         // Permission not yet granted — don't auto-request (would be blocked without gesture)
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "🎤 마이크 입력을 사용하려면 소스 설정에서 클릭해 주세요";
+        this.setInputStatus("마이크 미연결");
         return;
       }
       // permState === 'granted' → safe to proceed silently
@@ -640,13 +645,13 @@ class App {
       // Manual trigger: if explicitly denied, inform user about browser settings
       if (permState === 'denied') {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨";
+        this.setInputStatus("마이크 권한 거부됨", true);
         alert("마이크 권한이 브라우저에서 차단되었습니다.\n\n주소창 왼쪽의 🔒 아이콘 → 사이트 설정에서\n마이크를 '허용'으로 변경한 후 새로고침해 주세요.");
         return;
       }
     }
 
-    this.statusText.textContent = "마이크 사용 승인 요청 중...";
+    this.setInputStatus("마이크 사용 승인 요청 중...", true);
     this.midiInterface.stop();
     
     if (!this.audioDetector) {
@@ -661,7 +666,7 @@ class App {
     try {
       await this.audioDetector.start();
       this.statusDot.className = "status-dot listening";
-      this.statusText.textContent = "마이크 듣는 중 (소리를 내보세요)";
+      this.setInputStatus("마이크 듣는 중 (소리를 내보세요)");
       this.visualizer.start(this.audioDetector.analyser);
     } catch (e) {
       console.warn("setupMicrophone failed:", e);
@@ -669,10 +674,10 @@ class App {
       
       if (isRealDenial) {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨";
+        this.setInputStatus("마이크 권한 거부됨", true);
       } else {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 초기화 실패";
+        this.setInputStatus("마이크 초기화 실패", true);
       }
       
       // Only prompt blocker alert if user manually triggered it
@@ -697,16 +702,16 @@ class App {
   }
 
   async setupMidi() {
-    this.statusText.textContent = "MIDI 권한 확인 중...";
+    this.setInputStatus("MIDI 권한 확인 중...", true);
     this.stopMicrophone();
     
     const success = await this.midiInterface.requestAccess();
     if (success) {
       this.statusDot.className = "status-dot active";
-      this.statusText.textContent = "MIDI 연결 활성화됨";
+      this.setInputStatus("MIDI 연결 활성화됨");
     } else {
       this.statusDot.className = "status-dot";
-      this.statusText.textContent = "MIDI 지원 안 됨";
+      this.setInputStatus("MIDI 지원 안 됨", true);
     }
   }
 
@@ -731,12 +736,12 @@ class App {
       this.midiDevicesList.innerHTML = deviceNames
         .map(name => `🟢 <strong>${name}</strong> 이 연결되었습니다.`)
         .join("<br>");
-      this.statusText.textContent = `MIDI 연결 완료 (${deviceNames.length}개 기기)`;
+      this.setInputStatus(`MIDI 연결 완료 (${deviceNames.length}개 기기)`);
       this.statusDot.className = "status-dot active";
     } else {
       this.midiDevicesList.innerHTML = "❌ 연결된 MIDI 기기가 없습니다. 기기를 켜거나 컴퓨터에 USB로 연결해 주세요.";
       if (this.inputSource === "midi") {
-        this.statusText.textContent = "연결된 MIDI 기기 없음";
+        this.setInputStatus("연결된 MIDI 기기 없음");
         this.statusDot.className = "status-dot";
       }
     }
@@ -1135,7 +1140,7 @@ class App {
       }
       this.showScreenDrumStatus();
     } else if (instrument === 'samul') {
-      this.statusDot.className = 'status-dot'; this.statusText.textContent = '시각 신호';
+      this.statusDot.className = 'status-dot'; this.setInputStatus('시각 신호');
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
     } else {
@@ -1258,7 +1263,7 @@ class App {
     this.lobbyView.classList.remove("hidden");
     
     if (this.offlineSave?.offline && this.currentInstrument !== 'samul') {
-      this.statusText.textContent = '연결 필요 · 사물놀이만 저장'; this.loadPresetSongsList(); return;
+      this.setInputStatus('연결 필요 · 사물놀이만 저장'); this.loadPresetSongsList(); return;
     }
     if (this.currentInstrument === "piano") {
       if (this.inputSource === "mic") {
@@ -1267,7 +1272,7 @@ class App {
         this.setupMidi();
       }
     } else if (this.currentInstrument === 'samul') {
-      this.statusDot.className = 'status-dot'; this.statusText.textContent = '시각 신호';
+      this.statusDot.className = 'status-dot'; this.setInputStatus('시각 신호');
       this.loadPresetSongsList();
     } else {
       this.showScreenDrumStatus();

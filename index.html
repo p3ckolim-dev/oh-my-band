@@ -49,7 +49,6 @@
         <div class="instrument-selection-section">
           <div class="selection-title-group">
             <h2>오늘은 어떤 악기를 연주할까요?</h2>
-            <p>악기를 고르고, 곡을 눌러 시작하세요.</p>
           </div>
           
           <div class="instrument-cards" role="group" aria-label="악기 선택">
@@ -80,17 +79,15 @@
           </div>
         </div>
 
-        <div class="offline-save-row"><button id="offline-save" type="button">사물놀이 저장</button><span id="offline-status" role="status">오프라인 준비 안 됨</span></div>
-
         <!-- 하단 대시보드 그리드 영역 -->
         <div class="lobby-dashboard-grid">
           
           <!-- 왼쪽: 연습곡 선택 리스트 -->
           <div class="glass-card songs-card">
-            <div class="panel-title">
+            <div class="songs-heading"><div class="panel-title">
               <span id="songs-panel-title">연습할 곡 선택</span>
               <span class="text-cyan" style="font-size: 13px;" id="song-count-badge">5 곡 로드됨</span>
-            </div>
+            </div><div class="offline-save-row"><button id="offline-save" type="button">사물놀이 저장</button><span id="offline-status" role="status">오프라인 준비 안 됨</span></div></div>
             
             <div id="songs-list" class="songs-list">
               <!-- JavaScript에서 동적으로 생성됩니다. -->

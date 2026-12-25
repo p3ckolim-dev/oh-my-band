@@ -18,7 +18,11 @@ export function initInfoTip(releaseInput) {
   const updateDeviceText = () => {
     const touch = device.matches;
     const text = document.body.dataset?.offlineSamul === 'true' && !document.body.classList.contains('practice-active')
-      ? '저장한 사물놀이만 가능 · 다른 악기/3D는 연결 필요'
+      ? '사물놀이만 저장됨 · 다른 악기/3D는 연결 필요'
+      : !document.body.classList.contains('practice-active')
+      ? document.body.classList.contains('samul-mode') ? '역할을 골라 시작 · 기본 무음'
+        : touch ? '곡을 탭해 시작. 마이크는 입력 장치에서 연결.'
+        : '곡 선택: Enter/Space. 마이크는 입력 장치에서 연결.'
       : document.body.classList.contains('samul-mode')
       ? (touch ? trigger.dataset.samulHelpTouch : trigger.dataset.samulHelp) || '역할 준비 중'
       : document.body.classList.contains('drum-mode')
