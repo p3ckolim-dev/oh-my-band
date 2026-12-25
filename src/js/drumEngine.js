@@ -42,6 +42,8 @@ export class DrumEngine {
     this.playedNotesCount = 0;
     this.totalNotesCount = 0;
     this.accuracySum = 0;
+    this.targetDirty = true;
+    this.targetKey = undefined;
     
     // Last metronome beat tracked
     this.lastMetronomeBeat = -1;
@@ -101,6 +103,8 @@ export class DrumEngine {
     }));
     
     this.totalNotesCount = this.notesList.length;
+    this.targetDirty = true;
+    this.targetKey = undefined;
     this.updateTarget();
     this.updateStatsHUD();
     this.draw();
@@ -220,6 +224,7 @@ export class DrumEngine {
       this.notesList.forEach(n => {
         if (!n.played && n.beat < this.currentBeat - 0.35) {
           n.played = true;
+          this.targetDirty = true;
           n.rating = "miss";
           this.triggerRating("miss");
           this.playedNotesCount++;
@@ -268,6 +273,7 @@ export class DrumEngine {
         if (matchingNote) {
           // HIT!
           matchingNote.played = true;
+          this.targetDirty = true;
           matchingNote.rating = "perfect";
           this.triggerRating("perfect");
           this.playedNotesCount++;
@@ -290,6 +296,7 @@ export class DrumEngine {
         
         if (diff <= 0.35) {
           closestNote.played = true;
+          this.targetDirty = true;
           this.playedNotesCount++;
           
           let scorePercent = 0;
@@ -328,8 +335,13 @@ export class DrumEngine {
   }
 
   updateTarget() {
+    if (!this.targetDirty) return;
+    this.targetDirty = false;
     const next = this.notesList.find(n => !n.played);
     const types = next ? this.notesList.filter(n => !n.played && n.beat === next.beat).map(n => n.type) : [];
+    const key = next ? `${next.id}:${types.join(',')}` : null;
+    if (key === this.targetKey) return;
+    this.targetKey = key;
     this.onTargetChanged(next ? { name: types.map(t => t.toUpperCase()).join(" + "), types } : null);
   }
 
@@ -475,7 +487,11 @@ export class DrumEngine {
 
   finish() {
     this.stop();
-    this.onTargetChanged(null);
+    this.targetDirty = false;
+    if (this.targetKey !== null) {
+      this.targetKey = null;
+      this.onTargetChanged(null);
+    }
     
     const accuracy = this.getOverallAccuracy();
     let rank = "D";

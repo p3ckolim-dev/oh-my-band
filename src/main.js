@@ -22,6 +22,7 @@ class App {
     this.currentInstrument = "piano"; // "piano" or "drum"
     this.drumAudio = null;
     this.drumEngine = null;
+    this.drumTargetPads = null;
     
     // Components
     this.pianoRoll = null;
@@ -744,16 +745,17 @@ class App {
     const captionText = this.currentInstrument === 'drum' ? '다음 타격' : '다음 음';
     if (caption.textContent !== captionText) caption.textContent = captionText;
     if (this.currentInstrument === "drum") {
-      document.querySelectorAll(".drum-pad").forEach(pad => {
-        pad.classList.toggle("target", !!targetNote?.types?.includes(pad.dataset.drum));
-      });
-      if (targetNote) {
-        this.targetNoteName.textContent = targetNote.name;
-        this.targetNoteInfo.textContent = "(화면 패드 또는 단축키)";
-      } else {
-        this.targetNoteName.textContent = "곡 완료! 🎉";
-        this.targetNoteInfo.textContent = "";
+      if (!this.drumTargetPads || this.drumTargetPads.some(pad => !pad.isConnected)) {
+        this.drumTargetPads = [...document.querySelectorAll('.drum-pad')];
       }
+      this.drumTargetPads.forEach(pad => {
+        const targeted = !!targetNote?.types?.includes(pad.dataset.drum);
+        if (pad.classList.contains('target') !== targeted) pad.classList.toggle('target', targeted);
+      });
+      const name = targetNote ? targetNote.name : '곡 완료! 🎉';
+      const info = targetNote ? '(화면 패드 또는 단축키)' : '';
+      if (this.targetNoteName.textContent !== name) this.targetNoteName.textContent = name;
+      if (this.targetNoteInfo.textContent !== info) this.targetNoteInfo.textContent = info;
     } else {
       const name = targetNote ? targetNote.name : '곡 완료! 🎉';
       const info = targetNote ? `(MIDI 번호: ${targetNote.midi})` : '';
