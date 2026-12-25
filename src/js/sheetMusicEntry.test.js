@@ -24,3 +24,12 @@ test('locked render-only CJS and ESM defaults are the exact public renderAbc fun
   assert.match(license, /Copyright \(c\) 2009-2024 Paul Rosen and Gregory Dyke/);
   assert.match(license, /The above copyright notice and this permission notice/);
 });
+
+test('post-minification notice stays limited to the lazy sheet chunk', async () => {
+  const { default: config } = await import('../../vite.config.js');
+  const banner = config.build.rolldownOptions.output.postBanner;
+  const require = createRequire(import.meta.url);
+  const license = readFileSync(require.resolve('abcjs/LICENSE.md'), 'utf8');
+  assert.ok(banner({ name: 'sheetMusic' }).includes(license));
+  for (const name of ['index', 'drumEngine', 'drumAudio']) assert.equal(banner({ name }), '');
+});

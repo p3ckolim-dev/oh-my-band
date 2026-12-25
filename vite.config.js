@@ -10,7 +10,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         // The render-only entry bypasses abcjs's root notice; retain it in its lazy chunk.
-        banner: chunk => chunk.name === 'sheetMusic' ? `/*! abcjs 6.6.3\n${abcjsLicense}\n*/` : '',
+        postBanner: chunk => chunk.name === 'sheetMusic' ? `/*! abcjs 6.6.3\n${abcjsLicense}\n*/` : '',
       },
     },
   }
