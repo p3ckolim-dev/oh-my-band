@@ -33,6 +33,7 @@ export function initOfflineSave(onModeChange = () => {}) {
       const value = await exchange(worker, 'SAVE', id, job);
       if (version !== epoch) return;
       if (!value.ready) throw Error('incomplete');
+      if (typeof value.offline === 'boolean') mode(value.offline);
       show('저장 완료 · 사물놀이 준비됨', '저장 갱신');
     } catch (error) {
       if (version === epoch) show(`${error.message === 'storage' ? '공간 부족' : '저장 실패'} · ${error.previousReady ? '이전 저장본 유지' : '다시 시도'}`, '저장 재시도');
@@ -42,8 +43,8 @@ export function initOfflineSave(onModeChange = () => {}) {
   const controller = navigator.serviceWorker?.controller;
   const initialEpoch = epoch;
   if (owned(controller)) exchange(controller, 'STATUS', crypto.randomUUID()).then(value => {
-    mode(!!value.offline);
     if (epoch !== initialEpoch) return;
+    mode(!!value.offline);
     show(value.ready ? (value.offline ? '저장본 · 사물놀이만 가능' : '사물놀이 저장본 준비됨') : '저장본 확인 필요', value.ready ? '저장 갱신' : '저장 재시도');
   }).catch(() => { if (epoch === initialEpoch) show('저장본 확인 실패', '저장 재시도'); });
   return { cancel, get offline() { return offline; } };
