@@ -186,9 +186,15 @@ test('lazy result labels are role-specific and restore the exact existing piano/
   }
 });
 
-test('lazy entry owns styles and role help; the shared sheet does not contain feature layout', () => {
+test('initial shared CSS owns feature styles while JS and role help remain lazy', () => {
   const entry = readFileSync(new URL('./samul-entry.js', import.meta.url), 'utf8');
-  assert.match(entry, /import '\.\.\/css\/samul\.css'/);
+  assert.doesNotMatch(entry, /import.*\.css/);
+  assert.match(entry, /export \{ createSamul \} from '\.\/samul\.js'/);
+  const main = readFileSync(new URL('../main.js', import.meta.url), 'utf8');
+  assert.equal((main.match(/import '\.\/css\/samul\.css'/g) || []).length, 1);
+  assert.match(main, /import\('\.\/js\/samul-entry\.js'\)/);
+  const styles = readFileSync(new URL('../css/samul.css', import.meta.url), 'utf8');
+  assert.match(styles, /\.samul-board/); assert.match(styles, /\.samul-pad/);
   const shared = readFileSync(new URL('../css/stage-one.css', import.meta.url), 'utf8');
   assert.doesNotMatch(shared, /\.samul-board|\.samul-pad|\.samul-heading/);
   assert.match(shared, /\.samul-area\[hidden\]/);

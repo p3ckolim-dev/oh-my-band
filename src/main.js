@@ -1,6 +1,7 @@
 // Let's Piano - Main UI Orchestrator
 import '../src/css/main.css'; // Vite css imports
 import './css/stage-one.css';
+import './css/samul.css'; // Shared initial stylesheet: no lazy CSS retry dependency.
 import { PRESET_SONGS, validateAndFormatABC } from './js/songs.js';
 import { PianoRoll } from './js/pianoRoll.js';
 import { AudioDetector } from './js/audioDetector.js';

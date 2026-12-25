@@ -1,3 +1,2 @@
-// Styles resolve with this lazy entry before its UI factory is attached.
-import '../css/samul.css';
+// Only the UI factory is lazy; styles are part of the initial shared stylesheet.
 export { createSamul } from './samul.js';
