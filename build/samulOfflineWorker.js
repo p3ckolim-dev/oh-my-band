@@ -9,7 +9,7 @@ const url = path => new URL(BASE + path, self.location.origin).href;
 const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2, '0')).join('');
 const digest = async bytes => hex(await crypto.subtle.digest('SHA-256', bytes));
 const json = value => new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json' } });
-const allowedPath = path => ['index.html','favicon.svg','icons.svg','app.webmanifest','offline-icon.svg'].includes(path)
+const allowedPath = path => ['index.html','favicon.svg','app.webmanifest','offline-icon.svg'].includes(path)
   || /^assets\/(?:index|samul-entry)-[A-Za-z0-9_-]+\.(?:js|css)$/.test(path);
 function validRelease(release) {
   return release?.protocol === 'omb-samul-offline-v1' && /^[a-f0-9]{64}$/.test(release.version)

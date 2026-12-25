@@ -13,7 +13,7 @@ export function samulOfflinePlugin() {
       const main = Object.values(graph).find(x => x.type === 'chunk' && x.isEntry && (x.facadeModuleId?.endsWith('/src/main.js') || x.name === 'index'));
       const samul = Object.values(graph).find(x => x.type === 'chunk' && x.facadeModuleId?.endsWith('/src/js/samul-entry.js'));
       if (!main || !samul) throw Error('Missing offline entry');
-      const names = new Set(['index.html', 'favicon.svg', 'icons.svg', 'app.webmanifest', 'offline-icon.svg']);
+      const names = new Set(['index.html', 'favicon.svg', 'app.webmanifest', 'offline-icon.svg']);
       const visit = chunk => { if (names.has(chunk.fileName)) return; names.add(chunk.fileName); for (const name of chunk.imports) { if (!graph[name] || graph[name].type !== 'chunk') throw Error('Unknown static import'); visit(graph[name]); } };
       visit(main); visit(samul);
       // Existing single initial CSS, never dynamic imports (sheet/drum/stage).

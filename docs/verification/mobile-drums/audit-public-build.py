@@ -28,8 +28,8 @@ assert offline['version'] == hashlib.sha256(json.dumps(release, separators=(',',
 assert (BUILD / 'offline-worker.js').read_text() == worker_template.replace('/* RELEASE */null', json.dumps(offline, separators=(',', ':'), ensure_ascii=False))
 assert not re.search(r'\.skipWaiting\(|clients\.claim\(', worker_template)
 offline_paths = {x['path'] for x in offline['files']}
-assert len(offline_paths) == len(offline['files']) == 8
-assert {'index.html','favicon.svg','icons.svg','app.webmanifest','offline-icon.svg'} <= offline_paths
+assert len(offline_paths) == len(offline['files']) == 7
+assert {'index.html','favicon.svg','app.webmanifest','offline-icon.svg'} <= offline_paths
 assert sum(bool(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.js', x)) for x in offline_paths) == 1
 assert sum(bool(re.fullmatch(r'assets/index-[A-Za-z0-9_-]+\.css', x)) for x in offline_paths) == 1
 assert sum(bool(re.fullmatch(r'assets/samul-entry-[A-Za-z0-9_-]+\.js', x)) for x in offline_paths) == 1
