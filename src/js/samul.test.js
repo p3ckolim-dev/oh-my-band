@@ -234,3 +234,24 @@ test('result separates previous synth feedback from muted retry and supplies con
   r.app.toggleMetronome(); r.finishFlow(); assert.equal(r.app.modalSongComposer.textContent, '무음으로 연습');
   evidence.resultMode = { mode: r.app.modalPracticeMode.textContent, composer: r.app.modalSongComposer.textContent, help };
 });
+
+test('actual App stage button is display-only through help, correction, pause, result and retry', async () => {
+  const r = await appRig(); await r.prepare();
+  const stage = r.app.samulView.stage, pulses = [], displays = [];
+  r.environment.window.innerWidth = 390; r.environment.window.innerHeight = 844;
+  stage.load = () => Promise.resolve({ createSamulStage: () => ({ metrics: {}, update: s => displays.push(s.currentRole.id), pulse: (role, key) => pulses.push({ role, key }), dispose() {} }) });
+  await r.node('btn-play-pause-tempo').fire('click'); r.untilMine();
+  r.app.help = { isOpen: true, close() { this.isOpen = false; } }; await r.node('#samul-stage-toggle').fire('click'); assert.equal(stage.requested, false);
+  r.app.help.isOpen = false; await r.node('#samul-stage-toggle').fire('click'); await flush(); assert.equal(stage.requested, true);
+  assert.equal(r.app.samulController.correct, 0); assert.equal(r.app.samulController.wrong, 0);
+  const event = r.event({ pointerType: 'mouse', button: 0, pointerId: 1 });
+  await r.pads[1].fire('pointerdown', event); await r.pads[1].fire('pointerup', event);
+  await r.pads[0].fire('pointerdown', event); await r.pads[0].fire('pointerup', event);
+  assert.equal(pulses.length, 2); assert.equal(r.app.samulController.correct, 1); assert.equal(r.app.samulController.wrong, 1);
+  await r.node('btn-play-pause-tempo').fire('click'); assert.equal(stage.renderer, null); assert.equal(stage.requested, true);
+  await r.node('btn-play-pause-tempo').fire('click'); await flush();
+  await r.node('#samul-stage-toggle').fire('click'); assert.equal(stage.requested, false);
+  r.finishFlow(); assert.equal(r.app.modalProgress.textContent, '4 / 4'); assert.equal(r.app.modalAccuracy.textContent, '80%');
+  await r.node('btn-modal-retry').fire('click'); assert.equal(stage.requested, false); assert.equal(r.app.samulController.correct, 0);
+  evidence.stageApp = { pulses, displays, retry: r.app.samulController.snapshot(), moduleRequests: stage.readout.moduleRequests };
+});
