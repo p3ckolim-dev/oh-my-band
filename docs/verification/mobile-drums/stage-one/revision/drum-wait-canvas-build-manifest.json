@@ -1,0 +1,94 @@
+{
+  "productSHA": "dbd19619816e50bd36de7cf738f946a0ef902489",
+  "baselineProductSHA": "c7c717f3cf1b7e97b9db77a196caced1a2dc0a14",
+  "publishedHead": "9159f26a36fc132cba1a4082a44fb30183a3b735",
+  "files": [
+    {
+      "path": "assets/drumAudio-DDSTtIy3.js",
+      "bytes": 4809,
+      "sha256": "6f152a290545feb83025a1434aa96b85238f2a52f1ee14a0f0d1cc0220027139"
+    },
+    {
+      "path": "assets/drumEngine-DjgDguDt.js",
+      "bytes": 10298,
+      "sha256": "e9b9634da2d65c020ab9aa5625899b831b367e53bf8c55cae4365bcb56177e24"
+    },
+    {
+      "path": "assets/index-XpHPRNtZ.js",
+      "bytes": 54558,
+      "sha256": "039b3f60d4f2edb04fe2fc37a46ef28516b79683ac421ac7bb85e0e40fd325b2"
+    },
+    {
+      "path": "assets/index-iN23hUAB.css",
+      "bytes": 55282,
+      "sha256": "ae17264bc4cffa8c2d76199f472fd280573d241ceae84e2f95cbb0ae8553a92c"
+    },
+    {
+      "path": "assets/sheetMusic-B5aLloxj.js",
+      "bytes": 519311,
+      "sha256": "d50db5c765ebbf23474030ad3866e4ffbf43dc206adbbe29a77a9f33937519c9"
+    },
+    {
+      "path": "audio/drums/ATTRIBUTION.md",
+      "bytes": 2083,
+      "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9"
+    },
+    {
+      "path": "audio/drums/LICENSE.txt",
+      "bytes": 22239,
+      "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74"
+    },
+    {
+      "path": "audio/drums/crash.wav",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1"
+    },
+    {
+      "path": "audio/drums/hihat.wav",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a"
+    },
+    {
+      "path": "audio/drums/kick.wav",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713"
+    },
+    {
+      "path": "audio/drums/manifest.json",
+      "bytes": 3945,
+      "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5"
+    },
+    {
+      "path": "audio/drums/snare.wav",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c"
+    },
+    {
+      "path": "audio/drums/tom.wav",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 35663,
+      "sha256": "93081c6bfa79f4a04e1b5d946efa2621305823313f0a70d17aea630554bc56b2"
+    }
+  ],
+  "initialHTMLJSCSSBytes": 145503,
+  "allHTMLJSCSSBytes": 679921,
+  "CSSBytes": 55282,
+  "deltaInitialBytes": 0,
+  "deltaAllBytes": 471,
+  "deltaCSSBytes": 0,
+  "definition": "Raw production file bytes; initial HTML+entry JS+CSS versus all HTML/JS/CSS including lazy modules. Not network transfer, readiness, sound or physical latency."
+}
