@@ -8,11 +8,12 @@ export class SamulStageControl {
     slot.__samulStageReadout = this.readout; slot.hidden = true;
     this.onEnvironment = () => { this.sync(); if (this.renderer) { try { this.renderer.resize(); } catch { this.fail(); } } };
     button.addEventListener('keydown', e => { if (['Enter', 'Space'].includes(e.code)) { e.stopPropagation(); if (e.repeat) e.preventDefault(); } });
+    this.label('off');
     button.addEventListener('click', () => { if (this.canInput()) { if (this.requested) this.off(); else this.enable(); } });
   }
   label(state) {
     const labels = { off: '3D 무대 켜기', loading: '무대 취소', on: '3D 무대 끄기', retry: '3D 재시도' };
-    this.button.textContent = labels[state]; this.button.setAttribute('aria-pressed', String(this.requested));
+    this.button.textContent = state === 'off' && this.doc.body?.dataset?.offlineSamul === 'true' ? '3D 연결 필요' : labels[state]; this.button.setAttribute('aria-pressed', String(this.requested));
     this.readout.requested = this.requested;
   }
   bind() {
@@ -29,7 +30,7 @@ export class SamulStageControl {
   }
   eligible() { return this.requested && !this.doc.hidden && this.visible() && this.latest?.phase !== 'paused' && !(this.win.innerHeight < 500 && this.win.innerWidth >= 600); }
   message(text) { this.slot.hidden = false; this.slot.textContent = text; }
-  enable() { this.requested = true; this.bind(); this.sync(); }
+  enable() { if (this.doc.body?.dataset?.offlineSamul === 'true') { this.label('off'); return; } this.requested = true; this.bind(); this.sync(); }
   update(state) {
     this.latest = state;
     if (['idle', 'finished'].includes(state.phase) && this.requested) this.off();

@@ -1,0 +1,11 @@
+{
+  "id": "/oh-my-band/",
+  "name": "Oh My Band 사물놀이",
+  "short_name": "OMB 사물놀이",
+  "start_url": "/oh-my-band/",
+  "scope": "/oh-my-band/",
+  "display": "standalone",
+  "background_color": "#0b0e18",
+  "theme_color": "#0b0e18",
+  "icons": [{ "src": "/oh-my-band/offline-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -17,7 +17,9 @@ export function initInfoTip(releaseInput) {
   };
   const updateDeviceText = () => {
     const touch = device.matches;
-    const text = document.body.classList.contains('samul-mode')
+    const text = document.body.dataset?.offlineSamul === 'true' && !document.body.classList.contains('practice-active')
+      ? '저장한 사물놀이만 가능 · 다른 악기/3D는 연결 필요'
+      : document.body.classList.contains('samul-mode')
       ? (touch ? trigger.dataset.samulHelpTouch : trigger.dataset.samulHelp) || '역할 준비 중'
       : document.body.classList.contains('drum-mode')
       ? (touch ? '시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.'

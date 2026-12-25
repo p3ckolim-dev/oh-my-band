@@ -11,6 +11,7 @@ import { AudioVisualizer } from './js/visualizer.js';
 // Oh My Band Imports
 import { DRUM_SONGS } from './js/drumSongs.js';
 import { initInfoTip } from './js/infoTip.js';
+import { initOfflineSave } from './js/offlineSave.js';
 
 class App {
   constructor() {
@@ -57,6 +58,7 @@ class App {
     this.initViews();
     this.bindEvents();
     this.help = initInfoTip(() => this.releaseInputs());
+    this.offlineSave = initOfflineSave(() => { if (!this.practiceView.classList.contains('active')) this.loadPresetSongsList(); });
     this.initAccessibleControls();
     this.instrumentTabs.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
@@ -448,6 +450,10 @@ class App {
   loadPresetSongsList() {
     this.songsListContainer.innerHTML = "";
     document.getElementById('songs-panel-title').textContent = this.currentInstrument === 'samul' ? '내 역할 선택' : '연습할 곡 선택';
+    if (this.offlineSave?.offline && this.currentInstrument !== 'samul') {
+      document.getElementById('song-count-badge').textContent = '연결 필요';
+      this.songsListContainer.textContent = '사물놀이만 저장됨 · 연결이 필요해요'; return;
+    }
     if (this.currentInstrument === 'samul') {
       const request = this.practiceRequest;
       document.getElementById('song-count-badge').textContent = '무음';
@@ -499,6 +505,7 @@ class App {
     }
     document.getElementById('sample-status').hidden = this.currentInstrument !== 'drum';
     
+    if (this.offlineSave?.offline) { this.loadPresetSongsList(); return; }
     // Rebuild songs list
     this.loadPresetSongsList();
     this.updateModeDescription();
@@ -1019,6 +1026,7 @@ class App {
   }
 
   ensureInstrument(instrument) {
+    if (this.offlineSave?.offline && instrument !== 'samul') return Promise.reject(Error('연결 필요'));
     if (instrument === 'samul') {
       this.samulModule ??= import('./js/samul-entry.js').then(({ createSamul }) => {
         const { controller, view } = createSamul(this);
@@ -1230,6 +1238,9 @@ class App {
     this.practiceView.classList.remove("active");
     this.lobbyView.classList.remove("hidden");
     
+    if (this.offlineSave?.offline && this.currentInstrument !== 'samul') {
+      this.statusText.textContent = '연결 필요 · 사물놀이만 저장'; this.loadPresetSongsList(); return;
+    }
     if (this.currentInstrument === "piano") {
       if (this.inputSource === "mic") {
         this.setupMicrophone(false); // Silent check when returning to lobby

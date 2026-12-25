@@ -30,3 +30,7 @@ body.samul-mode.practice-active .logo-text::after { content: "‹ 역할 선택"
 
 #samul-stage-slot { min-width: 0; grid-column: 1 / -1; font-size: 12px; color: var(--text-secondary); }
 #samul-stage-slot[hidden] { display: none; }
+
+.offline-save-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0; font-size:12px; }
+#offline-save { min-height:44px; padding:8px 12px; border:1px solid var(--text-secondary); border-radius:8px; color:var(--text-primary); background:var(--bg-secondary); cursor:pointer; }
+body[data-offline-samul="true"] .instrument-card:not(.samul-card)::after { content:"연결 필요"; font-size:11px; color:var(--text-secondary); }
