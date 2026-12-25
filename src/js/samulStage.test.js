@@ -73,3 +73,12 @@ test('display module cannot call audio/controller; only stage module is dynamic 
  const render=readFileSync(new URL('./samulStage3d.js',import.meta.url),'utf8'),adapter=readFileSync(new URL('./samulStageControl.js',import.meta.url),'utf8');
  assert.doesNotMatch(render,/AudioContext|createOscillator|fetch\(|\.press\(|setInterval|setTimeout/);assert.match(adapter,/import\('\.\/samulStage3d\.js'\)/);assert.doesNotMatch(adapter,/\.start\(|\.press\(|AudioContext/);
 });
+
+test('caption follows preparation/confirmation and capped drawing buffer preserves CSS aspect',async()=>{
+ const r=rig();r.slot.clientWidth=1206;r.win.innerWidth=1280;r.win.innerHeight=800;r.control.update(target({phase:'preparing',myTurn:false}));r.control.enable();await flush();
+ assert.match(r.control.renderer.caption.textContent,/준비/);const c=r.control.renderer.canvas;assert.equal(c.width,960);assert.ok(Math.abs(c.width/c.height-1206/240)<.02);
+ r.control.update(target({phase:'between',myTurn:false}));assert.equal(r.control.renderer.caption.textContent,'북 · 확인');
+ r.control.update(target());assert.equal(r.control.renderer.caption.textContent,'북 · 내 차례');r.control.off();
+ const source=readFileSync(new URL('./samul.js',import.meta.url),'utf8');assert.match(source,/const HELP = '내 차례 F\/J: 원\/마름모 · Enter: 시작\/정지 · 소리: 전자 합성음';/);assert.match(source,/const HELP_TOUCH = '내 차례: 같은 모양 탭 · 소리: 전자 합성음';/);
+ evidence.captionProjection={buffer:[c.width,c.height],CSS:[1206,240],help:'baseline strings restored after first UI clipping sample;final DOM not rerun'};
+});

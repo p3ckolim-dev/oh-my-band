@@ -7,8 +7,8 @@ export const SAMUL_ROLES = [
 ];
 const SHAPES = ['●', '◇'];
 const PERIOD = 800, ROUNDS = 4;
-const HELP = '내 차례 F/J: 원/마름모 · Enter: 시작/정지 · 소리: 전자 합성음 · 3D: 선택 무대';
-const HELP_TOUCH = '내 차례: 같은 모양 탭 · 소리: 전자 합성음 · 3D: 선택 무대';
+const HELP = '내 차례 F/J: 원/마름모 · Enter: 시작/정지 · 소리: 전자 합성음';
+const HELP_TOUCH = '내 차례: 같은 모양 탭 · 소리: 전자 합성음';
 
 export class SamulController {
   constructor({ onChange = () => {}, onFinish = () => {}, onStrike = () => {}, onSilence = () => {}, now = () => performance.now(),
