@@ -43,6 +43,7 @@ export class SheetMusicController {
     this.tempoDisplayedDeadline = null;
     this.tempoCursorDestination = null;
     this.tempoSvgNotes = null;
+    this.tempoCueIndex = null;
     this.mode = "wait"; // 'wait' or 'tempo'
     
     // Metronome Sound details
@@ -86,6 +87,7 @@ export class SheetMusicController {
         this.tempoWindowStart = now - fraction * duration;
         this.tempoWindowEnd = this.tempoWindowStart + duration;
         this.reserveTempoWindow();
+        this.publishTempoCue();
         this.queueTempoDisplay();
       } else this.tempoBPM = nextBPM;
       return;
@@ -259,6 +261,7 @@ export class SheetMusicController {
     if (source === 'direct') this.directInputTimes.set(midiNote, now);
     if (this.isTempoPlaying && this.tempoWindowEnd !== null && this.syncTempoClock(now) && this.isTempoPlaying) {
       this.reserveTempoWindow();
+      this.publishTempoCue();
       this.queueTempoDisplay();
     }
     if (source === 'mic' && now - (this.directInputTimes.get(midiNote) ?? -Infinity) < 280) return null;
@@ -569,6 +572,7 @@ export class SheetMusicController {
     this.tempoDisplayedDeadline = null;
     this.tempoCursorDestination = null;
     this.tempoSvgNotes = null;
+    this.tempoCueIndex = null;
     if (this.tempoFrame !== null) cancelAnimationFrame(this.tempoFrame);
     this.tempoFrame = null;
     this.tempoDisplayTick = null;
@@ -673,6 +677,17 @@ export class SheetMusicController {
     }, Math.max(0, this.tempoWindowEnd - performance.now()));
   }
 
+  publishTempoCue() {
+    if (!this.isTempoPlaying || this.tempoCueIndex === this.currentIndex) return;
+    const generation = this.metronomeGeneration;
+    this.tempoCueIndex = this.currentIndex;
+    // Reserve the deadline first; this callback only updates text and key classes.
+    this.publishStats();
+    if (generation === this.metronomeGeneration && this.isTempoPlaying) {
+      this.onTargetChanged?.(this.notes[this.currentIndex], { deferLayout: true });
+    }
+  }
+
   queueTempoDisplay() {
     if (this.tempoFrame !== null || !this.isTempoPlaying) return;
     const generation = this.metronomeGeneration;
@@ -758,6 +773,7 @@ export class SheetMusicController {
     this.syncTempoClock(now);
     if (!this.isTempoPlaying) return;
     this.reserveTempoWindow();
+    this.publishTempoCue();
     this.queueTempoDisplay();
   }
 

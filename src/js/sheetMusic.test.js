@@ -305,7 +305,7 @@ test('tempo completion clears the displayed target and sends one final result', 
   rig.c.onTargetChanged = target => targets.push(target);
   rig.c.startMetronome(); rig.run(10000);
   assert.deepEqual(rig.clearedTargets, [{ selector: '#unused .abcjs-target', name: 'abcjs-target' }]);
-  assert.deepEqual(targets, [null]);
+  assert.deepEqual(targets, [...rig.c.notes, null]); // Immediate tempo cues plus final cleanup.
   rig.c.tempoModeMetronomeStep();
   assert.equal(rig.results.length, 1); assert.equal(rig.jobs.size, 0);
 });

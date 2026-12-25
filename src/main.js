@@ -739,8 +739,10 @@ class App {
 
   // --- Sheet Music callbacks ---
 
-  handleTargetNoteChanged(targetNote) {
-    document.getElementById('target-note-caption').textContent = this.currentInstrument === 'drum' ? '다음 타격' : '다음 음';
+  handleTargetNoteChanged(targetNote, options) {
+    const caption = document.getElementById('target-note-caption');
+    const captionText = this.currentInstrument === 'drum' ? '다음 타격' : '다음 음';
+    if (caption.textContent !== captionText) caption.textContent = captionText;
     if (this.currentInstrument === "drum") {
       document.querySelectorAll(".drum-pad").forEach(pad => {
         pad.classList.toggle("target", !!targetNote?.types?.includes(pad.dataset.drum));
@@ -753,22 +755,23 @@ class App {
         this.targetNoteInfo.textContent = "";
       }
     } else {
+      const name = targetNote ? targetNote.name : '곡 완료! 🎉';
+      const info = targetNote ? `(MIDI 번호: ${targetNote.midi})` : '';
+      if (this.targetNoteName.textContent !== name) this.targetNoteName.textContent = name;
+      if (this.targetNoteInfo.textContent !== info) this.targetNoteInfo.textContent = info;
       if (targetNote) {
-        this.targetNoteName.textContent = targetNote.name;
-        this.targetNoteInfo.textContent = `(MIDI 번호: ${targetNote.midi})`;
-        this.pianoRoll.highlightTarget(targetNote.midi);
+        this.pianoRoll.highlightTarget(targetNote.midi, options);
       } else {
-        this.targetNoteName.textContent = "곡 완료! 🎉";
-        this.targetNoteInfo.textContent = "";
         this.pianoRoll.clearTargets();
       }
     }
   }
 
   handleStatsChanged(accuracy, progressString, progressPercent) {
-    this.statAccuracy.textContent = `${accuracy}%`;
-    this.statProgress.textContent = progressString;
-    this.progressBar.style.width = `${progressPercent}%`;
+    const accuracyText = `${accuracy}%`, width = `${progressPercent}%`;
+    if (this.statAccuracy.textContent !== accuracyText) this.statAccuracy.textContent = accuracyText;
+    if (this.statProgress.textContent !== progressString) this.statProgress.textContent = progressString;
+    if (this.progressBar.style.width !== width) this.progressBar.style.width = width;
     if (this.currentInstrument === "drum") {
       document.getElementById("drum-stat-progress").textContent = progressString;
       document.getElementById("drum-stat-accuracy").textContent = `${accuracy}%`;
@@ -776,13 +779,8 @@ class App {
       document.getElementById("drum-stat-combo").textContent = this.drumEngine?.combo || 0;
     }
     
-    if (accuracy >= 90) {
-      this.statAccuracy.className = "stat-val text-green";
-    } else if (accuracy >= 70) {
-      this.statAccuracy.className = "stat-val text-orange";
-    } else {
-      this.statAccuracy.className = "stat-val text-red";
-    }
+    const accuracyClass = accuracy >= 90 ? 'stat-val text-green' : accuracy >= 70 ? 'stat-val text-orange' : 'stat-val text-red';
+    if (this.statAccuracy.className !== accuracyClass) this.statAccuracy.className = accuracyClass;
   }
 
   handleSongFinished(stats) {
@@ -981,7 +979,7 @@ class App {
     if (instrument === 'piano') {
       this.pianoModule ??= import('./js/sheetMusic.js').then(({ SheetMusicController }) => {
         this.sheetController = new SheetMusicController('sheet-music-container', {
-          onTargetChanged: target => this.handleTargetNoteChanged(target),
+          onTargetChanged: (target, options) => this.handleTargetNoteChanged(target, options),
           onStatsChanged: (...args) => this.handleStatsChanged(...args),
           onSongFinished: stats => this.handleSongFinished(stats),
           onMetronomeTick: tick => this.handleMetronomeTick(tick),

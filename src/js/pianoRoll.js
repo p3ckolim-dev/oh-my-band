@@ -13,6 +13,7 @@ export class PianoRoll {
     this.audioCtx = null;
     this.activeOscillators = {}; // Keep track of playing virtual notes
     this.mousePress = null;
+    this.centerTargetOnReveal = false;
     
     this.initKeyboard();
   }
@@ -138,24 +139,29 @@ export class PianoRoll {
   }
 
   // Highlight the target key in orange that the user is supposed to play next
-  highlightTarget(note) {
+  highlightTarget(note, { deferLayout = false } = {}) {
     const previousTarget = this.container.querySelector('.piano-key.target');
-    this.clearTargets();
     const keyEl = this.container.querySelector(`.piano-key[data-note="${note}"]`);
-    if (keyEl) {
-      keyEl.classList.add("target");
+    if (previousTarget !== keyEl) {
+      this.clearTargets();
+      if (keyEl) keyEl.classList.add("target");
+      this.centerTargetOnReveal = !previousTarget;
+    }
+    if (keyEl && !deferLayout) {
       // Center the first target, then leave visible keys under the player's fingers.
       const left = keyEl.offsetLeft, right = left + keyEl.offsetWidth;
       const viewLeft = this.container.scrollLeft, viewRight = viewLeft + this.container.clientWidth;
-      if (!previousTarget || left < viewLeft || right > viewRight) {
+      if (this.centerTargetOnReveal || left < viewLeft || right > viewRight) {
         this.container.scrollLeft = Math.max(0,
           left - this.container.clientWidth / 2 + keyEl.offsetWidth / 2);
       }
+      this.centerTargetOnReveal = false;
     }
   }
 
   // Clear all target highlights
   clearTargets() {
+    this.centerTargetOnReveal = false;
     const targets = this.container.querySelectorAll(".piano-key.target");
     targets.forEach(el => el.classList.remove("target"));
   }
