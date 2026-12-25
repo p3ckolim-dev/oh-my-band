@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="%BASE_URL%app.webmanifest" />
+    <meta name="theme-color" content="#0b0e18" />
     <title>Oh My Band 🥁🎹</title>
   </head>
   <body>
@@ -47,7 +49,6 @@
         <div class="instrument-selection-section">
           <div class="selection-title-group">
             <h2>오늘은 어떤 악기를 연주할까요?</h2>
-            <p>악기를 고르고, 곡을 눌러 시작하세요.</p>
           </div>
           
           <div class="instrument-cards" role="group" aria-label="악기 선택">
@@ -70,6 +71,11 @@
               </div>
               <div class="active-badge">선택됨</div>
             </button>
+            <button type="button" class="instrument-card samul-card" data-instrument="samul">
+              <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 36"><path d="M7 30V5h34v25M10 30h28"/><circle cx="24" cy="17" r="11"/><path d="M24 5v3M18 17h12M24 11v12"/></svg></div>
+              <div class="card-details"><h3>사물놀이</h3><p>도형 차례 연습 · 기본 무음</p></div>
+              <div class="active-badge">선택됨</div>
+            </button>
           </div>
         </div>
 
@@ -78,10 +84,10 @@
           
           <!-- 왼쪽: 연습곡 선택 리스트 -->
           <div class="glass-card songs-card">
-            <div class="panel-title">
-              <span>연습할 곡 선택</span>
+            <div class="songs-heading"><div class="panel-title">
+              <span id="songs-panel-title">연습할 곡 선택</span>
               <span class="text-cyan" style="font-size: 13px;" id="song-count-badge">5 곡 로드됨</span>
-            </div>
+            </div><div class="offline-save-row"><button id="offline-save" type="button">사물놀이 저장</button><span id="offline-status" role="status">오프라인 준비 안 됨</span></div></div>
             
             <div id="songs-list" class="songs-list">
               <!-- JavaScript에서 동적으로 생성됩니다. -->
@@ -282,6 +288,8 @@
           </div>
         </div>
 
+        <section id="samul-practice-area" class="glass-card samul-area" aria-label="사물놀이 도형 차례 연습" hidden></section>
+
         <!-- 3. DRUM PRACTICE AREA (Oh My Band) -->
         <div id="drum-practice-area" class="drum-practice-area">
           <!-- 드럼용 레인 카드 -->
@@ -358,7 +366,7 @@
           </div>
           <div class="modal-stats-grid">
             <div class="modal-stat-item">
-              <span class="stat-lbl">연주한 곡</span>
+              <span id="modal-song-label" class="stat-lbl">연주한 곡</span>
               <span id="modal-song-title" class="stat-val-text"></span>
             </div>
             <div class="modal-stat-item">

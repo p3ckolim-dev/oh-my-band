@@ -1,0 +1,35 @@
+.samul-area { padding: 12px; display: grid; gap: 10px; border: 1px solid #667084; }
+.samul-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.samul-heading h3 { font-size: 17px; margin: 0; }
+.samul-heading span, .samul-stats { font-size: 12px; }
+.samul-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.samul-role { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; background: var(--bg-secondary); border: 1px solid #667084; border-radius: 8px; }
+.samul-role strong { font-size: 13px; }
+.samul-owner { font-size: 11px; color: var(--text-secondary); }
+.samul-signal { font-size: 25px; line-height: 1.1; }
+.samul-role.mine { border: 2px solid var(--accent-orange); }
+#samul-feedback { margin: 0; font-size: 13px; min-height: 20px; }
+.samul-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.samul-pad { min-height: 76px; border: 2px solid #667084; border-radius: 12px; background: var(--bg-secondary); color: var(--text-primary); font-size: 32px; cursor: pointer; }
+.samul-pad kbd { font-size: 12px; }
+.samul-pad.target { border: 3px dashed var(--accent-orange); }
+.samul-pad.pressed { background: #bad3ff; color: #112340; }
+body.samul-mode .control-card, body.samul-mode .custom-song-box, body.samul-mode .metronome-control-group, body.samul-mode .feedback-right { display: none; }
+body.samul-mode.practice-active .practice-view { display: flex; flex-direction: column; gap: 8px; }
+body.samul-mode .practice-control-bar { padding: 8px; }
+body.samul-mode .practice-action-group { justify-content: center; }
+body.samul-mode .songs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-height: 500px) and (min-width: 600px) { .samul-area { grid-template-columns: 1fr 1fr; gap: 6px 12px; } .samul-heading, .samul-stats { grid-column: 1 / -1; } .samul-board { grid-column: 1; grid-row: 3 / 5; } #samul-feedback { grid-column: 2; } .samul-pads { grid-column: 2; } .samul-pad { min-height: 60px; } }
+
+.samul-role.current { border-style: dashed; border-width: 3px; }
+.samul-turn { font-size: 11px; }
+body.samul-mode.practice-active .logo-text::after { content: "‹ 역할 선택"; }
+
+#samul-sound, #samul-stage-toggle { flex-shrink: 0; min-height: 44px; padding: 6px 8px; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; }
+#samul-sound-status { flex-shrink: 0; }
+
+#samul-stage-slot { min-width: 0; grid-column: 1 / -1; font-size: 12px; color: var(--text-secondary); }
+#samul-stage-slot[hidden] { display: none; }
+
+.offline-save-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0; font-size:12px; }
+#offline-save { min-height:44px; padding:8px 12px; border:1px solid var(--text-secondary); border-radius:8px; color:var(--text-primary); background:var(--bg-secondary); cursor:pointer; }
