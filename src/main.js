@@ -463,7 +463,10 @@ class App {
     if (this.practiceView.classList.contains('active')) return;
     if (offline && ready && !this.instrumentChoiceMade && !this.practiceRequest && !this.currentSong) {
       this.selectInstrument('samul', false);
-    } else this.loadPresetSongsList();
+    } else if (this.currentInstrument !== 'samul' ||
+      !this.songsListContainer.querySelector('[data-samul-role]')) {
+      this.loadPresetSongsList();
+    }
   }
 
   loadPresetSongsList() {

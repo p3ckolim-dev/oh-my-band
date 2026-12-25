@@ -64,8 +64,19 @@ test('cached-mode App blocks unprepared lazy entry/list and stage never loads; o
 });
 
 function lobbyRig(){
- const model=resultRetryRig(),app=model.app,cards=["piano","drum","samul"].map(name=>{const card=model.node("card-"+name);card.dataset.instrument=name;card.attrs={};card.setAttribute=(key,value)=>card.attrs[key]=value;return card;});app.instrumentTabs.querySelectorAll=()=>cards;app.currentSong=null;app.currentInstrument="piano";app.practiceRequest=0;let roleRenders=0,loads=0;app.ensureInstrument=async name=>{assert.equal(name,"samul");loads++;};app.samulView={releaseInputs(){},renderRoles(){roleRenders++;}};
- const client=rig({controlled:true,onModeChange:state=>app.handleOfflineMode(state)});app.offlineSave=client.api;return{...model,cards,client,get loads(){return loads;},get roleRenders(){return roleRenders;}};
+ const model=resultRetryRig(),app=model.app,cards=["piano","drum","samul"].map(name=>{const card=model.node("card-"+name);card.dataset.instrument=name;card.attrs={};card.setAttribute=(key,value)=>card.attrs[key]=value;return card;});
+ app.instrumentTabs.querySelectorAll=()=>cards;app.currentSong=null;app.currentInstrument="piano";app.practiceRequest=0;
+ let roleRenders=0,loads=0,roles=[],content='';const list=app.songsListContainer;
+ // A node-lifetime model, not native DOM focus evidence (covered by browser records).
+ const clear=()=>{for(const n of roles)n.isConnected=false;if(roles.includes(model.environment.document.activeElement))model.environment.document.activeElement=model.environment.document.body;roles=[];};
+ for(const property of ['innerHTML','textContent'])Object.defineProperty(list,property,{configurable:true,get:()=>content,set:value=>{content=value;clear();}});
+ list.querySelector=selector=>selector==='[data-samul-role]'?roles.find(n=>n.dataset.samulRole)??null:null;
+ list.appendChild=n=>{n.isConnected=true;roles.push(n);};
+ model.environment.document.createElement=()=>model.node('role-retry');
+ app.ensureInstrument=async name=>{assert.equal(name,"samul");loads++;};
+ app.samulView={releaseInputs(){},renderRoles(){roleRenders++;list.textContent='';roles=['kkwaenggwari','janggu','buk','jing'].map(id=>({dataset:{samulRole:id},isConnected:true}));}};
+ const client=rig({controlled:true,onModeChange:state=>app.handleOfflineMode(state)});app.offlineSave=client.api;
+ return{...model,cards,client,get roles(){return roles;},get loads(){return loads;},get roleRenders(){return roleRenders;}};
 }
 test("confirmed ready offline first lobby selects Samul through shared selection with no focus or early module request",async()=>{
  const m=lobbyRig();assert.equal(m.app.currentInstrument,"piano");assert.equal(m.loads,0);const active=m.environment.document.activeElement;m.client.reply(0,{ok:true,ready:true,offline:true});await flush();assert.equal(m.app.currentInstrument,"samul");assert.equal(m.loads,1);assert.equal(m.roleRenders,1);assert.equal(m.environment.document.activeElement,active);assert.equal(m.cards[2].attrs["aria-pressed"],"true");assert.equal(m.cards[0].attrs["aria-disabled"],"true");assert.equal(m.cards[0].querySelector(".active-badge").textContent,"연결 필요");
@@ -74,4 +85,36 @@ test("confirmed ready offline first lobby selects Samul through shared selection
 test("late offline status cannot override actual user choice, preparation, active practice or unready first document",async()=>{
  for(const condition of ["user","preparing","playing","unready"]){const m=lobbyRig();if(condition==="user"){m.app.selectInstrument("samul");await flush();}if(condition==="preparing")m.app.practiceRequest=1;if(condition==="playing")m.app.practiceView.classList.add("active");const current=m.app.currentInstrument,loads=m.loads,active=m.environment.document.activeElement;m.client.reply(0,{ok:true,ready:condition!=="unready",offline:true});await flush();assert.equal(m.app.currentInstrument,current);assert.equal(m.environment.document.activeElement,active);if(condition!=="user")assert.equal(m.loads,loads);if(condition==="playing")assert.equal(m.roleRenders,0);}
  evidence.lateLobby={userChoicePreserved:true,preparationPreserved:true,playingNotReplaced:true,unreadyNoAutoChoice:true};
+});
+
+test('SAVE recovery preserves existing role object and modeled keyboard focus while clearing card restrictions',async()=>{
+ const m=lobbyRig();m.client.reply(0,{ok:true,ready:true,offline:true});await flush();
+ const original=m.roles[2];m.environment.document.activeElement=original;
+ const renders=m.roleRenders,save=m.client.button.fire('click');await flush();
+ m.client.reply(1,{ok:true,ready:true,offline:false,reused:true});await save;
+ assert.equal(m.roles[2],original);assert.equal(original.isConnected,true);
+ assert.equal(m.environment.document.activeElement,original);assert.equal(m.roleRenders,renders);
+ assert.equal(m.cards[0].attrs['aria-disabled'],'false');assert.equal(m.cards[2].attrs['aria-pressed'],'true');
+ evidence.roleRecovery={sameObject:true,connected:true,modeledFocusPreserved:true,nativeFocus:'separate real App browser evidence'};
+});
+
+test('late initial STATUS preserves roles selected by the user',async()=>{
+ const m=lobbyRig();m.app.selectInstrument('samul');await flush();
+ const original=m.roles[2];m.environment.document.activeElement=original;
+ m.client.reply(0,{ok:true,ready:true,offline:true});await flush();
+ assert.equal(m.roles[2],original);assert.equal(original.isConnected,true);
+ assert.equal(m.environment.document.activeElement,original);assert.equal(m.cards[0].attrs['aria-disabled'],'true');
+});
+
+test('missing/loading/failed roles still render or retry; other instruments retain their reload path',async()=>{
+ const m=lobbyRig();m.app.currentInstrument='samul';m.app.instrumentChoiceMade=true;
+ m.app.ensureInstrument=async()=>{throw Error('fixture module failure');};
+ m.app.handleOfflineMode({offline:false,ready:true});await flush();
+ assert.match(m.roles[0].textContent,/역할 준비 실패/);assert.equal(m.app.songsListContainer.querySelector('[data-samul-role]'),null);
+ m.app.ensureInstrument=async()=>{};await m.roles[0].fire('click');await flush();
+ assert.equal(m.roles.length,4);assert.equal(m.roles[2].dataset.samulRole,'buk');
+ m.app.songsListContainer.textContent='역할 준비 중';const renders=m.roleRenders;
+ m.app.handleOfflineMode({offline:false,ready:true});await flush();assert.equal(m.roleRenders,renders+1);
+ m.app.currentInstrument='piano';let reloads=0;m.app.loadPresetSongsList=()=>reloads++;
+ m.app.handleOfflineMode({offline:false,ready:true});assert.equal(reloads,1);
 });
