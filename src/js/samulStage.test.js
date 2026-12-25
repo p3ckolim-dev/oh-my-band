@@ -82,3 +82,13 @@ test('caption follows preparation/confirmation and capped drawing buffer preserv
  const source=readFileSync(new URL('./samul.js',import.meta.url),'utf8');assert.match(source,/const HELP = '내 차례 F\/J: 원\/마름모 · Enter: 시작\/정지 · 소리: 전자 합성음';/);assert.match(source,/const HELP_TOUCH = '내 차례: 같은 모양 탭 · 소리: 전자 합성음';/);
  evidence.captionProjection={buffer:[c.width,c.height],CSS:[1206,240],help:'baseline strings restored after first UI clipping sample;final DOM not rerun'};
 });
+
+test('above-instrument pointer reuses the floor buffer, tracks confirmation and has no preparation/reduced-motion loop',async()=>{
+ const r=rig({reduced:true});r.control.update(target({phase:'preparing',myTurn:false}));r.control.enable();await flush();r.step();const s=r.control.renderer;
+ assert.equal(s.currentIndex,-1);assert.equal(s.metrics.buffers,34);assert.equal(s.metrics.draws,34);assert.match(s.caption.textContent,/준비/);assert.equal(r.calls.filter(c=>c[0]==='drawArrays'&&c[2]===36&&c[3]===3).length,0);
+ const trace=[];for(const state of [target(),target({phase:'between',myTurn:false}),target({phase:'automatic',myTurn:false,currentRole:SAMUL_ROLES[3]})]){
+  const before=s.metrics.draws;r.control.update(state);r.step();assert.equal(s.metrics.draws-before,35);trace.push({phase:state.phase,currentIndex:s.currentIndex,caption:s.caption.textContent});assert.equal(r.frames.size,0);
+ }
+ assert.deepEqual(trace.map(x=>x.currentIndex),[2,2,3]);assert.match(trace[1].caption,/확인/);assert.equal(s.metrics.buffers,34);assert.equal(s.metrics.vertices,4215);
+ const frames=s.metrics.frames;r.control.update(target({phase:'automatic',myTurn:false,currentRole:SAMUL_ROLES[3]}));r.step();assert.equal(s.metrics.frames,frames);r.control.off();assert.equal(s.metrics.buffers,0);assert.equal(r.frames.size,0);evidence.pointer={trace,bufferCount:34,vertices:4215,preparationDraws:34,activeDraws:35,extraRequests:0,afterOff:{...s.metrics}};
+});

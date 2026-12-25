@@ -43,7 +43,10 @@ function offset(data,x=0,y=0,z=0){return data.map((v,i)=>v+(i%7===0?x:i%7===1?y:
 export function createSceneGeometry() {
  const meshes=[],metal=[.58,.31,.07,1],rim=[.28,.13,.035,1],wood=[.23,.065,.025,1],skin=[.65,.53,.35,1];
  const add=(role,name,data,color,spec=.15,unlit=0)=>meshes.push({role,name,data:new Float32Array(data),color,spec,unlit});
- add(-1,'floor',box(11,.035,4),[.032,.047,.07,1],.06);
+ const floor=box(11,.035,4);
+ // Reuse the floor buffer's last three vertices for a static, above-instrument pointer.
+ triangle(floor,vertex([-.28,3.38,.3],[0,0,1]),vertex([0,3.02,.3],[0,0,1]),vertex([.28,3.38,.3],[0,0,1]));
+ add(-1,'floor',floor,[.032,.047,.07,1],.06);
  for(let r=0;r<4;r++)add(r,'contact-shadow',disk(.95,'y',.045,true),[0,0,0,.62],0,1);
  // A small metal plate on a slim stand, with a raised center boss.
  add(0,'small-plate',offset(revolve([[0,.43],[.055,.43],[.1,.32],[.17,.08]],'z'),0,1.05,.05),metal,.65);
@@ -91,17 +94,22 @@ export class SamulStage3d {
   } catch(error){this.dispose();throw error;}
  }
  resize(){if(this.metrics.disposed)return;const width=Math.max(1,this.slot.clientWidth||this.win.innerWidth-50),height=Math.min(240,Math.max(160,this.win.innerWidth*.22)),ratio=Math.min(1.5,960/width,this.win.devicePixelRatio||1);const w=Math.round(width*ratio),h=Math.round(height*ratio);if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;this.vp=multiply(perspective(w/h),viewMatrix([0,4.7,10.8],[0,.9,0]));this.invalidate();}}
- update(s){if(this.metrics.disposed)return;this.state=s;const key=[s?.role?.id,s?.currentRole?.id,s?.myTurn,s?.phase].join('|');if(key===this.key)return;this.key=key;const id=ROLES.indexOf(s?.currentRole?.id);this.caption.textContent=id<0?'무대':`${NAMES[id]} · ${s?.myTurn?'내 차례':['idle','preparing'].includes(s?.phase)?'준비':s?.phase==='between'?'확인':'자동'}`;this.invalidate();}
+ update(s){if(this.metrics.disposed)return;this.state=s;const key=[s?.role?.id,s?.currentRole?.id,s?.myTurn,s?.phase].join('|');if(key===this.key)return;this.key=key;const id=this.currentIndex=['waiting','between','automatic'].includes(s?.phase)?ROLES.indexOf(s?.currentRole?.id):-1;this.caption.textContent=id<0?'준비 · 무대 대기':`${NAMES[id]} · ${s?.myTurn?'내 차례':['idle','preparing'].includes(s?.phase)?'준비':s?.phase==='between'?'확인':'자동'}`;this.invalidate();}
  pulse(role,key){if(this.metrics.disposed||this.lastPulse===key)return;this.lastPulse=key;if(!this.reduced)this.pulseState={role,start:this.now()};this.invalidate();}
  invalidate(){if(this.metrics.disposed||this.frame!==null)return;this.metrics.pending=1;this.frame=this.raf(()=>{this.frame=null;this.metrics.pending=0;try{this.draw();}catch{this.onError();}});}
  draw(){if(this.metrics.disposed)return;const gl=this.gl;this.metrics.frames++;gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.program);gl.uniformMatrix4fv(this.locations.uVP,false,this.vp);gl.uniform3f(this.locations.uEye,0,4.7,10.8);
   const elapsed=this.pulseState?this.now()-this.pulseState.start:999,active=elapsed<180;const amount=active?Math.sin(Math.PI*Math.max(0,elapsed)/180):0;
   for(const mesh of this.meshes){const m=ID();if(mesh.role>=0){m[12]=X[mesh.role];if(mesh.name!=='contact-shadow'&&this.pulseState?.role===ROLES[mesh.role]&&active)m[13]=amount*.07;}
-   const current=mesh.role>=0&&ROLES[mesh.role]===this.state?.currentRole?.id;
+   const current=mesh.role>=0&&mesh.role===this.currentIndex;
    const color=mesh.name==='contact-shadow'&&current?[.6,.21,.025,.5]:mesh.color;
    gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);for(let i=0;i<3;i++){const a=this.attributes[i];gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===2?1:3,gl.FLOAT,false,28,i===0?0:i===1?12:24);}
    gl.uniformMatrix4fv(this.locations.uModel,false,m);gl.uniform4fv(this.locations.uColor,color);gl.uniform1f(this.locations.uSpec,mesh.spec);gl.uniform1f(this.locations.uUnlit,mesh.unlit);gl.uniform1f(this.locations.uPulse,this.pulseState?.role===ROLES[mesh.role]&&active?amount:0);
-   gl.depthMask(mesh.name!=='contact-shadow');gl.drawArrays(gl.TRIANGLES,0,mesh.count);this.metrics.draws++;
+   gl.depthMask(mesh.name!=='contact-shadow');gl.drawArrays(gl.TRIANGLES,0,mesh.name==='floor'?mesh.count-3:mesh.count);this.metrics.draws++;
+  }
+  if(this.currentIndex>=0){
+   const floor=this.meshes[0],m=ID();m[12]=X[this.currentIndex];gl.bindBuffer(gl.ARRAY_BUFFER,floor.buffer);
+   for(let i=0;i<3;i++){const a=this.attributes[i];gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===2?1:3,gl.FLOAT,false,28,i===0?0:i===1?12:24);}
+   gl.uniformMatrix4fv(this.locations.uModel,false,m);gl.uniform4fv(this.locations.uColor,[1,.98,.9,1]);gl.uniform1f(this.locations.uSpec,0);gl.uniform1f(this.locations.uUnlit,1);gl.uniform1f(this.locations.uPulse,0);gl.depthMask(true);gl.drawArrays(gl.TRIANGLES,floor.count-3,3);this.metrics.draws++;
   }
   gl.depthMask(true);if(active&&!this.reduced)this.invalidate();else this.pulseState=null;
  }
