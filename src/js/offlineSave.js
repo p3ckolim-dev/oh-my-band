@@ -5,10 +5,10 @@ export function initOfflineSave(onModeChange = () => {}) {
   const owned = worker => worker && worker.scriptURL === new URL(WORKER, location.origin).href;
   const show = (text, label = '사물놀이 저장') => { status.textContent = text; button.textContent = label; };
   const mode = value => { if (offline === value) return; offline = value; document.body.dataset.offlineSamul = String(value); onModeChange(); };
-  const cancel = () => { ++epoch; if (busy) { busy.worker?.postMessage({ type: 'CANCEL', id: busy.id }); busy.port?.close(); busy.reject?.(Error('cancel')); busy = null; show('저장 취소 · 이전 저장본 유지'); } };
+  const cancel = () => { ++epoch; if (busy) { busy.worker?.postMessage({ type: 'CANCEL', id: busy.id }); busy.port?.close(); busy.reject?.(Error('cancel')); busy = null; show('저장 취소'); } };
   const exchange = (worker, type, id, job) => new Promise((resolve, reject) => {
     const channel = new MessageChannel(); if (job) { job.port = channel.port1; job.reject = reject; }
-    channel.port1.onmessage = event => { if (event.data?.id !== id) return; channel.port1.close(); if (event.data.ok) resolve(event.data); else reject(Error(event.data.error)); };
+    channel.port1.onmessage = event => { if (event.data?.id !== id) return; channel.port1.close(); if (event.data.ok) resolve(event.data); else { const error = Error(event.data.error); error.previousReady = !!event.data.previousReady; reject(error); } };
     worker.postMessage({ type, id }, [channel.port2]);
   });
   const readyWorker = (worker, hasActive) => new Promise((resolve, reject) => {
@@ -35,7 +35,7 @@ export function initOfflineSave(onModeChange = () => {}) {
       if (!value.ready) throw Error('incomplete');
       show('저장 완료 · 사물놀이 준비됨', '저장 갱신');
     } catch (error) {
-      if (version === epoch) show(error.message === 'storage' ? '공간 부족 · 이전 저장본 유지' : '저장 실패 · 이전 저장본 유지', '저장 재시도');
+      if (version === epoch) show(`${error.message === 'storage' ? '공간 부족' : '저장 실패'} · ${error.previousReady ? '이전 저장본 유지' : '다시 시도'}`, '저장 재시도');
     } finally { if (version === epoch) busy = null; }
   });
   window.addEventListener('pagehide', cancel);

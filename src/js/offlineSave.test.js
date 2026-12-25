@@ -23,7 +23,7 @@ test('only explicit save registers; first install waits for activation and compl
 });
 test('same button cancels pending save and rejects stale result; quota failure retries without deleting old resources',async()=>{
  const r=rig();const first=r.button.fire('click');await flush();assert.equal(r.requests.length,1);await r.button.fire('click');await first;assert.equal(r.requests[1].data.type,'CANCEL');r.reply(0,{ok:true,ready:true});assert.match(r.status.textContent,/취소/);
- const retry=r.button.fire('click');await flush();r.reply(2,{ok:false,error:'storage'});await retry;assert.match(r.status.textContent,/공간 부족.*이전 저장본/);assert.equal(r.button.textContent,'저장 재시도');
+ const retry=r.button.fire('click');await flush();r.reply(2,{ok:false,error:'storage',previousReady:true});await retry;assert.match(r.status.textContent,/공간 부족.*이전 저장본/);assert.equal(r.button.textContent,'저장 재시도');
  const next=r.button.fire('click');await flush();r.reply(3,{ok:true,ready:true});await next;assert.match(r.status.textContent,/완료/);evidence.cancelQuota={registers:r.registers,cancelMessages:1,finally:r.status.textContent};
 });
 test('owned controller reports cached mode without registration; late status cannot overwrite save status',async()=>{

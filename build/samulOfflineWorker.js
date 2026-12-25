@@ -2,6 +2,7 @@
 const RELEASE = /* RELEASE */null;
 const BASE = '/oh-my-band/', PREFIX = 'omb-samul-offline-v1-', CONTROL = 'omb-samul-offline-control-v1';
 const STATE = new URL(BASE + '.offline-complete', self.location.origin).href;
+const MARKER = STATE + '/';
 const jobs = new Map(), modes = new Map();
 let commitTail = Promise.resolve();
 const url = path => new URL(BASE + path, self.location.origin).href;
@@ -32,13 +33,15 @@ async function verifyBody(response, file) {
 async function readState() {
   const cache = await caches.open(CONTROL), response = await cache.match(STATE);
   if (!response) return { versions: [] };
-  const state = await response.json();
-  if (!Array.isArray(state.versions)) throw Error('Invalid state');
-  for (const item of state.versions) {
-    if (!item.cache?.startsWith(PREFIX) || !/^[a-zA-Z0-9-]+$/.test(item.cache)) throw Error('Invalid cache owner');
-    await verifyRelease(item.release);
+  const { active } = await response.json(), versions = [];
+  for (const key of await cache.keys()) {
+    if (!key.url.startsWith(MARKER)) continue;
+    const item = await (await cache.match(key)).json();
+    if (!item.cache?.startsWith(PREFIX) || !/^[a-zA-Z0-9-]+$/.test(item.cache) || key.url !== MARKER + item.cache) throw Error('Invalid cache owner');
+    await verifyRelease(item.release); versions.unshift(item);
   }
-  return state;
+  versions.sort((a, b) => Number(b.cache === active) - Number(a.cache === active));
+  return { versions };
 }
 async function complete(item) {
   const cache = await caches.open(item.cache);
@@ -69,16 +72,18 @@ async function save(client, id) {
     }
     const item = { cache: cacheName, release: RELEASE }; await complete(item); cancelled();
     const commit = commitTail.catch(() => {}).then(async () => {
-      cancelled(); const state = await readState(); cancelled();
-      // One metadata put publishes a whole verified unit. Never overwrite existing releases.
-      await (await caches.open(CONTROL)).put(STATE, json({ versions: [item, ...state.versions] }));
+      cancelled(); const control = await caches.open(CONTROL);
+      // Separate immutable completion records avoid losing older versions across workers.
+      await control.put(MARKER + cacheName, json(item)); cancelled();
+      // One pointer put publishes a whole verified unit; never reload or activate early.
+      await control.put(STATE, json({ active: cacheName }));
       job.committed = true;
     });
     commitTail = commit; await commit; modes.set(client.id, false);
     return { ready: true, version: RELEASE.version, files: RELEASE.files.length, bytes: RELEASE.files.reduce((s, x) => s + x.bytes, 0), offline: false };
   } finally {
     jobs.delete(key);
-    if (!job.committed) await caches.delete(cacheName);
+    if (!job.committed) { await caches.delete(cacheName); await (await caches.open(CONTROL)).delete(MARKER + cacheName); }
   }
 }
 async function status(client) {
@@ -97,7 +102,7 @@ self.addEventListener('message', event => {
       || !/^[a-zA-Z0-9-]{1,80}$/.test(id || '')) return;
   if (type === 'CANCEL') { jobs.get(client.id + ':' + id)?.abort.abort(); return; }
   if (!port || !['SAVE', 'STATUS'].includes(type)) return;
-  event.waitUntil((type === 'SAVE' ? save(client, id) : status(client)).then(value => port.postMessage({ id, ok: true, ...value }), error => port.postMessage({ id, ok: false, error: error?.name === 'QuotaExceededError' ? 'storage' : 'save' })));
+  event.waitUntil((type === 'SAVE' ? save(client, id) : status(client)).then(value => port.postMessage({ id, ok: true, ...value }), async error => { let previousReady = false; try { previousReady = !!await latestComplete(); } catch {} port.postMessage({ id, ok: false, previousReady, error: error?.name === 'QuotaExceededError' ? 'storage' : 'save' }); }));
 });
 self.addEventListener('fetch', event => {
   const request = event.request, target = new URL(request.url);
