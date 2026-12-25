@@ -1,3 +1,19 @@
+# PR #2 검증 근거: 드럼 시작과 재개 복구
+
+제품은 **`2d873398629f07568a26b9677dbd25cd84d70c31`**, 기준 제품은 `b7aff47bdfe71859ee2ef1dea26ef05c08f62329`, 감사 도구는 `0f0d2c652297693ff7898bcdf16fc44358b98068`이다. 이전 공개 문서는 `df96d8f5515772facab0efd9b3b00a8c18e31c46`이며, 문서 커밋 SHA는 제품 SHA와 구분해 PR 본문에 고정한다. 변경은 드럼 재개 경로와 관련 시험 5파일이며 음악 자료·판정·점수·시계 기준·루프 주기·피아노 source와 CSS는 유지했다.
+
+사용자의 시작 입력 안에서 필요한 context 재개를 한 번 요청하고, 이미 running이면 추가 비동기 대기 없이 시작한다. 같은 context의 미결 요청은 공유하며 성공 전에는 연주·박 판정·시계/화면 루프를 시작하지 않는다. 대기 중에는 같은 버튼으로 취소할 수 있고, 실패하면 ‘시작 실패 · 다시 시도’로 같은 버튼에서 회복한다. 취소·홈·곡/악기 전환·종료 뒤 옛 성공/거부는 최신 연주·버튼·예약을 덮어쓰지 않는다. 패드의 즉시 입력/채점 경로에는 새 await를 넣지 않았다.
+
+지연·취소·늦은 결과·미처리 거부와 루프 수는 실제 App handler/DrumEngine/DrumAudio source를 연결한 **기호·최소 DOM 모형**으로 확인했다. suspended 상태의 시작 한 번에서 상위 resume/context.resume은 2/2→1/1이며, 성공 전 예약 0·성공 후 시계/화면 루프 각 1개, 거부 뒤 정지·예약 0과 재시도를 검사했다. 모형은 정적 import와 App 초기화를 생략하고 DOM/예약기/오디오 경계를 대체하므로 실제 기기나 native context 검증이 아니다.
+
+별도 **390×844·dark의 실제 배포용 보관 빌드 UI**에서는 순수 무음·기기 차단 대역을 두고 일반 trusted 버튼 입력으로 거부→같은 버튼 재시도→시작→일시정지를 한 번 확인했다. 실패와 정지 후 진행 0/45·점수 0, 재개 요청은 각 시도 1회, 미처리 거부 0이었다. 실제 지연 중 취소의 화면 출력과 상세 루프 수는 이 UI 관찰의 통과 항목으로 확대하지 않는다. 실제 오디오/샘플 요청·출력·디코딩·기기/권한은 대역으로 대체했고 native 위임은 없다. 실기기·음향·물리 입출력 지연·성능/FPS는 미확인이다.
+
+기존 **85/85 source 시험(기존 72 + 재개 경계 13)**, 최종 build 1회·고지 포함 audit 1회·비음원 하위경로 HTTP 8파일 hash·범위 guard 3건을 재사용했다. 실제 악보 JS 청크에 설치된 abcjs LICENSE.md 전문이 보존됐고 이전 고지 누락본/음수·양수 기록도 유지한다. 이번 문서 선별의 새 시험·빌드·브라우저 실행은 없다. [16파일 상대경로 명세](drum-resume-build-manifest.json)는 SHA256 **`556faec075234eb57f36c4d87b5c39a732d1bd458846636da4d8b97d029300a9`** 원본이다. 정적 원문은 초기 HTML/JS/CSS 145347 B(기준 대비 −157 B), 전체 HTML/JS/CSS 619115 B(+783 B), CSS 55282 B(변화 0 B)이며 전송량·준비시간·실행 속도 측정이 아니다.
+
+[이전 피아노·드럼/이미지 검증 기록](https://github.com/p3ckolim-dev/oh-my-band/blob/df96d8f5515772facab0efd9b3b00a8c18e31c46/docs/verification/mobile-drums/stage-one/revision/PR2-VALIDATION.ko.md)과 [이전 렌더 진입점 명세](https://github.com/p3ckolim-dev/oh-my-band/blob/df96d8f5515772facab0efd9b3b00a8c18e31c46/docs/verification/mobile-drums/stage-one/revision/piano-render-entry-build-manifest.json)를 유지한다. 과거 완주·피아노/입력 소유권·모달 등은 각 고정 SHA의 범위로만 재사용하며 이번 복구를 이전 rAF 관찰의 원인이나 실음향·성능 개선으로 해석하지 않는다.
+
+## 이전 공개 df96d8f의 고정 검증 기록
+
 # PR #2 검증 근거: 동일 abcjs 렌더 진입점과 최종 고지 감사
 
 제품은 **`b7aff47bdfe71859ee2ef1dea26ef05c08f62329`**, 감사 도구는 **`0f0d2c652297693ff7898bcdf16fc44358b98068`**로 구분한다. 이전 공개 문서는 `bad7ebfdcd684d37259939bd184e9c1e2b4e56bf`이며, 새 문서 SHA는 게시 시 PR 본문에 별도로 고정한다. 기존 두 제품 커밋 `3cc191d`/`b7aff47`와 감사 한 파일 커밋을 보존했다. 이번 감사 단계의 제품 diff는0이고 새 제품 수정·빌드·브라우저·전체 회귀 실행은 없다.
