@@ -60,7 +60,7 @@ export function drumTargetRig({ mode = 'wait', notes = [{ beat: 0, type: 'A' }, 
   const load = (nextNotes = notes, nextMode = mode, end = maxBeat) => e.loadSong({ title: 'symbolic state', tempo: 60, maxBeat: end, notes: nextNotes }, nextMode, 60, true);
   load();
   const snapshot = () => ({ at: now, beat: e.currentBeat, playing: e.isPlaying, progress: e.playedNotesCount, total: e.totalNotesCount, score: e.score, combo: e.combo, maxCombo: e.maxCombo, accuracy: e.getOverallAccuracy(), nextName: app.targetNoteName.textContent, info: app.targetNoteInfo.textContent, playedName: app.playedNoteName.textContent, hud: {progress:app.statProgress.textContent,accuracy:app.statAccuracy.textContent,drumProgress:getNode('drum-stat-progress').textContent,score:getNode('drum-stat-score').textContent,combo:getNode('drum-stat-combo').textContent}, pads: pads.map(p => ({ type: p.dataset.drum, classes: p.classList.values() })), notes: e.notesList.map(n => ({ id: n.id, played: n.played, rating: n.rating })), timer: e.logicTimer, frame: e.frameId });
-  return { e, app, audio, trace, jobs, results, snapshot, load, phase: value => { phase = value; }, jump: value => { now = value; },
+  return { e, app, audio, trace, jobs, results, snapshot, load, environment: context, phase: value => { phase = value; }, jump: value => { now = value; },
     hit: type => app.handleDrumHit(type), replacePads() { pads.forEach(p => p.disconnect()); pads = instrumentPads(newPads()); },
     run(until) { for (;;) { const next = [...jobs].filter(([, j]) => j.kind !== 'frame').sort((a, b) => a[1].due - b[1].due || a[0] - b[0])[0]; if (!next || next[1].due > until) break; jobs.delete(next[0]); now = Math.max(now, next[1].due); next[1].fn(); } now = Math.max(now, until); } };
 }

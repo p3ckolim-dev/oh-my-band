@@ -60,6 +60,8 @@ export class DrumEngine {
 
   resizeCanvas() {
     if (!this.canvas) return;
+    // Assigning canvas dimensions clears its pixels, even when the size is unchanged.
+    this.lastDraw = null;
     const rect = this.canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const height = parseFloat(getComputedStyle(this.canvas).getPropertyValue("--drum-track-height")) || 240;
@@ -388,9 +390,22 @@ export class DrumEngine {
 
   draw() {
     if (!this.canvas) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const previous = this.lastDraw;
+    if (this.practiceMode === 'wait' && previous &&
+        previous.notes === this.notesList && previous.played === this.playedNotesCount &&
+        previous.beat === this.currentBeat && previous.width === this.canvas.width &&
+        previous.height === this.canvas.height && previous.dpr === dpr &&
+        previous.spacing === this.pixelsPerBeat && previous.line === this.judgmentLineX) return;
+    this.lastDraw = this.practiceMode === 'wait' ? {
+      notes: this.notesList, played: this.playedNotesCount, beat: this.currentBeat,
+      width: this.canvas.width, height: this.canvas.height, dpr,
+      spacing: this.pixelsPerBeat, line: this.judgmentLineX
+    } : null;
     
-    const w = this.canvas.width / (window.devicePixelRatio || 1);
-    const h = this.canvas.height / (window.devicePixelRatio || 1);
+    const w = this.canvas.width / dpr;
+    const h = this.canvas.height / dpr;
     
     // Clear canvas
     this.ctx.clearRect(0, 0, w, h);
@@ -428,7 +443,7 @@ export class DrumEngine {
 
     // Draw scrolling notes
     this.notesList.forEach(note => {
-      if (note.played && this.practiceMode === "tempo") return; // hide hit notes in tempo mode
+      if (note.played) return; // Only unplayed targets remain on the track in either mode.
       
       const laneIndex = LANES_ORDER.indexOf(note.type);
       const x = this.judgmentLineX + (note.beat - this.currentBeat) * this.pixelsPerBeat;
