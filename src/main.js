@@ -1029,6 +1029,7 @@ class App {
   }
  
   async startPractice(song) {
+    if (this.drumEngine?.startPending) this.drumEngine.stop();
     const request = this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     const instrument = this.currentInstrument;
     const status = document.getElementById('sample-status');
@@ -1189,16 +1190,10 @@ class App {
 
   toggleMetronome() {
     if (this.currentInstrument === "drum") {
-      if (this.drumEngine.isPlaying) {
+      if (this.drumEngine.isPlaying || this.drumEngine.startPending) {
         this.drumEngine.pause();
-        this.btnPlayPauseTempo.textContent = "▶ 연주 시작";
-        this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
-        // Resume AudioContext in case of browser restrictions
-        this.drumAudio.resume();
         this.drumEngine.start();
-        this.btnPlayPauseTempo.textContent = "⏸ 일시정지";
-        this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     } else {
       if (this.sheetController.isDemoPlaying) {

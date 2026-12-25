@@ -74,8 +74,21 @@ export class DrumAudio {
 
   resume() {
     this.init();
-    if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume();
+    if (this.ctx.state === "running") return null;
+    if (this.resumeRequest?.ctx === this.ctx) return this.resumeRequest.promise;
+    const request = { ctx: this.ctx };
+    this.resumeRequest = request;
+    try {
+      // Request inside the user's input task; share an outstanding request.
+      request.promise = Promise.resolve(request.ctx.resume()).then(() => {
+        if (request.ctx.state !== "running") throw new Error('Drum audio did not resume');
+      }).finally(() => {
+        if (this.resumeRequest === request) this.resumeRequest = null;
+      });
+      return request.promise;
+    } catch (error) {
+      this.resumeRequest = null;
+      throw error;
     }
   }
 
@@ -104,7 +117,8 @@ export class DrumAudio {
 
   play(type) {
     this.init();
-    this.resume();
+    // Pad feedback and scoring stay synchronous, including a rejected resume.
+    try { this.resume()?.catch(() => {}); } catch { /* A later start can retry. */ }
 
     // If real sample is loaded, play it!
     if (this.buffers[type]) {

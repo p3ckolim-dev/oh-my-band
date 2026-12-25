@@ -29,6 +29,8 @@ export class DrumEngine {
     this.bpm = 90;
     this.isMetronomeSoundOn = true;
     this.isPlaying = false;
+    this.startPending = false;
+    this.startRequest = null;
     
     // Game loop timing
     this.currentBeat = 0;
@@ -113,33 +115,54 @@ export class DrumEngine {
   }
 
   start() {
-    if (this.isPlaying) return;
+    if (this.isPlaying || this.startPending) return;
+    const request = this.startRequest = {};
+    this.startPending = true;
+    const failed = () => {
+      if (this.startRequest !== request) return;
+      this.startRequest = null;
+      this.startPending = false;
+      this.setPlayButton("시작 실패 · 다시 시도");
+    };
+    const ready = () => {
+      if (this.startRequest !== request) return;
+      this.startRequest = null;
+      this.startPending = false;
+      this.beginPlayback();
+    };
+    try {
+      const resuming = this.drumAudio.resume();
+      if (resuming && typeof resuming.then === 'function') {
+        this.setPlayButton("준비 중 · 취소");
+        return resuming.then(ready).catch(failed);
+      }
+      ready(); // Already running: no Promise/frame delay in the input task.
+    } catch {
+      failed();
+    }
+  }
+
+  setPlayButton(text, playing = false) {
+    const button = document.getElementById("btn-play-pause-tempo");
+    if (button) {
+      button.textContent = text;
+      button.className = `btn btn-primary btn-play${playing ? ' active' : ''}`;
+    }
+  }
+
+  beginPlayback() {
     this.isPlaying = true;
     this.lastTime = this.clockNow();
     this.lastScheduledBeat = Math.ceil(this.currentBeat) - 1;
-    this.drumAudio.resume();
-    
-    // Update Play Button State
-    const btnPlay = document.getElementById("btn-play-pause-tempo");
-    if (btnPlay) {
-      btnPlay.textContent = "⏸ 일시정지";
-      btnPlay.className = "btn btn-primary btn-play active";
-    }
-
+    this.setPlayButton("⏸ 일시정지", true);
     this.clockLoop();
     this.gameLoop();
   }
 
   pause() {
-    if (!this.isPlaying) return;
+    if (!this.isPlaying && !this.startPending) return;
     this.stop();
-    
-    // Update Play Button State
-    const btnPlay = document.getElementById("btn-play-pause-tempo");
-    if (btnPlay) {
-      btnPlay.textContent = "▶ 연주 시작";
-      btnPlay.className = "btn btn-primary btn-play";
-    }
+    this.setPlayButton("▶ 연주 시작");
   }
 
   gameLoop() {
@@ -544,6 +567,9 @@ export class DrumEngine {
   }
 
   stop() {
+    if (this.startPending) this.setPlayButton("▶ 연주 시작");
+    this.startRequest = null;
+    this.startPending = false;
     this.isPlaying = false;
     clearTimeout(this.logicTimer);
     this.logicTimer = null;
