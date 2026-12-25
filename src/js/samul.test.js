@@ -74,7 +74,7 @@ test('pause in automatic or own turn freezes counts and invalidates old timers t
 });
 
 async function appRig({ pending = false, audio } = {}) {
-  const c = clock(); let resolve, reject;
+  const c = clock(); if (typeof audio === 'function') audio = audio(c); let resolve, reject;
   const module = new Promise((yes, no) => { resolve = yes; reject = no; });
   const r = resultRetryRig({ loadSamul: () => module }); delete r.app.ensureInstrument;
   globalThis.window = r.environment.window; globalThis.document = r.environment.document;
@@ -178,7 +178,7 @@ test('early held pointer/key input is unscored and must release before the later
 test('lazy result labels are role-specific and restore the exact existing piano/drum labels', async () => {
   const r = await appRig(); await r.prepare(); r.app.toggleMetronome(); r.finishFlow();
   assert.equal(r.node('modal-song-label').textContent, '내 역할');
-  assert.equal(r.app.btnModalLobby.textContent, '역할 선택'); assert.equal(r.app.btnModalRetry.textContent, '같은 역할 다시');
+  assert.equal(r.app.btnModalLobby.textContent, '역할 선택'); assert.equal(r.app.btnModalRetry.textContent, '같은 역할 다시 · 무음');
   for (const instrument of ['drum', 'piano']) {
     r.app.currentInstrument = instrument;
     r.app.showResultModal({ accuracy: 100, totalNotes: 2, hitCount: 2, playedCount: 2, score: 200, maxCombo: 2, mistakeMeasures: [] });
@@ -205,8 +205,8 @@ test('initial shared CSS owns feature styles while JS and role help remain lazy'
 
 
 test('sound button actual App/view route is independent of start/score, cancels pending and resets on result/retry/exit', async () => {
-  const audio = samulAudioRig({ initial: 'suspended' });
-  const r = await appRig({ audio }); await r.prepare();
+  let audio;
+  const r = await appRig({ audio: c => (audio = samulAudioRig({ initial: 'suspended', now: c.now })) }); await r.prepare();
   const sound = r.app.samulView.sound, button = r.app.samulView.soundButton;
   await button.fire('click'); assert.equal(audio.pending.length, 1); assert.equal(button.textContent, '소리 취소');
   assert.equal(r.app.samulController.phase, 'idle'); assert.equal(r.app.samulController.snapshot().attempts, 0);
@@ -220,4 +220,17 @@ test('sound button actual App/view route is independent of start/score, cancels 
   audio.ctx.state = 'suspended'; await r.prepare(); await button.fire('click'); const pending = audio.pending.at(-1);
   r.app.currentInstrument = 'drum'; r.app.stopPractice(); pending.reject(Error('old rejected')); await flush(); assert.equal(sound.enabled, false); assert.equal(sound.status, 'muted');
   evidence.soundButton = { trace: audio.trace, finalStatus: sound.status, finalState: r.app.samulController.snapshot() };
+});
+
+
+test('result separates previous synth feedback from muted retry and supplies concise device help', async () => {
+  const r = await appRig({ audio: c => samulAudioRig({ now: c.now }) }); await r.prepare('jing');
+  await r.app.samulView.soundButton.fire('click'); r.app.toggleMetronome(); r.finishFlow();
+  assert.equal(r.app.modalPracticeMode.textContent, '도형 차례 연습'); assert.equal(r.app.modalSongComposer.textContent, '합성음으로 연습');
+  assert.equal(r.app.btnModalRetry.textContent, '같은 역할 다시 · 무음'); assert.equal(r.app.samulView.sound.enabled, false);
+  const help = r.node('play-help').dataset; assert.match(help.samulHelpTouch, /같은 모양 탭/); assert.match(help.samulHelp, /F\/J/); assert.match(help.samulHelp, /Enter/);
+  assert.ok(help.samulHelpTouch.length < 40); assert.ok(help.samulHelp.length < 60);
+  await r.app.btnModalRetry.fire('click'); assert.equal(r.app.samulController.correct, 0); assert.equal(r.app.samulView.sound.enabled, false); assert.equal(r.environment.document.activeElement.id, 'btn-play-pause-tempo');
+  r.app.toggleMetronome(); r.finishFlow(); assert.equal(r.app.modalSongComposer.textContent, '무음으로 연습');
+  evidence.resultMode = { mode: r.app.modalPracticeMode.textContent, composer: r.app.modalSongComposer.textContent, help };
 });

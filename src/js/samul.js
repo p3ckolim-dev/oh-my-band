@@ -1,12 +1,13 @@
 // Original shape handoff with optional electronic strike approximations.
-import { SamulAudio } from './samulAudio.js';
+import { SamulAudio, SAMUL_ENDING_MS } from './samulAudio.js';
 export const SAMUL_ROLES = [
   { id: 'kkwaenggwari', name: '꽹과리' }, { id: 'janggu', name: '장구' },
   { id: 'buk', name: '북' }, { id: 'jing', name: '징' },
 ];
 const SHAPES = ['●', '◇'];
 const PERIOD = 800, ROUNDS = 4;
-const HELP = '기본 무음 도형 인계입니다. 소리 켜기는 녹음이 아닌 전자 합성 근사음이에요. 북은 낮게, 장구는 원/마름모 양쪽을 다르게, 꽹과리는 짧고 밝게, 징은 길게 설계했어요. 정지하면 잔음을 끊고, 결과·재시작·역할 선택·이탈에서는 무음으로 돌아가요. 꽹과리→장구→북→징 순서로 4바퀴 돌아요. 내 차례에만 같은 모양을 누르세요. F: 원, J: 마름모. 이른 입력은 집계하지 않고 오입력은 교정할 수 있어요. 정확도는 내 정답/전체 입력, 자동 표시는 점수에서 제외돼요. Enter: 시작·정지.';
+const HELP = '내 차례 F/J: 원/마름모 · Enter: 시작/정지 · 소리: 전자 합성음';
+const HELP_TOUCH = '내 차례: 같은 모양 탭 · 소리: 전자 합성음';
 
 export class SamulController {
   constructor({ onChange = () => {}, onFinish = () => {}, onStrike = () => {}, onSilence = () => {}, now = () => performance.now(),
@@ -18,6 +19,7 @@ export class SamulController {
     this.stop();
     this.role = SAMUL_ROLES.find(r => r.id === role);
     if (!this.role) throw Error('역할을 다시 선택해 주세요.');
+    this.finishNotBefore = 0; this.usedSynth = false;
     this.turn = 0; this.correct = 0; this.wrong = 0; this.combo = 0; this.maxCombo = 0;
     this.cue = 0; this.prep = 3; this.feedback = '시작하면 준비 신호 3회';
     this.autoCounts = Object.fromEntries(SAMUL_ROLES.map(r => [r.id, 0]));
@@ -49,6 +51,7 @@ export class SamulController {
     if (this.phase === 'paused') {
       const pausedFor = this.now() - this.pausedAt;
       this.origin += pausedFor; this.phase = this.pausedPhase;
+      if (this.turn === ROUNDS * 4) { this.finish(); return; }
       if (this.pausedTimer) this.arm(this.due + pausedFor, this.nextAction);
       this.emit(); return;
     }
@@ -68,7 +71,10 @@ export class SamulController {
     this.emit();
   }
   openCue(targetAt = this.now()) {
-    if (this.turn === ROUNDS * 4) { this.finish(); return; }
+    if (this.turn === ROUNDS * 4) {
+      if (this.finishNotBefore > this.now()) { this.arm(this.finishNotBefore, () => this.openCue()); return; }
+      this.finish(); return;
+    }
     const { currentRole, target } = this.snapshot();
     this.cue++; this.signals[currentRole.id] = target;
     if (currentRole.id === this.role.id) {
@@ -76,9 +82,19 @@ export class SamulController {
     } else {
       this.phase = 'automatic'; this.autoCounts[currentRole.id]++;
       this.feedback = '내 차례를 기다려요'; this.passNext();
-      this.onStrike({ role: currentRole.id, side: target === '●' ? 'left' : 'right', kind: 'automatic', generation: this.session, turn: this.turn, key: `${this.session}:auto:${this.turn}`, targetAt });
+      this.requestStrike({ ending: this.turn === ROUNDS * 4 - 1, role: currentRole.id, side: target === '●' ? 'left' : 'right', kind: 'automatic', generation: this.session, turn: this.turn, key: `${this.session}:auto:${this.turn}`, targetAt });
     }
     this.emit();
+  }
+  requestStrike(event) {
+    if (this.onStrike(event) === true) {
+      this.usedSynth = true;
+      if (event.ending) this.finishNotBefore = this.now() + SAMUL_ENDING_MS;
+    }
+  }
+  cancelEnding() {
+    this.finishNotBefore = 0;
+    if (this.turn === ROUNDS * 4 && ['between', 'automatic'].includes(this.phase)) this.finish();
   }
   passNext() {
     const next = Math.floor((this.now() - this.origin) / PERIOD) + 1;
@@ -87,7 +103,7 @@ export class SamulController {
   }
   press(shape) {
     if (!this.snapshot().myTurn || !SHAPES.includes(shape)) return;
-    this.onStrike({ role: this.role.id, side: shape === '●' ? 'left' : 'right', kind: 'user', generation: this.session, turn: this.turn, key: `${this.session}:${this.turn}:user:${++this.hit}`, targetAt: this.now() });
+    this.requestStrike({ ending: this.turn === ROUNDS * 4 - 1 && shape === this.snapshot().target, role: this.role.id, side: shape === '●' ? 'left' : 'right', kind: 'user', generation: this.session, turn: this.turn, key: `${this.session}:${this.turn}:user:${++this.hit}`, targetAt: this.now() });
     if (shape !== this.snapshot().target) {
       this.wrong++; this.combo = 0; this.feedback = '다른 모양이에요 · 다시 눌러요';
       this.emit(); return;
@@ -104,15 +120,15 @@ export class SamulController {
     this.onSilence(true); this.feedback = '완료'; this.emit();
     this.onFinish({ accuracy: this.snapshot().accuracy, totalNotes: ROUNDS, hitCount: this.correct,
       playedCount: this.correct, score: this.correct * 100, maxCombo: this.maxCombo,
-      wrongInputs: this.wrong, mistakeMeasures: [], isDemo: false });
+      wrongInputs: this.wrong, mistakeMeasures: [], isDemo: false, usedSynth: this.usedSynth });
   }
   pause() {
     if (!['preparing', 'waiting', 'between', 'automatic'].includes(this.phase)) return;
     this.pausedPhase = this.phase; this.pausedAt = this.now(); this.pausedTimer = this.timer !== null;
     this.cancel(this.timer); this.timer = null; ++this.generation;
-    this.onSilence(false); this.phase = 'paused'; this.emit();
+    this.finishNotBefore = 0; this.phase = 'paused'; this.onSilence(false); this.emit();
   }
-  stop() { ++this.session; this.onSilence(true); this.cancel(this.timer); this.timer = null; ++this.generation; this.phase = 'idle'; }
+  stop() { ++this.session; this.finishNotBefore = 0; this.phase = 'idle'; this.onSilence(true); this.cancel(this.timer); this.timer = null; ++this.generation; }
 }
 
 export class SamulView {
@@ -190,12 +206,12 @@ export class SamulView {
   decorateResult(app, stats) {
     document.getElementById('modal-song-label').textContent = '내 역할';
     app.resultModal.querySelector('.modal-header h2').textContent = '시각 연습 완료';
-    app.modalSongComposer.textContent = '기본 도형 신호';
+    app.modalSongComposer.textContent = stats.usedSynth ? '합성음으로 연습' : '무음으로 연습';
     document.getElementById('modal-progress-label').textContent = '내 확인';
     document.getElementById('modal-drum-review').hidden = false;
     document.getElementById('modal-drum-review').textContent = `내 점수 ${stats.score} · 오입력 ${stats.wrongInputs}`;
-    app.modalPracticeMode.textContent = '무음 · 차례 인계';
-    app.btnModalRetry.textContent = '같은 역할 다시'; app.btnModalLobby.textContent = '역할 선택';
+    app.modalPracticeMode.textContent = '도형 차례 연습';
+    app.btnModalRetry.textContent = '같은 역할 다시 · 무음'; app.btnModalLobby.textContent = '역할 선택';
   }
   restoreResultLabels() { for (const [node, text] of this.resultLabels) node.textContent = text; }
   render(s, app) {
@@ -227,12 +243,13 @@ export class SamulView {
 }
 
 export function createSamul(app, timing = {}) {
-  let view;
-  const sound = new SamulAudio({ now: timing.now, ...timing.audio, onStatus: status => view?.renderSound(status) });
-  const controller = new SamulController({ ...timing, onStrike: event => sound.strike(event), onSilence: reset => sound.silence(reset), onChange: s => {
+  let view, controller;
+  const sound = new SamulAudio({ now: timing.now, ...timing.audio, onStatus: status => { if (status !== 'on') controller?.cancelEnding(); view?.renderSound(status); } });
+  controller = new SamulController({ ...timing, onStrike: event => sound.strike(event), onSilence: reset => sound.silence(reset), onChange: s => {
     if (app.currentInstrument === 'samul' && app.practiceView.classList.contains('active')) view.render(s, app);
   }, onFinish: stats => app.handleSongFinished(stats) });
   view = new SamulView(app.samulArea, controller, () => app.currentInstrument === 'samul' && app.practiceView.classList.contains('active') && !app.help?.isOpen && !app.topModal(), sound, app);
   document.getElementById('play-help').dataset.samulHelp = HELP;
+  document.getElementById('play-help').dataset.samulHelpTouch = HELP_TOUCH;
   return { controller, view, sound };
 }

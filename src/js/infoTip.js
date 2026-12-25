@@ -17,7 +17,7 @@ export function initInfoTip(releaseInput) {
     releaseInput();
     const touch = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
     tip.textContent = document.body.classList.contains('samul-mode')
-      ? (trigger.dataset.samulHelp || '무음 역할 준비 중')
+      ? (touch ? trigger.dataset.samulHelpTouch : trigger.dataset.samulHelp) || '역할 준비 중'
       : document.body.classList.contains('drum-mode')
       ? (touch ? '시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.'
         : 'Enter: 시작·정지. S/D/J/K/Space: 하이햇/스네어/탐/크래시/킥.')

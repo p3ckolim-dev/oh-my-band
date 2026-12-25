@@ -1,5 +1,6 @@
 // Electronic approximations of isolated strikes, not recordings or a traditional pattern.
 // This module defines parameters only. No audio object exists until enable().
+export const SAMUL_ENDING_MS = 120; // Last cue only: 15 ms attack plus 105 ms release.
 export const SAMUL_TIMBRES = Object.freeze({
   buk: { frequencies: [110, 165], levels: [0.32, 0.10], ratio: 0.5, attack: 0.005, duration: 0.32 },
   jangguLeft: { frequencies: [180, 295], levels: [0.22, 0.12], ratio: 0.65, attack: 0.003, duration: 0.22 },
@@ -53,7 +54,7 @@ export class SamulAudio {
     if (reset || wasPending) { this.enabled = false; this.update('muted'); }
   }
   toggle() { if (this.enabled || this.pending) { this.silence(); return Promise.resolve(false); } return this.enable(); }
-  strike({ role, side, key, targetAt }) {
+  strike({ role, side, key, targetAt, ending = false }) {
     if (this.seen.has(key)) return false;
     this.seen.add(key); if (this.seen.size > 64) this.seen.delete(this.seen.values().next().value);
     if (!this.enabled || this.ctx?.state !== 'running') return false;
@@ -62,7 +63,8 @@ export class SamulAudio {
     const voice = { sources: [], gains: [] }; this.voices.add(voice);
     try {
       const at = this.ctx.currentTime + Math.max(0, (targetAt - this.now()) / 1000);
-      const end = at + design.duration;
+      const duration = ending ? Math.min(design.duration, SAMUL_ENDING_MS / 1000) : design.duration;
+      const end = at + duration;
       let ended = 0;
       design.frequencies.forEach((frequency, i) => {
         const source = this.ctx.createOscillator(); voice.sources.push(source);
