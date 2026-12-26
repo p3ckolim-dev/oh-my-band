@@ -1,6 +1,7 @@
 // Let's Piano - Main UI Orchestrator
 import '../src/css/main.css'; // Vite css imports
 import './css/stage-one.css';
+import './css/samul.css'; // Shared initial stylesheet: no lazy CSS retry dependency.
 import { PRESET_SONGS, validateAndFormatABC } from './js/songs.js';
 import { PianoRoll } from './js/pianoRoll.js';
 import { AudioDetector } from './js/audioDetector.js';
@@ -10,6 +11,7 @@ import { AudioVisualizer } from './js/visualizer.js';
 // Oh My Band Imports
 import { DRUM_SONGS } from './js/drumSongs.js';
 import { initInfoTip } from './js/infoTip.js';
+import { initOfflineSave } from './js/offlineSave.js';
 
 class App {
   constructor() {
@@ -56,6 +58,7 @@ class App {
     this.initViews();
     this.bindEvents();
     this.help = initInfoTip(() => this.releaseInputs());
+    this.offlineSave = initOfflineSave(state => this.handleOfflineMode(state));
     this.initAccessibleControls();
     this.instrumentTabs.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
@@ -157,6 +160,7 @@ class App {
     this.pianoPracticeArea = document.querySelector(".sheet-music-outer");
     this.pianoRollCard = document.querySelector(".piano-roll-card");
     this.drumPracticeArea = document.getElementById("drum-practice-area");
+    this.samulArea = document.getElementById('samul-practice-area');
     this.drumTipsGroup = document.getElementById("drum-tips-group");
   }
 
@@ -172,13 +176,7 @@ class App {
         const card = e.target.closest(".instrument-card");
         if (!card) return;
         
-        this.instrumentTabs.querySelectorAll(".instrument-card").forEach(el => el.classList.remove("active"));
-        card.classList.add("active");
-        this.instrumentTabs.querySelectorAll('button').forEach(button =>
-          button.setAttribute('aria-pressed', String(button === card)));
-        
-        this.currentInstrument = card.dataset.instrument;
-        this.handleInstrumentChanged();
+        this.selectInstrument(card.dataset.instrument);
       });
     }
 
@@ -357,6 +355,13 @@ class App {
       if (e.target.closest('input, textarea, select, summary, [contenteditable="true"]')) return;
       if (e.target.closest('button, [role="button"], a[href]') && ['Enter', 'Space'].includes(e.code)) return;
 
+      if (this.currentInstrument === 'samul') {
+        if (e.repeat) return;
+        if (['KeyF', 'KeyJ'].includes(e.code)) { e.preventDefault(); this.samulView?.key(e.code); }
+        else if (e.code === 'Enter') { e.preventDefault(); this.toggleMetronome(); }
+        return;
+      }
+
       if (this.currentInstrument === "drum") {
         if (e.repeat) return;
         // Let focused buttons keep their native Enter/Space activation.
@@ -436,8 +441,57 @@ class App {
     }
   }
 
+  selectInstrument(instrument, user = true) {
+    if (this.offlineSave?.offline && instrument !== 'samul') return;
+    if (user) this.instrumentChoiceMade = true;
+    this.instrumentTabs.querySelectorAll('.instrument-card').forEach(card => {
+      const selected = card.dataset.instrument === instrument;
+      card.classList.toggle('active', selected);
+      card.setAttribute('aria-pressed', String(selected));
+    });
+    this.currentInstrument = instrument;
+    this.handleInstrumentChanged();
+  }
+
+  handleOfflineMode({ offline, ready }) {
+    this.instrumentTabs.querySelectorAll('.instrument-card').forEach(card => {
+      const unavailable = offline && card.dataset.instrument !== 'samul';
+      card.setAttribute('aria-disabled', String(unavailable));
+      const badge = card.querySelector('.active-badge');
+      badge.textContent = unavailable ? '연결 필요' : '선택됨';
+    });
+    if (this.practiceView.classList.contains('active')) return;
+    if (offline && ready && !this.instrumentChoiceMade && !this.practiceRequest && !this.currentSong) {
+      this.selectInstrument('samul', false);
+    } else if (this.currentInstrument !== 'samul' ||
+      !this.songsListContainer.querySelector('[data-samul-role]')) {
+      this.loadPresetSongsList();
+    }
+  }
+
   loadPresetSongsList() {
     this.songsListContainer.innerHTML = "";
+    document.getElementById('songs-panel-title').textContent = this.currentInstrument === 'samul' ? '내 역할 선택' : '연습할 곡 선택';
+    if (this.offlineSave?.offline && this.currentInstrument !== 'samul') {
+      document.getElementById('song-count-badge').textContent = '연결 필요';
+      this.songsListContainer.textContent = '사물놀이만 저장됨 · 연결이 필요해요'; return;
+    }
+    if (this.currentInstrument === 'samul') {
+      const request = this.practiceRequest;
+      document.getElementById('song-count-badge').textContent = '무음';
+      this.songsListContainer.textContent = '역할 준비 중…';
+      this.ensureInstrument('samul').then(() => {
+        if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
+        this.samulView.renderRoles(this);
+      }).catch(() => {
+        if (this.currentInstrument !== 'samul' || request !== this.practiceRequest) return;
+        this.songsListContainer.textContent = '';
+        const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'song-item';
+        retry.textContent = '역할 준비 실패 · 다시 준비'; retry.addEventListener('click', () => this.loadPresetSongsList());
+        this.songsListContainer.appendChild(retry);
+      });
+      return;
+    }
     
     const songs = this.currentInstrument === "piano" ? PRESET_SONGS : DRUM_SONGS;
     document.getElementById("song-count-badge").textContent = `${songs.length} 곡 로드됨`;
@@ -466,8 +520,14 @@ class App {
   handleInstrumentChanged() {
     // Stop all active sessions
     this.stopPractice();
+    document.body.classList.toggle('samul-mode', this.currentInstrument === 'samul');
+    if (this.currentInstrument === 'samul') {
+      document.body.classList.add('drum-mode'); document.body.classList.remove('piano-mode');
+      return;
+    }
     document.getElementById('sample-status').hidden = this.currentInstrument !== 'drum';
     
+    if (this.offlineSave?.offline) { this.loadPresetSongsList(); return; }
     // Rebuild songs list
     this.loadPresetSongsList();
     this.updateModeDescription();
@@ -533,10 +593,15 @@ class App {
       : "템포 연습: 정한 BPM에 맞춰 악보가 흐릅니다. 판정선에 맞춰 연주하세요.";
   }
 
+  setInputStatus(text, attention = false) {
+    this.statusText.textContent = text;
+    this.statusText.dataset.attention = String(attention);
+  }
+
   showScreenDrumStatus() {
     this.stopMicrophone();
     this.statusDot.className = "status-dot";
-    this.statusText.textContent = "🥁 화면 패드 · 키보드 준비 완료";
+    this.setInputStatus("🥁 화면 패드 · 키보드 준비 완료");
   }
 
   handleDrumHit(type) {
@@ -569,13 +634,13 @@ class App {
       // the user will need to explicitly click the mic button to trigger the prompt.
       if (permState === 'denied') {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨 (브라우저 설정에서 허용 필요)";
+        this.setInputStatus("마이크 권한 거부됨", true);
         return;
       }
       if (permState === 'prompt' || permState === 'unknown') {
         // Permission not yet granted — don't auto-request (would be blocked without gesture)
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "🎤 마이크 입력을 사용하려면 소스 설정에서 클릭해 주세요";
+        this.setInputStatus("마이크 미연결");
         return;
       }
       // permState === 'granted' → safe to proceed silently
@@ -583,13 +648,13 @@ class App {
       // Manual trigger: if explicitly denied, inform user about browser settings
       if (permState === 'denied') {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨";
+        this.setInputStatus("마이크 권한 거부됨", true);
         alert("마이크 권한이 브라우저에서 차단되었습니다.\n\n주소창 왼쪽의 🔒 아이콘 → 사이트 설정에서\n마이크를 '허용'으로 변경한 후 새로고침해 주세요.");
         return;
       }
     }
 
-    this.statusText.textContent = "마이크 사용 승인 요청 중...";
+    this.setInputStatus("마이크 사용 승인 요청 중...", true);
     this.midiInterface.stop();
     
     if (!this.audioDetector) {
@@ -604,7 +669,7 @@ class App {
     try {
       await this.audioDetector.start();
       this.statusDot.className = "status-dot listening";
-      this.statusText.textContent = "마이크 듣는 중 (소리를 내보세요)";
+      this.setInputStatus("마이크 듣는 중 (소리를 내보세요)");
       this.visualizer.start(this.audioDetector.analyser);
     } catch (e) {
       console.warn("setupMicrophone failed:", e);
@@ -612,10 +677,10 @@ class App {
       
       if (isRealDenial) {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 권한 거부됨";
+        this.setInputStatus("마이크 권한 거부됨", true);
       } else {
         this.statusDot.className = "status-dot";
-        this.statusText.textContent = "마이크 초기화 실패";
+        this.setInputStatus("마이크 초기화 실패", true);
       }
       
       // Only prompt blocker alert if user manually triggered it
@@ -640,16 +705,16 @@ class App {
   }
 
   async setupMidi() {
-    this.statusText.textContent = "MIDI 권한 확인 중...";
+    this.setInputStatus("MIDI 권한 확인 중...", true);
     this.stopMicrophone();
     
     const success = await this.midiInterface.requestAccess();
     if (success) {
       this.statusDot.className = "status-dot active";
-      this.statusText.textContent = "MIDI 연결 활성화됨";
+      this.setInputStatus("MIDI 연결 활성화됨");
     } else {
       this.statusDot.className = "status-dot";
-      this.statusText.textContent = "MIDI 지원 안 됨";
+      this.setInputStatus("MIDI 지원 안 됨", true);
     }
   }
 
@@ -674,18 +739,19 @@ class App {
       this.midiDevicesList.innerHTML = deviceNames
         .map(name => `🟢 <strong>${name}</strong> 이 연결되었습니다.`)
         .join("<br>");
-      this.statusText.textContent = `MIDI 연결 완료 (${deviceNames.length}개 기기)`;
+      this.setInputStatus(`MIDI 연결 완료 (${deviceNames.length}개 기기)`);
       this.statusDot.className = "status-dot active";
     } else {
       this.midiDevicesList.innerHTML = "❌ 연결된 MIDI 기기가 없습니다. 기기를 켜거나 컴퓨터에 USB로 연결해 주세요.";
       if (this.inputSource === "midi") {
-        this.statusText.textContent = "연결된 MIDI 기기 없음";
+        this.setInputStatus("연결된 MIDI 기기 없음");
         this.statusDot.className = "status-dot";
       }
     }
   }
 
   handlePlayedNote(noteNumber, source = 'direct') {
+    if (this.currentInstrument === 'samul') return;
     if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
         !this.changelogModal.classList.contains('hidden')) return;
     if (!this.practiceView.classList.contains("active")) return;
@@ -711,6 +777,7 @@ class App {
   }
 
   handleMidiNoteOn(noteNumber, velocity) {
+    if (this.currentInstrument === 'samul') return;
     if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
         !this.changelogModal.classList.contains('hidden')) return;
     if (this.currentInstrument === "drum") {
@@ -732,6 +799,7 @@ class App {
   }
 
   handleMidiNoteOff(noteNumber) {
+    if (this.currentInstrument === 'samul') return;
     if (this.currentInstrument === "piano") {
       this.pianoRoll.stopSynthSound(noteNumber);
       this.pianoRoll.releasePlay(noteNumber);
@@ -810,6 +878,7 @@ class App {
   }
 
   showResultModal(stats) {
+    if (this.currentInstrument !== 'samul') this.samulView?.restoreResultLabels();
     const accuracy = stats.accuracy;
     const totalNotes = stats.totalNotes;
     const isDemo = stats.isDemo || false;
@@ -888,6 +957,7 @@ class App {
     // Mode specific display
     const modeText = this.practiceMode === "wait" ? "대기 연습 (Wait)" : "템포 연습 (Tempo)";
     this.modalPracticeMode.textContent = isDemo ? "자동 연주 (Demo)" : modeText;
+    if (this.currentInstrument === 'samul') this.samulView.decorateResult(this, stats);
 
     // Open Modal Overlay
     this.openModal(this.resultModal);
@@ -903,6 +973,7 @@ class App {
 
   // --- Practice Session Transitions ---
   releaseInputs() {
+    this.samulView?.releaseInputs();
     const targets = [...document.querySelectorAll('.piano-key.target')];
     this.pianoRoll?.stopAll();
     targets.forEach(key => key.classList.add('target'));
@@ -982,6 +1053,14 @@ class App {
   }
 
   ensureInstrument(instrument) {
+    if (this.offlineSave?.offline && instrument !== 'samul') return Promise.reject(Error('연결 필요'));
+    if (instrument === 'samul') {
+      this.samulModule ??= import('./js/samul-entry.js').then(({ createSamul }) => {
+        const { controller, view } = createSamul(this);
+        this.samulController = controller; this.samulView = view;
+      }).catch(error => { this.samulModule = null; throw error; });
+      return this.samulModule;
+    }
     if (instrument === 'piano') {
       this.pianoModule ??= import('./js/sheetMusic.js').then(({ SheetMusicController }) => {
         this.sheetController = new SheetMusicController('sheet-music-container', {
@@ -1029,6 +1108,7 @@ class App {
   }
  
   async startPractice(song) {
+    this.samulController?.stop(); this.samulView?.releaseInputs();
     if (this.drumEngine?.startPending) this.drumEngine.stop();
     const request = this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     const instrument = this.currentInstrument;
@@ -1062,6 +1142,8 @@ class App {
         } else this.prepareDrums();
       }
       this.showScreenDrumStatus();
+    } else if (instrument === 'samul') {
+      this.statusDot.className = 'status-dot'; this.setInputStatus('시각 신호');
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
     } else {
@@ -1070,7 +1152,7 @@ class App {
 
     this.practiceSongTitle.textContent = song.title;
     
-    const badgeText = this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
+    const badgeText = instrument === 'samul' ? '무음' : this.practiceMode === "wait" ? "대기 연습" : "템포 연습";
     const badgeClass = this.practiceMode === "wait" ? "mode-chip wait" : "mode-chip tempo";
     this.practiceModeBadge.textContent = badgeText;
     this.practiceModeBadge.className = badgeClass;
@@ -1090,7 +1172,12 @@ class App {
     this.playedNoteName.textContent = "연주 대기";
     document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "현재 타격" : "현재 음";
     
-    if (this.currentInstrument === "drum") {
+    this.samulArea.hidden = instrument !== 'samul';
+    if (instrument === 'samul') {
+      this.pianoPracticeArea.style.display = 'none'; this.pianoRollCard.style.display = 'none';
+      this.drumPracticeArea.classList.remove('active'); this.btnDemoAutoplay.style.display = 'none';
+      this.samulView.releaseInputs(); this.samulController.load(song.role);
+    } else if (this.currentInstrument === "drum") {
       // Hide Piano, Show Drum Practice Area
       this.pianoPracticeArea.style.display = "none";
       this.pianoRollCard.style.display = "none";
@@ -1129,6 +1216,7 @@ class App {
   }
 
   stopPractice() {
+    this.samulController?.stop(); this.samulView?.releaseInputs();
     this.practiceRequest = (this.practiceRequest ?? 0) + 1;
     this.preparationRequest = (this.preparationRequest ?? 0) + 1;
     this.sampleStatusEnabled = false;
@@ -1177,18 +1265,28 @@ class App {
     this.practiceView.classList.remove("active");
     this.lobbyView.classList.remove("hidden");
     
+    if (this.offlineSave?.offline && this.currentInstrument !== 'samul') {
+      this.setInputStatus('연결 필요 · 사물놀이만 저장'); this.loadPresetSongsList(); return;
+    }
     if (this.currentInstrument === "piano") {
       if (this.inputSource === "mic") {
         this.setupMicrophone(false); // Silent check when returning to lobby
       } else {
         this.setupMidi();
       }
+    } else if (this.currentInstrument === 'samul') {
+      this.statusDot.className = 'status-dot'; this.setInputStatus('시각 신호');
+      this.loadPresetSongsList();
     } else {
       this.showScreenDrumStatus();
     }
   }
 
   toggleMetronome() {
+    if (this.currentInstrument === 'samul') {
+      this.samulView.toggle();
+      return;
+    }
     if (this.currentInstrument === "drum") {
       if (this.drumEngine.isPlaying || this.drumEngine.startPending) {
         this.drumEngine.pause();

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 // Actual App handlers/preparation + actual engine; tiny DOM, fake scheduler and non-audio component boundaries.
-export function resultRetryRig() {
+export function resultRetryRig({ loadSamul } = {}) {
   const trace = [], nodes = new Map(), jobs = new Map(); let serial = 0;
   const log = (kind, data = {}) => trace.push({ kind, ...data });
   const node = id => {
@@ -11,7 +11,7 @@ export function resultRetryRig() {
     const e = { id, style: {}, dataset: {}, textContent: '', className: '', hidden: false, inert: false, isConnected: true,
       classList: { add: (...xs) => xs.forEach(x => values.add(x)), remove: (...xs) => xs.forEach(x => values.delete(x)), contains: x => values.has(x), toggle(x, force) { const next = force ?? !values.has(x); if (next) values.add(x); else values.delete(x); return next; } },
       addEventListener(type, fn) { if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(fn); },
-      async fire(type) { for (const fn of listeners.get(type) ?? []) await fn({ target: e }); },
+      async fire(type, detail = {}) { for (const fn of listeners.get(type) ?? []) await fn({ target: e, ...detail }); },
       focus() { document.activeElement = e; log('normal product focus', { id }); },
       closest(selector) { for (let p = e; p; p = p.parentElement) if (selector === '[inert]' && p.inert) return p; return null; },
       querySelector(selector) {
@@ -29,10 +29,13 @@ export function resultRetryRig() {
   node('drum-canvas').parentElement = { getBoundingClientRect: () => ({ width: 600 }) };
   node('drum-canvas').getContext = () => new Proxy({}, { get: () => () => {} });
   const add = (fn, delay) => { const id = ++serial; jobs.set(id, { fn, delay }); return id; };
-  const context = { document, window: { devicePixelRatio: 1, addEventListener() {}, scrollTo: () => log('normal view scroll'), AudioContext: class { constructor() { throw Error('Native audio forbidden'); } } },
+  const windowEvents = new Map();
+  const context = { document, window: { devicePixelRatio: 1, addEventListener(type, fn) { if (!windowEvents.has(type)) windowEvents.set(type, []); windowEvents.get(type).push(fn); }, scrollTo: () => log('normal view scroll'), AudioContext: class { constructor() { throw Error('Native audio forbidden'); } } },
+    __loadSamul: loadSamul,
     performance: { now: () => 0 }, getComputedStyle: () => ({ getPropertyValue: () => '' }), setTimeout: add, clearTimeout: id => jobs.delete(id), requestAnimationFrame: fn => add(fn, Infinity), cancelAnimationFrame: id => jobs.delete(id) };
   const main = readFileSync(new URL('../main.js', import.meta.url), 'utf8');
-  const App = vm.runInNewContext(main.replace(/^import[^\n]*\n/gm, '').replace('new App();', '') + '\nApp', context);
+  const executable = loadSamul ? main.replace("import('./js/samul-entry.js')", '__loadSamul()') : main;
+  const App = vm.runInNewContext(executable.replace(/^import[^\n]*\n/gm, '').replace('new App();', '') + '\nApp', context);
   const engine = readFileSync(new URL('./drumEngine.js', import.meta.url), 'utf8');
   const Engine = vm.runInNewContext(engine.replace('export class', 'class') + '\nDrumEngine', context);
   const app = Object.create(App.prototype); app.cacheElements();
@@ -56,6 +59,6 @@ export function resultRetryRig() {
     allUnplayed: app.drumEngine.notesList.every(n => !n.played), active: document.activeElement?.id, practiceInert: app.practiceView.inert, resultOpen: !app.resultModal.classList.contains('hidden'),
     review: node('modal-drum-review').textContent, waitRetryHidden: node('btn-modal-wait-retry').hidden, waitRetryText: node('btn-modal-wait-retry').textContent,
     playing: app.drumEngine.isPlaying, timer: app.drumEngine.logicTimer, frame: app.drumEngine.frameId });
-  return { app, song, node, trace, jobs, snapshot, async prepare(mode) { app.practiceMode = mode; await app.startPractice(song); },
+  return { app, song, node, trace, jobs, environment: context, snapshot, fireWindow(type, event) { for (const fn of windowEvents.get(type) ?? []) fn(event); }, async prepare(mode) { app.practiceMode = mode; await app.startPractice(song); },
     show(mistakeMeasures = [1]) { app.showResultModal({ accuracy: 100, totalNotes: 2, playedCount: 2, hitCount: 2, score: 200, maxCombo: 2, mistakeMeasures }); } };
 }

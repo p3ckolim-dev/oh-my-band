@@ -375,7 +375,6 @@ export class DrumEngine {
     
     // Cancel previous transitions
     this.ratingTextEl.className = "drum-rating-text";
-    void this.ratingTextEl.offsetWidth; // Reflow to reset animation
     
     this.ratingTextEl.textContent = rating === "wrong" ? "박자와 패드를 확인하세요" : rating.toUpperCase();
     this.ratingTextEl.classList.add(`rating-${rating}`, "show");

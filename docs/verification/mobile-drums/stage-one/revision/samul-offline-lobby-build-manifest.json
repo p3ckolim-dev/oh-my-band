@@ -1,0 +1,186 @@
+{
+  "productSHA": "5135816954d22c7032857800a324c622b3274fa8",
+  "baselineProductSHA": "e67484265c833997ebd984d3370eec1f003fff11",
+  "files": [
+    {
+      "path": "app.webmanifest",
+      "bytes": 370,
+      "sha256": "8bd03c8b855f0a9c84b7059f87f671add2b21edf2bb26018f443e158d84fc1cf"
+    },
+    {
+      "path": "assets/drumAudio-DNhFKj6c.js",
+      "bytes": 5184,
+      "sha256": "57534b9df159ebd3b8584784f2e92577f799056da5193c9198daaabb8747e022"
+    },
+    {
+      "path": "assets/drumEngine-CzUJUhNX.js",
+      "bytes": 10865,
+      "sha256": "6a1598bdb4c72d499b06b5a2e9576f66bc9826b400363331f2d76cb0b4b75a5d"
+    },
+    {
+      "path": "assets/index-B0OdhxHx.css",
+      "bytes": 59702,
+      "sha256": "29cd30b77b128b59edecb3c140ed3013760df628eb6842d3c9e03358449b1f67"
+    },
+    {
+      "path": "assets/index-CdhaleYb.js",
+      "bytes": 61331,
+      "sha256": "2ab7b2b5f7a751fabf1d1bb439a560cffd92f4246b69849410b5dfaf5e705eb6"
+    },
+    {
+      "path": "assets/samul-entry-e0vjyecF.js",
+      "bytes": 19289,
+      "sha256": "159e0ca59675140388d0f35f6b4ee6e7246dcc57bb0e1939f83ad87131b57875"
+    },
+    {
+      "path": "assets/samulStage3d-BeCOmdDp.js",
+      "bytes": 11099,
+      "sha256": "e29ddb0b0b5aabe93633a4d4e5bb3bd39c871f36ddb9b8aaf056d254edaf24a0"
+    },
+    {
+      "path": "assets/sheetMusic-DAPeVSys.js",
+      "bytes": 457719,
+      "sha256": "83a046206de14724ab74c8ac464c3242786cca8b0808b04aee1458b8cbcec4d7"
+    },
+    {
+      "path": "audio/drums/ATTRIBUTION.md",
+      "bytes": 2083,
+      "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9"
+    },
+    {
+      "path": "audio/drums/LICENSE.txt",
+      "bytes": 22239,
+      "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74"
+    },
+    {
+      "path": "audio/drums/crash.wav",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1"
+    },
+    {
+      "path": "audio/drums/hihat.wav",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a"
+    },
+    {
+      "path": "audio/drums/kick.wav",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713"
+    },
+    {
+      "path": "audio/drums/manifest.json",
+      "bytes": 3945,
+      "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5"
+    },
+    {
+      "path": "audio/drums/snare.wav",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c"
+    },
+    {
+      "path": "audio/drums/tom.wav",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 36580,
+      "sha256": "c6353de4e26d53fa5acfc913b4fd67faa273601628da0b7aa8883090abab7063"
+    },
+    {
+      "path": "offline-icon.svg",
+      "bytes": 284,
+      "sha256": "6b66afec4fc236655149430446969a8784d4672e871f84a16622756a930b7e83"
+    },
+    {
+      "path": "offline-inventory.json",
+      "bytes": 1301,
+      "sha256": "058d700affcb498a6371c06e3579f0593750571e3ef45487d8c65f856639366b"
+    },
+    {
+      "path": "offline-worker.js",
+      "bytes": 10921,
+      "sha256": "14f01f49dc5ba16e4d5548b4593d8cbfd70cd076da440423e38ffa3203ef1479"
+    }
+  ],
+  "sizes": {
+    "initialHTMLJSCSS": 157613,
+    "samulSelectedJS": 19289,
+    "samulCumulative": 176902,
+    "stageSelectedJS": 11099,
+    "allHTMLJSCSS": 672690,
+    "CSS": 59702,
+    "worker": 10921,
+    "savedRelease": 187079
+  },
+  "baselineSizes": {
+    "initialHTMLJSCSS": 156335,
+    "samulSelectedJS": 19289,
+    "samulCumulative": 175624,
+    "stageSelectedJS": 11099,
+    "allHTMLJSCSS": 671412,
+    "CSS": 58549,
+    "worker": 10921,
+    "savedRelease": 185801,
+    "reuseInventoryResponse": 1301
+  },
+  "offlineRelease": {
+    "protocol": "omb-samul-offline-v1",
+    "workerHash": "dc43fa7a3ff7c1f2464b9d13e04e4aab3317f572e1d9ad13f75d1305a1dffbf8",
+    "files": [
+      {
+        "path": "app.webmanifest",
+        "bytes": 370,
+        "sha256": "8bd03c8b855f0a9c84b7059f87f671add2b21edf2bb26018f443e158d84fc1cf"
+      },
+      {
+        "path": "assets/index-B0OdhxHx.css",
+        "bytes": 59702,
+        "sha256": "29cd30b77b128b59edecb3c140ed3013760df628eb6842d3c9e03358449b1f67"
+      },
+      {
+        "path": "assets/index-CdhaleYb.js",
+        "bytes": 61331,
+        "sha256": "2ab7b2b5f7a751fabf1d1bb439a560cffd92f4246b69849410b5dfaf5e705eb6"
+      },
+      {
+        "path": "assets/samul-entry-e0vjyecF.js",
+        "bytes": 19289,
+        "sha256": "159e0ca59675140388d0f35f6b4ee6e7246dcc57bb0e1939f83ad87131b57875"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 9523,
+        "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+      },
+      {
+        "path": "index.html",
+        "bytes": 36580,
+        "sha256": "c6353de4e26d53fa5acfc913b4fd67faa273601628da0b7aa8883090abab7063"
+      },
+      {
+        "path": "offline-icon.svg",
+        "bytes": 284,
+        "sha256": "6b66afec4fc236655149430446969a8784d4672e871f84a16622756a930b7e83"
+      }
+    ],
+    "version": "a96358800a54cb9bd66160921358b78ac92b553329c6c141856d2f137b64ad38"
+  },
+  "requests": {
+    "initialCore": 3,
+    "samulBeforeSelectionOrExplicitSave": 0,
+    "stageBeforeExplicitEnable": 0,
+    "saveBodies": 7,
+    "unchangedFromE674": true
+  }
+}
