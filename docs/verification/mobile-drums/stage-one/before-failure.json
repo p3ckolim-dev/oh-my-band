@@ -1,0 +1,74 @@
+{
+  "fixture": "kick.wav replaced with invalid wav fixture in isolated local server",
+  "console": {
+    "entries": [
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [hihat] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [snare] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [tom] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [crash] loaded successfully."
+      }
+    ],
+    "truncated": false
+  },
+  "visibleStatus": "🥁 화면 패드 · 키보드 준비 완료",
+  "restoredConsole": {
+    "entries": [
+      {
+        "level": "warning",
+        "text": "Failed to load drum sample [kick]. Synthesizer fallback will be used. {code: 0, name: \"EncodingError\", message: \"Unable to decode audio data\"}"
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [hihat] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [snare] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [tom] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [crash] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [hihat] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [snare] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [kick] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [tom] loaded successfully."
+      },
+      {
+        "level": "log",
+        "text": "Drum sample [crash] loaded successfully."
+      }
+    ],
+    "truncated": false
+  }
+}

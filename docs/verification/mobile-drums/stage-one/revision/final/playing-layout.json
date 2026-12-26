@@ -1,0 +1,170 @@
+{
+  "method": "trusted UI partial play and pause; no clock edits or synthetic completion",
+  "records": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "partialPlaying": {
+        "next": {
+          "bottom": 204.296875,
+          "height": 23,
+          "left": 25,
+          "right": 365,
+          "top": 181.296875,
+          "width": 340,
+          "x": 25,
+          "y": 181.296875
+        },
+        "playing": true,
+        "progress": "2/45",
+        "rating": {
+          "bottom": 427.296875,
+          "height": 23.5,
+          "left": 143.015625,
+          "right": 246.984375,
+          "top": 403.796875,
+          "width": 103.96875,
+          "x": 143.015625,
+          "y": 403.796875
+        },
+        "stop": {
+          "bottom": 155.296875,
+          "height": 45.5,
+          "left": 264.03125,
+          "right": 369,
+          "top": 109.796875,
+          "width": 104.96875,
+          "x": 264.03125,
+          "y": 109.796875
+        },
+        "stopText": "⏸ 일시정지",
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      "pausedBefore": {
+        "audioClock": 11.653333333333334,
+        "beat": 1.5,
+        "playing": false
+      },
+      "pausedAfter": {
+        "audioClock": 12.304,
+        "beat": 1.5,
+        "playing": false
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "partialPlaying": {
+        "next": {
+          "bottom": 138.6484375,
+          "height": 23,
+          "left": 484.109375,
+          "right": 819,
+          "top": 115.6484375,
+          "width": 334.890625,
+          "x": 484.109375,
+          "y": 115.6484375
+        },
+        "playing": true,
+        "progress": "2/45",
+        "rating": {
+          "bottom": 342.8984375,
+          "height": 23.5,
+          "left": 163.015625,
+          "right": 266.984375,
+          "top": 319.3984375,
+          "width": 103.96875,
+          "x": 163.015625,
+          "y": 319.3984375
+        },
+        "stop": {
+          "bottom": 149.8984375,
+          "height": 45.5,
+          "left": 349.140625,
+          "right": 454.109375,
+          "top": 104.3984375,
+          "width": 104.96875,
+          "x": 349.140625,
+          "y": 104.3984375
+        },
+        "stopText": "⏸ 일시정지",
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      "pausedBefore": {
+        "audioClock": 11.866666666666667,
+        "beat": 1.5,
+        "playing": false
+      },
+      "pausedAfter": {
+        "audioClock": 12.522666666666666,
+        "beat": 1.5,
+        "playing": false
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "partialPlaying": {
+        "next": {
+          "bottom": 164.796875,
+          "height": 23,
+          "left": 661,
+          "right": 1243,
+          "top": 141.796875,
+          "width": 582,
+          "x": 661,
+          "y": 141.796875
+        },
+        "playing": true,
+        "progress": "2/45",
+        "rating": {
+          "bottom": 526.796875,
+          "height": 23.5,
+          "left": 276.015625,
+          "right": 379.984375,
+          "top": 503.296875,
+          "width": 103.96875,
+          "x": 276.015625,
+          "y": 503.296875
+        },
+        "stop": {
+          "bottom": 191.546875,
+          "height": 45.5,
+          "left": 514.03125,
+          "right": 619,
+          "top": 146.046875,
+          "width": 104.96875,
+          "x": 514.03125,
+          "y": 146.046875
+        },
+        "stopText": "⏸ 일시정지",
+        "viewport": [
+          1280,
+          800
+        ]
+      },
+      "pausedBefore": {
+        "audioClock": 11.925333333333333,
+        "beat": 1.5,
+        "playing": false
+      },
+      "pausedAfter": {
+        "audioClock": 12.581333333333333,
+        "beat": 1.5,
+        "playing": false
+      }
+    }
+  ]
+}

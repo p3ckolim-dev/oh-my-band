@@ -1,0 +1,100 @@
+{
+  "domReadyMs": 78.90000057220459,
+  "files": [
+    {
+      "bodyBytes": 35186,
+      "path": "/oh-my-band/",
+      "status": 200
+    },
+    {
+      "bodyBytes": 575316,
+      "path": "/oh-my-band/assets/index-r4DpWK7-.js",
+      "status": 200
+    },
+    {
+      "bodyBytes": 44987,
+      "path": "/oh-my-band/assets/index-Ddx5zWm9.css",
+      "status": 200
+    }
+  ],
+  "method": "one navigation; DOMContentLoaded is a lower-level upper bound on module init, observedActionable includes CLI overhead; forced-fetch body bytes are a separate byte budget, not warm transfer",
+  "observedActionableAtMs": 689,
+  "resources": [
+    {
+      "decoded": 575316,
+      "duration": 5.5,
+      "encoded": 575316,
+      "path": "/oh-my-band/assets/index-r4DpWK7-.js",
+      "transfer": 300
+    },
+    {
+      "decoded": 44987,
+      "duration": 3.09999942779541,
+      "encoded": 44987,
+      "path": "/oh-my-band/assets/index-Ddx5zWm9.css",
+      "transfer": 300
+    },
+    {
+      "decoded": 35186,
+      "duration": 3.3999996185302734,
+      "encoded": 35186,
+      "path": "/oh-my-band/",
+      "transfer": 35486
+    },
+    {
+      "decoded": 575316,
+      "duration": 5.899999618530273,
+      "encoded": 575316,
+      "path": "/oh-my-band/assets/index-r4DpWK7-.js",
+      "transfer": 575616
+    },
+    {
+      "decoded": 44987,
+      "duration": 1.8000001907348633,
+      "encoded": 44987,
+      "path": "/oh-my-band/assets/index-Ddx5zWm9.css",
+      "transfer": 45287
+    }
+  ],
+  "instrument": {
+    "readyObservedMs": 1489.1999998092651,
+    "requests": [
+      {
+        "decoded": 87344,
+        "duration": 6.300000190734863,
+        "encoded": 87344,
+        "path": "/oh-my-band/audio/drums/kick.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 323468,
+        "duration": 6.59999942779541,
+        "encoded": 323468,
+        "path": "/oh-my-band/audio/drums/snare.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 112572,
+        "duration": 8.799999237060547,
+        "encoded": 112572,
+        "path": "/oh-my-band/audio/drums/hihat.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 530616,
+        "duration": 10.699999809265137,
+        "encoded": 530616,
+        "path": "/oh-my-band/audio/drums/tom.wav",
+        "transfer": 300
+      },
+      {
+        "decoded": 2212480,
+        "duration": 15,
+        "encoded": 2212480,
+        "path": "/oh-my-band/audio/drums/crash.wav",
+        "transfer": 300
+      }
+    ],
+    "status": "드럼 음원 준비 완료 · 화면 패드와 키보드로 연주하세요."
+  }
+}

@@ -1,16 +1,15 @@
 // Let's Piano - Main UI Orchestrator
 import '../src/css/main.css'; // Vite css imports
+import './css/stage-one.css';
 import { PRESET_SONGS, validateAndFormatABC } from './js/songs.js';
 import { PianoRoll } from './js/pianoRoll.js';
 import { AudioDetector } from './js/audioDetector.js';
 import { MidiInterface } from './js/midiInterface.js';
 import { AudioVisualizer } from './js/visualizer.js';
-import { SheetMusicController } from './js/sheetMusic.js';
 
 // Oh My Band Imports
 import { DRUM_SONGS } from './js/drumSongs.js';
-import { DrumAudio } from './js/drumAudio.js';
-import { DrumEngine } from './js/drumEngine.js';
+import { initInfoTip } from './js/infoTip.js';
 
 class App {
   constructor() {
@@ -21,8 +20,9 @@ class App {
     
     // Oh My Band properties
     this.currentInstrument = "piano"; // "piano" or "drum"
-    this.drumAudio = new DrumAudio();
+    this.drumAudio = null;
     this.drumEngine = null;
+    this.drumTargetPads = null;
     
     // Components
     this.pianoRoll = null;
@@ -55,6 +55,11 @@ class App {
 
     this.initViews();
     this.bindEvents();
+    this.help = initInfoTip(() => this.releaseInputs());
+    this.initAccessibleControls();
+    this.instrumentTabs.querySelectorAll('button').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
+    document.getElementById('retry-samples').addEventListener('click', () => this.prepareDrums());
     this.loadPresetSongsList();
     
     // Pre-initialize non-audio modules
@@ -62,23 +67,6 @@ class App {
     this.visualizer = new AudioVisualizer("mic-visualizer");
     this.visualizer.setGlowColor("mic"); // Default mic glow (orange)
 
-    // Setup Sheet music controller with callbacks
-    this.sheetController = new SheetMusicController("sheet-music-container", {
-      onTargetChanged: (targetNote) => this.handleTargetNoteChanged(targetNote),
-      onStatsChanged: (acc, progStr, progPercent) => this.handleStatsChanged(acc, progStr, progPercent),
-      onSongFinished: (stats) => this.handleSongFinished(stats),
-      onMetronomeTick: (tick) => this.handleMetronomeTick(tick),
-      onDemoPlayNote: (midi, durationMs) => this.handleDemoPlayNote(midi, durationMs)
-    });
-    
-    // Setup Drum engine with callbacks
-    this.drumEngine = new DrumEngine("drum-canvas", this.drumAudio, {
-      onTargetChanged: (targetNote) => this.handleTargetNoteChanged(targetNote),
-      onStatsChanged: (acc, progStr, progPercent) => this.handleStatsChanged(acc, progStr, progPercent),
-      onSongFinished: (stats) => this.handleSongFinished(stats),
-      onMetronomeTick: (tick) => this.handleMetronomeTick(tick)
-    });
-    
     // MIDI device updates
     this.midiInterface = new MidiInterface(
       (note, vel) => this.handleMidiNoteOn(note, vel),
@@ -186,6 +174,8 @@ class App {
         
         this.instrumentTabs.querySelectorAll(".instrument-card").forEach(el => el.classList.remove("active"));
         card.classList.add("active");
+        this.instrumentTabs.querySelectorAll('button').forEach(button =>
+          button.setAttribute('aria-pressed', String(button === card)));
         
         this.currentInstrument = card.dataset.instrument;
         this.handleInstrumentChanged();
@@ -224,7 +214,7 @@ class App {
       
       // Update text on play button dynamically
       if (!this.sheetController?.isMetronomePlaying) {
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
       }
     });
 
@@ -298,10 +288,9 @@ class App {
 
     // Logo click goes back to lobby (home)
     if (this.logoHomeTrigger) {
-      this.logoHomeTrigger.addEventListener("click", () => {
-        if (this.practiceView.classList.contains("active")) {
-          this.stopPractice();
-        }
+      this.logoHomeTrigger.addEventListener("click", (e) => {
+        if (e.target.closest('#header-version')) return;
+        this.stopPractice();
       });
     }
 
@@ -332,7 +321,7 @@ class App {
       const bpm = e.target.value;
       this.bpmVal.textContent = `${bpm} BPM`;
       if (this.sheetController) this.sheetController.setBPM(bpm);
-      if (this.drumEngine) this.drumEngine.bpm = Number(bpm);
+      if (this.drumEngine) this.drumEngine.setBPM(Number(bpm));
     });
 
     // Audio Metronome Sound Toggle
@@ -340,6 +329,7 @@ class App {
       this.isMetronomeSoundOn = !this.isMetronomeSoundOn;
       if (this.sheetController) this.sheetController.setMetronomeSound(this.isMetronomeSoundOn);
       if (this.drumEngine) this.drumEngine.isMetronomeSoundOn = this.isMetronomeSoundOn;
+      if (!this.isMetronomeSoundOn) this.drumAudio?.cancelMetronome();
       this.btnMetronomeSoundToggle.textContent = this.isMetronomeSoundOn ? "🔊" : "🔇";
       this.btnMetronomeSoundToggle.className = this.isMetronomeSoundOn ? "btn-icon-toggle" : "btn-icon-toggle muted";
     });
@@ -357,12 +347,15 @@ class App {
     // Keyboard keys mappings for Drum and Piano practice
     window.addEventListener("keydown", (e) => {
       if (!this.practiceView.classList.contains("active")) return;
+      if (this.help?.isOpen) return;
       
       const isResultOpen = this.resultModal && !this.resultModal.classList.contains("hidden");
       const isChangelogOpen = this.changelogModal && !this.changelogModal.classList.contains("hidden");
       if (isResultOpen || isChangelogOpen) {
         return; // Ignore keys when modal is showing
       }
+      if (e.target.closest('input, textarea, select, summary, [contenteditable="true"]')) return;
+      if (e.target.closest('button, [role="button"], a[href]') && ['Enter', 'Space'].includes(e.code)) return;
 
       if (this.currentInstrument === "drum") {
         if (e.repeat) return;
@@ -395,46 +388,49 @@ class App {
     });
 
     // Result Modal buttons
-    this.btnModalRetry.addEventListener("click", () => {
-      this.resultModal.classList.add("hidden");
+    this.btnModalRetry.addEventListener("click", async () => {
+      this.closeModal(this.resultModal);
       if (this.currentSong) {
-        this.startPractice(this.currentSong);
+        if (await this.startPractice(this.currentSong)) this.restoreModalFocus(this.btnPlayPauseTempo);
       }
     });
 
     this.btnModalLobby.addEventListener("click", () => {
-      this.resultModal.classList.add("hidden");
+      this.closeModal(this.resultModal);
       this.stopPractice();
+      this.restoreModalFocus(this.songsListContainer.querySelector('.song-item'));
     });
-    document.getElementById("btn-modal-wait-retry").addEventListener("click", () => {
+    document.getElementById("btn-modal-wait-retry").addEventListener("click", async () => {
       this.practiceMode = "wait";
       this.modeSelector.querySelectorAll(".selector-option").forEach(el => {
         el.classList.toggle("active", el.dataset.mode === "wait");
       });
       this.updateModeDescription();
-      this.resultModal.classList.add("hidden");
-      this.startPractice(this.currentSong);
+      this.closeModal(this.resultModal);
+      if (await this.startPractice(this.currentSong)) this.restoreModalFocus(this.btnPlayPauseTempo);
     });
 
     // Changelog Modal Toggle
     if (this.headerVersion) {
       this.headerVersion.addEventListener("click", () => {
         if (this.changelogModal) {
-          this.changelogModal.classList.remove("hidden");
+          this.openModal(this.changelogModal);
         }
       });
     }
 
     if (this.btnChangelogClose) {
       this.btnChangelogClose.addEventListener("click", () => {
-        this.changelogModal.classList.add("hidden");
+        this.closeModal(this.changelogModal);
+        this.restoreModalFocus(this.headerVersion);
       });
     }
 
     if (this.changelogModal) {
       this.changelogModal.addEventListener("click", (e) => {
         if (e.target === this.changelogModal) {
-          this.changelogModal.classList.add("hidden");
+          this.closeModal(this.changelogModal);
+          this.restoreModalFocus(this.headerVersion);
         }
       });
     }
@@ -447,7 +443,8 @@ class App {
     document.getElementById("song-count-badge").textContent = `${songs.length} 곡 로드됨`;
     
     songs.forEach(song => {
-      const item = document.createElement("div");
+      const item = document.createElement("button");
+      item.type = 'button';
       item.classList.add("song-item");
       item.addEventListener("click", () => this.startPractice(song));
       
@@ -455,12 +452,12 @@ class App {
         <div class="song-info">
           <span class="song-title">${song.title}</span>
           <div class="song-meta">
-            <span>👤 ${song.composer}</span>
-            <span>⚡ ${song.tempo} BPM</span>
+            <span>${song.composer}</span>
+            <span>${song.tempo} BPM</span>
             <span class="difficulty-badge diff-${song.difficulty}">${song.difficulty}</span>
           </div>
         </div>
-        <button class="play-btn">▶</button>
+        <span class="play-btn">시작 →</span>
       `;
       this.songsListContainer.appendChild(item);
     });
@@ -469,6 +466,7 @@ class App {
   handleInstrumentChanged() {
     // Stop all active sessions
     this.stopPractice();
+    document.getElementById('sample-status').hidden = this.currentInstrument !== 'drum';
     
     // Rebuild songs list
     this.loadPresetSongsList();
@@ -522,7 +520,7 @@ class App {
       if (this.visualizer) this.visualizer.setGlowColor("drum");
 
       // Initialize/Preload Drum Samples
-      this.drumAudio.preloadSamples();
+      this.prepareDrums();
       
       this.showScreenDrumStatus();
     }
@@ -542,6 +540,7 @@ class App {
   }
 
   handleDrumHit(type) {
+    if (this.help?.isOpen || !this.changelogModal.classList.contains('hidden')) return;
     if (this.currentInstrument !== "drum" || !this.practiceView.classList.contains("active") ||
         !this.resultModal.classList.contains("hidden")) return;
     if (this.drumEngine) {
@@ -595,7 +594,7 @@ class App {
     
     if (!this.audioDetector) {
       this.audioDetector = new AudioDetector(
-        (note) => this.handlePlayedNote(note),
+        (note) => this.handlePlayedNote(note, 'mic'),
         (rms) => this.handleVolumeChanged(rms)
       );
     }
@@ -686,11 +685,13 @@ class App {
     }
   }
 
-  handlePlayedNote(noteNumber) {
+  handlePlayedNote(noteNumber, source = 'direct') {
+    if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
+        !this.changelogModal.classList.contains('hidden')) return;
     if (!this.practiceView.classList.contains("active")) return;
     
     this.playedNoteName.textContent = PianoRoll.getNoteName(noteNumber);
-    const result = this.sheetController.checkPlayedNote(noteNumber);
+    const result = this.sheetController.checkPlayedNote(noteNumber, source);
     
     if (result) {
       const { isMatch } = result;
@@ -710,6 +711,8 @@ class App {
   }
 
   handleMidiNoteOn(noteNumber, velocity) {
+    if (this.help?.isOpen || !this.resultModal.classList.contains('hidden') ||
+        !this.changelogModal.classList.contains('hidden')) return;
     if (this.currentInstrument === "drum") {
       const midiDrumMap = {
         35: "kick", 36: "kick",
@@ -724,7 +727,7 @@ class App {
       }
     } else {
       this.pianoRoll.playSynthSound(noteNumber);
-      this.handlePlayedNote(noteNumber);
+      this.handlePlayedNote(noteNumber, 'midi');
     }
   }
 
@@ -737,52 +740,54 @@ class App {
 
   // --- Sheet Music callbacks ---
 
-  handleTargetNoteChanged(targetNote) {
+  handleTargetNoteChanged(targetNote, options) {
+    const caption = document.getElementById('target-note-caption');
+    const captionText = this.currentInstrument === 'drum' ? '다음 타격' : '다음 음';
+    if (caption.textContent !== captionText) caption.textContent = captionText;
     if (this.currentInstrument === "drum") {
-      document.querySelectorAll(".drum-pad").forEach(pad => {
-        pad.classList.toggle("target", !!targetNote?.types?.includes(pad.dataset.drum));
-      });
-      if (targetNote) {
-        this.targetNoteName.textContent = targetNote.name;
-        this.targetNoteInfo.textContent = "(화면 패드 또는 단축키)";
-      } else {
-        this.targetNoteName.textContent = "곡 완료! 🎉";
-        this.targetNoteInfo.textContent = "";
+      if (!this.drumTargetPads || this.drumTargetPads.some(pad => !pad.isConnected)) {
+        this.drumTargetPads = [...document.querySelectorAll('.drum-pad')];
       }
+      this.drumTargetPads.forEach(pad => {
+        const targeted = !!targetNote?.types?.includes(pad.dataset.drum);
+        if (pad.classList.contains('target') !== targeted) pad.classList.toggle('target', targeted);
+      });
+      const name = targetNote ? targetNote.name : '곡 완료! 🎉';
+      const info = targetNote ? '(화면 패드 또는 단축키)' : '';
+      if (this.targetNoteName.textContent !== name) this.targetNoteName.textContent = name;
+      if (this.targetNoteInfo.textContent !== info) this.targetNoteInfo.textContent = info;
     } else {
+      const name = targetNote ? targetNote.name : '곡 완료! 🎉';
+      const info = targetNote ? `(MIDI 번호: ${targetNote.midi})` : '';
+      if (this.targetNoteName.textContent !== name) this.targetNoteName.textContent = name;
+      if (this.targetNoteInfo.textContent !== info) this.targetNoteInfo.textContent = info;
       if (targetNote) {
-        this.targetNoteName.textContent = targetNote.name;
-        this.targetNoteInfo.textContent = `(MIDI 번호: ${targetNote.midi})`;
-        this.pianoRoll.highlightTarget(targetNote.midi);
+        this.pianoRoll.highlightTarget(targetNote.midi, options);
       } else {
-        this.targetNoteName.textContent = "곡 완료! 🎉";
-        this.targetNoteInfo.textContent = "";
         this.pianoRoll.clearTargets();
       }
     }
   }
 
   handleStatsChanged(accuracy, progressString, progressPercent) {
-    this.statAccuracy.textContent = `${accuracy}%`;
-    this.statProgress.textContent = progressString;
-    this.progressBar.style.width = `${progressPercent}%`;
+    const accuracyText = accuracy === null ? "미판정" : `${accuracy}%`, width = `${progressPercent}%`;
+    if (this.statAccuracy.textContent !== accuracyText) this.statAccuracy.textContent = accuracyText;
+    if (this.statProgress.textContent !== progressString) this.statProgress.textContent = progressString;
+    if (this.progressBar.style.width !== width) this.progressBar.style.width = width;
     if (this.currentInstrument === "drum") {
       document.getElementById("drum-stat-progress").textContent = progressString;
-      document.getElementById("drum-stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("drum-stat-accuracy").textContent = accuracyText;
       document.getElementById("drum-stat-score").textContent = this.drumEngine?.score || 0;
       document.getElementById("drum-stat-combo").textContent = this.drumEngine?.combo || 0;
     }
     
-    if (accuracy >= 90) {
-      this.statAccuracy.className = "stat-val text-green";
-    } else if (accuracy >= 70) {
-      this.statAccuracy.className = "stat-val text-orange";
-    } else {
-      this.statAccuracy.className = "stat-val text-red";
-    }
+    const accuracyClass = accuracy === null ? 'stat-val' : accuracy >= 90 ? 'stat-val text-green' : accuracy >= 70 ? 'stat-val text-orange' : 'stat-val text-red';
+    if (this.statAccuracy.className !== accuracyClass) this.statAccuracy.className = accuracyClass;
   }
 
   handleSongFinished(stats) {
+    this.help?.close();
+    this.releaseInputs();
     // Reset play buttons text and icons
     if (stats.isDemo) {
       this.btnDemoAutoplay.textContent = "▶ 악보 자동 연주";
@@ -790,13 +795,13 @@ class App {
       this.btnDemoAutoplay.style.color = "var(--accent-cyan)";
       this.btnDemoAutoplay.style.borderColor = "var(--accent-cyan)";
     } else {
-      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연습 시작 (Enter)" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.currentInstrument === "drum" ? "▶ 연주 시작" : "▶ 연습 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
     }
 
     // Stop microphone, metronome, and playbacks immediately to prevent background sound/processing
-    this.sheetController.stopMetronome();
-    this.sheetController.stopDemoPlay();
+    this.sheetController?.stopMetronome();
+    this.sheetController?.stopDemoPlay();
     this.stopMicrophone();
     this.pianoRoll.clearTargets();
 
@@ -844,7 +849,7 @@ class App {
     }
 
     // Setup visual header text content
-    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료! 🎉";
+    const titleText = isDemo ? "연주 감상 완료!" : "연습 완료";
     this.resultModal.querySelector(".modal-header h2").textContent = titleText;
 
     if (this.currentSong) {
@@ -867,12 +872,17 @@ class App {
     const correctCount = stats.hitCount ?? Math.round((accuracy / 100) * totalNotes);
     this.modalProgress.textContent = `${correctCount} / ${totalNotes}`;
     const isDrum = this.currentInstrument === "drum";
-    document.getElementById("btn-modal-wait-retry").hidden = !isDrum;
+    document.getElementById("modal-progress-label").textContent = isDrum ? "적중" : "진행도";
+    const judgedProgress = document.getElementById("modal-judged-progress");
+    judgedProgress.hidden = !isDrum;
+    if (isDrum) judgedProgress.textContent = `판정 ${stats.playedCount} / ${totalNotes}`;
+    const hasMistakes = isDrum && stats.mistakeMeasures.length > 0;
+    document.getElementById("btn-modal-wait-retry").hidden = !hasMistakes || this.practiceMode !== "tempo";
     document.getElementById("modal-drum-review").hidden = !isDrum;
     if (isDrum) {
       document.getElementById("modal-drum-review").textContent =
         `점수 ${stats.score} · 최대 콤보 ${stats.maxCombo} · ` +
-        (stats.mistakeMeasures.length ? `다시 볼 마디: ${stats.mistakeMeasures.join(", ")}. 대기 연습에서 빛나는 패드를 모두 쳐보세요.` : "모든 노트를 연주했어요!");
+        (stats.mistakeMeasures.length ? `복습 마디: ${stats.mistakeMeasures.join(", ")}` : "모든 노트를 연주했어요!");
     }
 
     // Mode specific display
@@ -880,7 +890,7 @@ class App {
     this.modalPracticeMode.textContent = isDemo ? "자동 연주 (Demo)" : modeText;
 
     // Open Modal Overlay
-    this.resultModal.classList.remove("hidden");
+    this.openModal(this.resultModal);
   }
 
   handleMetronomeTick(tickIndex) {
@@ -889,42 +899,168 @@ class App {
       this.metroLight.classList.remove("tick");
     }, 150);
 
-    // If in drum mode and metronome sound is enabled, play synthesized tick sound
-    if (this.currentInstrument === "drum" && this.isMetronomeSoundOn) {
-      try {
-        const audioCtx = this.drumAudio.ctx;
-        if (audioCtx) {
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-          const osc = audioCtx.createOscillator();
-          const gainNode = audioCtx.createGain();
-          
-          // Triplets/shuffle beats will have fractions, we round index to check strong beat
-          const isStrong = (Math.round(tickIndex) % 4 === 0);
-          osc.frequency.setValueAtTime(isStrong ? 1000 : 700, audioCtx.currentTime);
-          
-          gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-          
-          osc.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-          
-          osc.start(audioCtx.currentTime);
-          osc.stop(audioCtx.currentTime + 0.06);
-        }
-      } catch (err) {
-        console.warn("Failed to play metronome audio tick:", err);
-      }
-    }
   }
 
   // --- Practice Session Transitions ---
+  releaseInputs() {
+    const targets = [...document.querySelectorAll('.piano-key.target')];
+    this.pianoRoll?.stopAll();
+    targets.forEach(key => key.classList.add('target'));
+    Object.values(this.midiNoteOffTimeouts).forEach(clearTimeout);
+    this.midiNoteOffTimeouts = {};
+    document.querySelectorAll('.drum-pad.active').forEach(p => p.classList.remove('active'));
+  }
+
+  restoreModalFocus(control) {
+    if (!this.topModal() && control?.isConnected && !control.closest('[inert]')) {
+      control.focus({ preventScroll: true });
+    }
+  }
+
+  topModal() {
+    return [this.changelogModal, this.resultModal].find(modal => !modal.classList.contains('hidden'));
+  }
+
+  updateModalInert() {
+    const open = !!this.topModal();
+    for (const element of [this.practiceView, this.lobbyView, this.headerElement, document.getElementById('sample-status')]) {
+      element.inert = open;
+    }
+  }
+
+  openModal(modal) {
+    this.help?.close();
+    this.releaseInputs();
+    modal.classList.remove('hidden');
+    this.updateModalInert();
+    modal.querySelector('button:not([hidden])')?.focus({ preventScroll: true });
+  }
+
+  closeModal(modal) {
+    modal.classList.add('hidden');
+    this.updateModalInert();
+  }
+
+  initAccessibleControls() {
+    for (const selector of [this.modeSelector, this.sourceSelector]) {
+      selector.querySelectorAll('.selector-option').forEach(option => {
+        option.tabIndex = 0;
+        option.setAttribute('role', 'button');
+        option.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); option.click(); }
+        });
+      });
+    }
+    for (const control of [this.logoHomeTrigger, this.headerVersion]) {
+      control.tabIndex = 0;
+      control.setAttribute('role', 'button');
+      control.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); control.click(); }
+      });
+    }
+    this.changelogModal.setAttribute('role', 'dialog');
+    this.changelogModal.setAttribute('aria-modal', 'true');
+    this.changelogModal.setAttribute('aria-label', '업데이트 기록');
+    for (const modal of [this.resultModal, this.changelogModal]) {
+      modal.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const buttons = [...modal.querySelectorAll('button')].filter(b => !b.hidden && b.getClientRects().length);
+        const first = buttons[0], last = buttons.at(-1);
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const modal = this.topModal();
+      if (!modal) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (modal === this.resultModal) this.btnModalLobby.click();
+      else this.btnChangelogClose.click();
+    });
+  }
+
+  ensureInstrument(instrument) {
+    if (instrument === 'piano') {
+      this.pianoModule ??= import('./js/sheetMusic.js').then(({ SheetMusicController }) => {
+        this.sheetController = new SheetMusicController('sheet-music-container', {
+          onTargetChanged: (target, options) => this.handleTargetNoteChanged(target, options),
+          onStatsChanged: (...args) => this.handleStatsChanged(...args),
+          onSongFinished: stats => this.handleSongFinished(stats),
+          onMetronomeTick: tick => this.handleMetronomeTick(tick),
+          onDemoPlayNote: (...args) => this.handleDemoPlayNote(...args)
+        });
+      }).catch(error => { this.pianoModule = null; throw error; });
+      return this.pianoModule;
+    }
+    this.drumModule ??= Promise.all([import('./js/drumAudio.js'), import('./js/drumEngine.js')])
+      .then(([{ DrumAudio }, { DrumEngine }]) => {
+        this.drumAudio = new DrumAudio();
+        this.drumEngine = new DrumEngine('drum-canvas', this.drumAudio, {
+          onTargetChanged: target => this.handleTargetNoteChanged(target),
+          onStatsChanged: (...args) => this.handleStatsChanged(...args),
+          onSongFinished: stats => this.handleSongFinished(stats),
+          onMetronomeTick: tick => this.handleMetronomeTick(tick)
+        });
+      }).catch(error => { this.drumModule = null; throw error; });
+    return this.drumModule;
+  }
+
+  async prepareDrums() {
+    const request = this.preparationRequest = (this.preparationRequest ?? 0) + 1;
+    this.sampleStatusEnabled = true;
+    const status = document.getElementById('sample-status');
+    status.hidden = false;
+    status.querySelector('span').textContent = '드럼 준비 중…';
+    try {
+      await this.ensureInstrument('drum');
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum') return;
+      const detail = await this.drumAudio.preloadSamples();
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum' || !detail) return;
+      status.querySelector('span').textContent = detail;
+      document.getElementById('retry-samples').hidden = !detail.includes('실패');
+    } catch (error) {
+      if (request !== this.preparationRequest || this.currentInstrument !== 'drum') return;
+      status.querySelector('span').textContent = '드럼 준비 실패. 다시 준비해 주세요.';
+      document.getElementById('retry-samples').hidden = false;
+      console.warn('Drum module preparation failed', error);
+    }
+  }
  
-  startPractice(song) {
+  async startPractice(song) {
+    if (this.drumEngine?.startPending) this.drumEngine.stop();
+    const request = this.practiceRequest = (this.practiceRequest ?? 0) + 1;
+    const instrument = this.currentInstrument;
+    const status = document.getElementById('sample-status');
+    if (instrument === 'piano' && !this.sheetController) {
+      status.hidden = false;
+      status.querySelector('span').textContent = '악보 준비 중…';
+    }
+    try {
+      await this.ensureInstrument(instrument);
+    } catch (error) {
+      if (request !== this.practiceRequest) return;
+      status.hidden = false;
+      status.querySelector('span').textContent = '악기 준비 실패. 곡을 다시 선택해 주세요.';
+      console.warn('Instrument module preparation failed', error);
+      return;
+    }
+    if (request !== this.practiceRequest || instrument !== this.currentInstrument) return;
+    if (instrument === 'piano') status.hidden = true;
+    this.help?.close();
     this.currentSong = song;
     
     if (this.currentInstrument === "drum") {
+      if (!this.sampleStatusEnabled) {
+        if (this.drumAudio.loaded) {
+          this.sampleStatusEnabled = true;
+          status.hidden = false;
+          const detail = this.drumAudio.preparationStatus();
+          status.querySelector('span').textContent = detail;
+          document.getElementById('retry-samples').hidden = !detail.includes('실패');
+        } else this.prepareDrums();
+      }
       this.showScreenDrumStatus();
     } else if (this.inputSource === "mic") {
       this.setupMicrophone(false); // Automated/silent retry on song start
@@ -952,7 +1088,7 @@ class App {
     this.tempoBPM.value = song.tempo;
     this.bpmVal.textContent = `${song.tempo} BPM`;
     this.playedNoteName.textContent = "연주 대기";
-    document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "🥁 현재 타격:" : "🎹 현재 연주한 음:";
+    document.getElementById("played-note-caption").textContent = this.currentInstrument === "drum" ? "현재 타격" : "현재 음";
     
     if (this.currentInstrument === "drum") {
       // Hide Piano, Show Drum Practice Area
@@ -962,7 +1098,7 @@ class App {
       if (this.btnDemoAutoplay) this.btnDemoAutoplay.style.display = "none";
 
       // Set play buttons text appropriately (Enter is used for drums instead of Space)
-      this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
+      this.btnPlayPauseTempo.textContent = "▶ 연주 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
 
       // Start drum rendering
@@ -975,7 +1111,7 @@ class App {
       if (this.btnDemoAutoplay) this.btnDemoAutoplay.style.display = "inline-block";
 
       // Set play buttons text appropriately
-      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+      this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
       this.btnPlayPauseTempo.className = "btn btn-primary";
 
       // Update Centered Sheet Music Header
@@ -988,9 +1124,22 @@ class App {
       this.sheetController.setMetronomeSound(this.isMetronomeSoundOn);
       this.sheetController.render(song.abc);
     }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return true;
   }
 
   stopPractice() {
+    this.practiceRequest = (this.practiceRequest ?? 0) + 1;
+    this.preparationRequest = (this.preparationRequest ?? 0) + 1;
+    this.sampleStatusEnabled = false;
+    const status = document.getElementById('sample-status');
+    status.hidden = true;
+    status.querySelector('span').textContent = '';
+    document.getElementById('retry-samples').hidden = true;
+    this.currentSong = null;
+    this.practiceSongTitle.textContent = '';
+    this.help?.close();
+    this.releaseInputs();
     if (this.sheetController) {
       this.sheetController.stopMetronome();
       this.sheetController.stopDemoPlay();
@@ -1041,16 +1190,10 @@ class App {
 
   toggleMetronome() {
     if (this.currentInstrument === "drum") {
-      if (this.drumEngine.isPlaying) {
+      if (this.drumEngine.isPlaying || this.drumEngine.startPending) {
         this.drumEngine.pause();
-        this.btnPlayPauseTempo.textContent = "▶ 연습 시작 (Enter)";
-        this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
-        // Resume AudioContext in case of browser restrictions
-        this.drumAudio.resume();
         this.drumEngine.start();
-        this.btnPlayPauseTempo.textContent = "⏸ 연습 일시정지 (Enter)";
-        this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     } else {
       if (this.sheetController.isDemoPlaying) {
@@ -1059,14 +1202,14 @@ class App {
       
       if (this.sheetController.isMetronomePlaying) {
         this.sheetController.stopMetronome();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작 (Space)" : "▶ 연습 시작 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "▶ 메트로놈 시작" : "▶ 연습 시작";
         this.btnPlayPauseTempo.className = "btn btn-primary";
       } else {
         // Lazy init AudioContext inside virtual keyboard to avoid browser blocking
         this.pianoRoll.lazyInitAudio();
         
         this.sheetController.startMetronome();
-        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "⏸ 메트로놈 정지 (Space)" : "⏸ 연습 정지 (Space)";
+        this.btnPlayPauseTempo.textContent = this.practiceMode === "wait" ? "⏸ 메트로놈 정지" : "⏸ 연습 정지";
         this.btnPlayPauseTempo.className = "btn btn-secondary";
       }
     }

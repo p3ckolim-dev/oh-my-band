@@ -1,0 +1,401 @@
+{
+  "conditions": {
+    "trials": 3,
+    "viewport": [
+      390,
+      844
+    ],
+    "network": "uncompressed localhost, Cache-Control:no-store",
+    "CPU": "unthrottled",
+    "song": "Basic 8-Beat Rock, wait, 90 BPM",
+    "readiness": "browser sample decode only; not first acoustic output or human minimum; no capture waiting included",
+    "physicalLatency": null,
+    "foregroundFPS": null
+  },
+  "records": [
+    {
+      "trial": 1,
+      "initial": {
+        "navigation": {
+          "decoded": 35514,
+          "domReadyMs": 41.60000038146973,
+          "encoded": 35514,
+          "transfer": 35814
+        },
+        "pianoSampleRequests": 0,
+        "resources": [
+          {
+            "decoded": 52241,
+            "encoded": 52241,
+            "external": false,
+            "path": "/oh-my-band/assets/index-CQNpobUh.js",
+            "transfer": 52541
+          },
+          {
+            "decoded": 50073,
+            "encoded": 50073,
+            "external": false,
+            "path": "/oh-my-band/assets/index-DVn4vPMA.css",
+            "transfer": 50373
+          }
+        ]
+      },
+      "drumReady": {
+        "decoded": [
+          {
+            "at": 2575.1000003814697,
+            "seconds": 0.5649791666666667,
+            "state": "running"
+          },
+          {
+            "at": 2575.199999809265,
+            "seconds": 0.47191666666666665,
+            "state": "running"
+          },
+          {
+            "at": 2580.699999809265,
+            "seconds": 1.6633958333333334,
+            "state": "running"
+          },
+          {
+            "at": 2587.199999809265,
+            "seconds": 2.7422916666666666,
+            "state": "running"
+          },
+          {
+            "at": 2595.5,
+            "seconds": 11.502,
+            "state": "running"
+          }
+        ],
+        "end": 2595.5,
+        "endEvent": "all five existing sample decodeAudioData promises resolved",
+        "readyMs": 93.89999961853027,
+        "resources": [
+          {
+            "decoded": 4740,
+            "duration": 16.699999809265137,
+            "encoded": 4740,
+            "path": "/oh-my-band/assets/drumAudio-B24BKtrv.js",
+            "transfer": 5040
+          },
+          {
+            "decoded": 9187,
+            "duration": 19.59999942779541,
+            "encoded": 9187,
+            "path": "/oh-my-band/assets/drumEngine-FHckXJKr.js",
+            "transfer": 9487
+          },
+          {
+            "decoded": 87344,
+            "duration": 3.6999998092651367,
+            "encoded": 87344,
+            "path": "/oh-my-band/audio/drums/kick.wav",
+            "transfer": 87644
+          },
+          {
+            "decoded": 112572,
+            "duration": 4.5,
+            "encoded": 112572,
+            "path": "/oh-my-band/audio/drums/hihat.wav",
+            "transfer": 112872
+          },
+          {
+            "decoded": 323468,
+            "duration": 9.5,
+            "encoded": 323468,
+            "path": "/oh-my-band/audio/drums/snare.wav",
+            "transfer": 323768
+          },
+          {
+            "decoded": 530616,
+            "duration": 11.5,
+            "encoded": 530616,
+            "path": "/oh-my-band/audio/drums/tom.wav",
+            "transfer": 530916
+          },
+          {
+            "decoded": 2212480,
+            "duration": 20.800000190734863,
+            "encoded": 2212480,
+            "path": "/oh-my-band/audio/drums/crash.wav",
+            "transfer": 2212780
+          }
+        ],
+        "start": 2501.6000003814697,
+        "startEvent": "trusted pointerdown on drum selection"
+      },
+      "pianoReady": {
+        "end": 799.8999996185303,
+        "endEvent": "sheet SVG mutation observed",
+        "readyMs": 76.60000038146973,
+        "resources": [
+          {
+            "decoded": 513691,
+            "encoded": 513691,
+            "path": "/oh-my-band/assets/sheetMusic-COVSzzZH.js",
+            "transfer": 513991
+          }
+        ],
+        "start": 723.2999992370605,
+        "startEvent": "trusted pointerdown on first piano song"
+      }
+    },
+    {
+      "trial": 2,
+      "initial": {
+        "navigation": {
+          "decoded": 35514,
+          "domReadyMs": 26.40000057220459,
+          "encoded": 35514,
+          "transfer": 35814
+        },
+        "pianoSampleRequests": 0,
+        "resources": [
+          {
+            "decoded": 52241,
+            "encoded": 52241,
+            "external": false,
+            "path": "/oh-my-band/assets/index-CQNpobUh.js",
+            "transfer": 52541
+          },
+          {
+            "decoded": 50073,
+            "encoded": 50073,
+            "external": false,
+            "path": "/oh-my-band/assets/index-DVn4vPMA.css",
+            "transfer": 50373
+          }
+        ]
+      },
+      "drumReady": {
+        "decoded": [
+          {
+            "at": 2002.3000001907349,
+            "seconds": 0.47191666666666665,
+            "state": "running"
+          },
+          {
+            "at": 2008.1000003814697,
+            "seconds": 1.6633958333333334,
+            "state": "running"
+          },
+          {
+            "at": 2011.5,
+            "seconds": 0.5649791666666667,
+            "state": "running"
+          },
+          {
+            "at": 2015.6000003814697,
+            "seconds": 2.7422916666666666,
+            "state": "running"
+          },
+          {
+            "at": 2043.6999998092651,
+            "seconds": 11.502,
+            "state": "running"
+          }
+        ],
+        "end": 2043.6999998092651,
+        "endEvent": "all five existing sample decodeAudioData promises resolved",
+        "readyMs": 123.39999961853027,
+        "resources": [
+          {
+            "decoded": 4740,
+            "duration": 13.5,
+            "encoded": 4740,
+            "path": "/oh-my-band/assets/drumAudio-B24BKtrv.js",
+            "transfer": 5040
+          },
+          {
+            "decoded": 9187,
+            "duration": 18.700000762939453,
+            "encoded": 9187,
+            "path": "/oh-my-band/assets/drumEngine-FHckXJKr.js",
+            "transfer": 9487
+          },
+          {
+            "decoded": 87344,
+            "duration": 5.5,
+            "encoded": 87344,
+            "path": "/oh-my-band/audio/drums/kick.wav",
+            "transfer": 87644
+          },
+          {
+            "decoded": 323468,
+            "duration": 10.800000190734863,
+            "encoded": 323468,
+            "path": "/oh-my-band/audio/drums/snare.wav",
+            "transfer": 323768
+          },
+          {
+            "decoded": 112572,
+            "duration": 13.899999618530273,
+            "encoded": 112572,
+            "path": "/oh-my-band/audio/drums/hihat.wav",
+            "transfer": 112872
+          },
+          {
+            "decoded": 530616,
+            "duration": 16,
+            "encoded": 530616,
+            "path": "/oh-my-band/audio/drums/tom.wav",
+            "transfer": 530916
+          },
+          {
+            "decoded": 2212480,
+            "duration": 39.69999980926514,
+            "encoded": 2212480,
+            "path": "/oh-my-band/audio/drums/crash.wav",
+            "transfer": 2212780
+          }
+        ],
+        "start": 1920.3000001907349,
+        "startEvent": "trusted pointerdown on drum selection"
+      },
+      "pianoReady": {
+        "end": 1090.6999998092651,
+        "endEvent": "sheet SVG mutation observed",
+        "readyMs": 66.59999942779541,
+        "resources": [
+          {
+            "decoded": 513691,
+            "encoded": 513691,
+            "path": "/oh-my-band/assets/sheetMusic-COVSzzZH.js",
+            "transfer": 513991
+          }
+        ],
+        "start": 1024.1000003814697,
+        "startEvent": "trusted pointerdown on first piano song"
+      }
+    },
+    {
+      "trial": 3,
+      "initial": {
+        "navigation": {
+          "decoded": 35514,
+          "domReadyMs": 27.399999618530273,
+          "encoded": 35514,
+          "transfer": 35814
+        },
+        "pianoSampleRequests": 0,
+        "resources": [
+          {
+            "decoded": 50073,
+            "encoded": 50073,
+            "external": false,
+            "path": "/oh-my-band/assets/index-DVn4vPMA.css",
+            "transfer": 50373
+          },
+          {
+            "decoded": 52241,
+            "encoded": 52241,
+            "external": false,
+            "path": "/oh-my-band/assets/index-CQNpobUh.js",
+            "transfer": 52541
+          }
+        ]
+      },
+      "drumReady": {
+        "decoded": [
+          {
+            "at": 2527.0999994277954,
+            "seconds": 1.6633958333333334,
+            "state": "running"
+          },
+          {
+            "at": 2528.8999996185303,
+            "seconds": 0.47191666666666665,
+            "state": "running"
+          },
+          {
+            "at": 2530,
+            "seconds": 0.5649791666666667,
+            "state": "running"
+          },
+          {
+            "at": 2536.8999996185303,
+            "seconds": 2.7422916666666666,
+            "state": "running"
+          },
+          {
+            "at": 2547.5999994277954,
+            "seconds": 11.502,
+            "state": "running"
+          }
+        ],
+        "end": 2547.5999994277954,
+        "endEvent": "all five existing sample decodeAudioData promises resolved",
+        "readyMs": 89,
+        "resources": [
+          {
+            "decoded": 4740,
+            "duration": 9,
+            "encoded": 4740,
+            "path": "/oh-my-band/assets/drumAudio-B24BKtrv.js",
+            "transfer": 5040
+          },
+          {
+            "decoded": 9187,
+            "duration": 10.399999618530273,
+            "encoded": 9187,
+            "path": "/oh-my-band/assets/drumEngine-FHckXJKr.js",
+            "transfer": 9487
+          },
+          {
+            "decoded": 323468,
+            "duration": 5.399999618530273,
+            "encoded": 323468,
+            "path": "/oh-my-band/audio/drums/snare.wav",
+            "transfer": 323768
+          },
+          {
+            "decoded": 87344,
+            "duration": 7,
+            "encoded": 87344,
+            "path": "/oh-my-band/audio/drums/kick.wav",
+            "transfer": 87644
+          },
+          {
+            "decoded": 112572,
+            "duration": 9,
+            "encoded": 112572,
+            "path": "/oh-my-band/audio/drums/hihat.wav",
+            "transfer": 112872
+          },
+          {
+            "decoded": 530616,
+            "duration": 13.899999618530273,
+            "encoded": 530616,
+            "path": "/oh-my-band/audio/drums/tom.wav",
+            "transfer": 530916
+          },
+          {
+            "decoded": 2212480,
+            "duration": 19,
+            "encoded": 2212480,
+            "path": "/oh-my-band/audio/drums/crash.wav",
+            "transfer": 2212780
+          }
+        ],
+        "start": 2458.5999994277954,
+        "startEvent": "trusted pointerdown on drum selection"
+      },
+      "pianoReady": {
+        "end": 1672.2999992370605,
+        "endEvent": "sheet SVG mutation observed",
+        "readyMs": 72.29999923706055,
+        "resources": [
+          {
+            "decoded": 513691,
+            "encoded": 513691,
+            "path": "/oh-my-band/assets/sheetMusic-COVSzzZH.js",
+            "transfer": 513991
+          }
+        ],
+        "start": 1600,
+        "startEvent": "trusted pointerdown on first piano song"
+      }
+    }
+  ]
+}

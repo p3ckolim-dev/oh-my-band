@@ -1,0 +1,98 @@
+{
+  "productSHA": "cc43bfbab9455240d4f4d884a9953ad2e538d9f2",
+  "previousProductSHA": "010644196b412994585a743499ced055616d0036",
+  "baselineSHA": "cafb56c4939c5d586be2f30df0d580c7348b80c7",
+  "inventorySource": "preserved production build; no new build during documentation publication",
+  "files": [
+    {
+      "path": "assets/drumAudio-DDSTtIy3.js",
+      "bytes": 4809,
+      "sha256": "6f152a290545feb83025a1434aa96b85238f2a52f1ee14a0f0d1cc0220027139"
+    },
+    {
+      "path": "assets/drumEngine-FHckXJKr.js",
+      "bytes": 9187,
+      "sha256": "5a0c8cc45dda826893ea9c671df6bdb809d6d8d94717d40a0f14402d1dfd5955"
+    },
+    {
+      "path": "assets/index-CziKvyvo.js",
+      "bytes": 53111,
+      "sha256": "1b7404b4ee7225b4e5f7ecdf3dfe807c321c1611837f293edda6a0a1e5261dbf"
+    },
+    {
+      "path": "assets/index-D8jHwBQL.css",
+      "bytes": 50845,
+      "sha256": "29f8112e7c2b702d14c5327082ee779c30d931cab06a809fad3c9cc3fe489690"
+    },
+    {
+      "path": "assets/sheetMusic-QZY8N6iU.js",
+      "bytes": 513691,
+      "sha256": "a5b26f8a2478a796ad63f7647baa3522e4807b0b5b3919515990058725f126a2"
+    },
+    {
+      "path": "audio/drums/ATTRIBUTION.md",
+      "bytes": 2083,
+      "sha256": "5e2300f3ef446fbbf8ee87390e2b3941950ee5d9cb4e5bc3bb2f3a272adeefc9"
+    },
+    {
+      "path": "audio/drums/LICENSE.txt",
+      "bytes": 22239,
+      "sha256": "075dad5e5fc96c27014fabc269f4f5732909cffd178a486f546d982b6cf86b74"
+    },
+    {
+      "path": "audio/drums/crash.wav",
+      "bytes": 2212480,
+      "sha256": "85d2d42e04556a8cbfba0eae909c4163e223e06f06a50570299c557367aef9b1"
+    },
+    {
+      "path": "audio/drums/hihat.wav",
+      "bytes": 112572,
+      "sha256": "3618c33c0ee51e9cabdf8f86b800ecdade0ae070087c74a39862413f9c0fac5a"
+    },
+    {
+      "path": "audio/drums/kick.wav",
+      "bytes": 87344,
+      "sha256": "6eddac5324503381c803dfff7b4e663d94ce1f49c69196a7ecffdadcf9beb713"
+    },
+    {
+      "path": "audio/drums/manifest.json",
+      "bytes": 3945,
+      "sha256": "3468c42fc2a6970d5c9ae0943770a5daa27ceb7f69f63c5bedd594d0e0b824d5"
+    },
+    {
+      "path": "audio/drums/snare.wav",
+      "bytes": 323468,
+      "sha256": "3eadf8732ad251fc6419682227513ad401bf7ff286aed3435c934dbd9d66b39c"
+    },
+    {
+      "path": "audio/drums/tom.wav",
+      "bytes": 530616,
+      "sha256": "2f82f5eaac9d91fbc73a2098cf14d00d3152b7aa17c6baa773a3cabcfad20edb"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5031,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 35514,
+      "sha256": "1769135f7c153e6fac631973c34db57ef6610c4ca71cbb78c7e6a5ba86828d11"
+    }
+  ],
+  "initialFiles": [
+    "index.html",
+    "assets/index-CziKvyvo.js",
+    "assets/index-D8jHwBQL.css"
+  ],
+  "initialBodyBytes": 139470,
+  "allHtmlJsCssBytes": 667157,
+  "newObservedTransferBytes": null,
+  "newReadinessMs": null,
+  "sizeDefinition": "Uncompressed file bodies, not measured HTTP transfer or readiness. Historical timing targets are documented separately in PR2-VALIDATION.ko.md."
+}

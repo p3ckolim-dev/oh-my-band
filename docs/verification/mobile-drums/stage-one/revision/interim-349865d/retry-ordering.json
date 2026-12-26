@@ -1,0 +1,96 @@
+[
+  {
+    "mode": "old-failure",
+    "initialFailure": {
+      "retry": true,
+      "text": "음원 준비 실패: kick. 기본 대체음 사용 중. 음원을 다시 준비해 주세요. 음원 다시 준비"
+    },
+    "latestBeforeRelease": {
+      "retry": false,
+      "text": "드럼 준비 완료"
+    },
+    "afterOldRelease": {
+      "retry": false,
+      "text": "드럼 준비 완료"
+    },
+    "server": {
+      "count": 3,
+      "log": [
+        {
+          "broken": true,
+          "received": 4687433.331574916,
+          "released": false,
+          "request": 1,
+          "settled": 4687433.331579291
+        },
+        {
+          "broken": true,
+          "received": 4687434.338808541,
+          "released": true,
+          "request": 2,
+          "settled": 4687455.798270125
+        },
+        {
+          "broken": false,
+          "received": 4687455.368033625,
+          "released": false,
+          "request": 3,
+          "settled": 4687455.368045416
+        }
+      ],
+      "mode": "old-failure"
+    },
+    "recovered": {
+      "retry": false,
+      "text": "드럼 준비 완료"
+    },
+    "kickSampleStarts": 1
+  },
+  {
+    "mode": "old-success",
+    "initialFailure": {
+      "retry": true,
+      "text": "음원 준비 실패: kick. 기본 대체음 사용 중. 음원을 다시 준비해 주세요. 음원 다시 준비"
+    },
+    "latestBeforeRelease": {
+      "retry": true,
+      "text": "음원 준비 실패: kick. 기본 대체음 사용 중. 음원을 다시 준비해 주세요. 음원 다시 준비"
+    },
+    "afterOldRelease": {
+      "retry": true,
+      "text": "음원 준비 실패: kick. 기본 대체음 사용 중. 음원을 다시 준비해 주세요. 음원 다시 준비"
+    },
+    "server": {
+      "count": 3,
+      "log": [
+        {
+          "broken": true,
+          "received": 4687461.454022416,
+          "released": false,
+          "request": 1,
+          "settled": 4687461.454024541
+        },
+        {
+          "broken": false,
+          "received": 4687462.44472925,
+          "released": true,
+          "request": 2,
+          "settled": 4687484.034935375
+        },
+        {
+          "broken": true,
+          "received": 4687483.470096916,
+          "released": false,
+          "request": 3,
+          "settled": 4687483.470117
+        }
+      ],
+      "mode": "old-success"
+    },
+    "recovered": {
+      "retry": false,
+      "text": "드럼 준비 완료"
+    },
+    "kickSampleStarts": 1
+  }
+]

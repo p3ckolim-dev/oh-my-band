@@ -1,0 +1,510 @@
+{
+  "method": "trusted browser mouse and keyboard; mobile viewport emulation; no physical touch or acoustic measurement",
+  "records": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "url": "http://127.0.0.1:4188/oh-my-band/",
+      "firstSong": {
+        "bottom": 321,
+        "height": 66,
+        "ownsCenter": true,
+        "right": 824,
+        "selector": ".song-item:first-child",
+        "visible": true,
+        "width": 808,
+        "x": 16,
+        "y": 255
+      },
+      "practiceLayout": [
+        {
+          "bottom": 155.8984375,
+          "height": 60.5,
+          "ownsCenter": true,
+          "right": 832,
+          "selector": ".feedback-bar",
+          "visible": true,
+          "width": 360.890625,
+          "x": 471.109375,
+          "y": 95.3984375
+        },
+        {
+          "bottom": 0,
+          "height": 0,
+          "ownsCenter": false,
+          "right": 0,
+          "selector": ".feedback-right",
+          "visible": false,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "bottom": 358.8984375,
+          "height": 195,
+          "ownsCenter": true,
+          "right": 832,
+          "selector": ".drum-kit-card",
+          "visible": true,
+          "width": 406,
+          "x": 426,
+          "y": 163.8984375
+        },
+        {
+          "bottom": 358.8984375,
+          "height": 195,
+          "ownsCenter": true,
+          "right": 418,
+          "selector": ".drum-canvas-card",
+          "visible": true,
+          "width": 406,
+          "x": 12,
+          "y": 163.8984375
+        },
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "ownsCenter": true,
+          "right": 543.6640625,
+          "selector": ".pad-crash",
+          "visible": true,
+          "width": 60,
+          "x": 483.6640625,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "ownsCenter": true,
+          "right": 658.9921875,
+          "selector": ".pad-hihat",
+          "visible": true,
+          "width": 60,
+          "x": 598.9921875,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 263.3984375,
+          "height": 60,
+          "ownsCenter": true,
+          "right": 774.328125,
+          "selector": ".pad-tom",
+          "visible": true,
+          "width": 60,
+          "x": 714.328125,
+          "y": 203.3984375
+        },
+        {
+          "bottom": 329.3984375,
+          "height": 60,
+          "ownsCenter": true,
+          "right": 601.328125,
+          "selector": ".pad-snare",
+          "visible": true,
+          "width": 60,
+          "x": 541.328125,
+          "y": 269.3984375
+        },
+        {
+          "bottom": 329.3984375,
+          "height": 60,
+          "ownsCenter": true,
+          "right": 716.6640625,
+          "selector": ".pad-kick",
+          "visible": true,
+          "width": 60,
+          "x": 656.6640625,
+          "y": 269.3984375
+        }
+      ],
+      "help": "시작을 누른 뒤 빛나는 패드를 탭하세요. 같은 박자는 하나씩 쳐도 돼요.",
+      "result": {
+        "events": {
+          "engineAtNaturalFinish": {
+            "accuracy": 0,
+            "mistakeMeasures": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "notes": [
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "hihat"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "snare"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "tom"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "tom"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "crash"
+              },
+              {
+                "played": true,
+                "rating": "miss",
+                "type": "kick"
+              }
+            ],
+            "total": 45
+          },
+          "inputs": [
+            {
+              "at": 7672,
+              "trusted": true
+            },
+            {
+              "at": 9522.29999923706,
+              "pad": "kick",
+              "trusted": true
+            },
+            {
+              "at": 10523,
+              "trusted": true
+            }
+          ],
+          "samples": 1,
+          "ticks": [
+            {
+              "at": 10855.79999923706,
+              "clock": 8.208,
+              "scheduled": 8.202666666666667
+            },
+            {
+              "at": 11424.39999961853,
+              "clock": 8.773333333333333,
+              "scheduled": 8.869333333333334
+            },
+            {
+              "at": 12108.39999961853,
+              "clock": 9.461333333333334,
+              "scheduled": 9.536000000000001
+            },
+            {
+              "at": 12759.29999923706,
+              "clock": 10.112,
+              "scheduled": 10.202666666666667
+            },
+            {
+              "at": 13438.39999961853,
+              "clock": 10.789333333333333,
+              "scheduled": 10.869333333333334
+            },
+            {
+              "at": 14114,
+              "clock": 11.466666666666667,
+              "scheduled": 11.541333333333334
+            },
+            {
+              "at": 14767.79999923706,
+              "clock": 12.117333333333333,
+              "scheduled": 12.202666666666667
+            },
+            {
+              "at": 15443.099999427795,
+              "clock": 12.794666666666666,
+              "scheduled": 12.869333333333334
+            },
+            {
+              "at": 16091.39999961853,
+              "clock": 13.44,
+              "scheduled": 13.536000000000001
+            },
+            {
+              "at": 16766,
+              "clock": 14.117333333333333,
+              "scheduled": 14.202666666666667
+            },
+            {
+              "at": 17446.5,
+              "clock": 14.8,
+              "scheduled": 14.874666666666668
+            },
+            {
+              "at": 18095.099999427795,
+              "clock": 15.445333333333334,
+              "scheduled": 15.536000000000001
+            },
+            {
+              "at": 18777.699999809265,
+              "clock": 16.128,
+              "scheduled": 16.20266666666667
+            },
+            {
+              "at": 19424.5,
+              "clock": 16.773333333333333,
+              "scheduled": 16.869333333333334
+            },
+            {
+              "at": 20100.79999923706,
+              "clock": 17.450666666666667,
+              "scheduled": 17.536
+            },
+            {
+              "at": 20771.699999809265,
+              "clock": 18.122666666666667,
+              "scheduled": 18.20266666666667
+            },
+            {
+              "at": 21423.79999923706,
+              "clock": 18.773333333333333,
+              "scheduled": 18.869333333333334
+            },
+            {
+              "at": 22100.599999427795,
+              "clock": 19.450666666666667,
+              "scheduled": 19.536
+            },
+            {
+              "at": 22772.89999961853,
+              "clock": 20.122666666666667,
+              "scheduled": 20.20266666666667
+            },
+            {
+              "at": 23445.699999809265,
+              "clock": 20.794666666666668,
+              "scheduled": 20.869333333333334
+            }
+          ]
+        },
+        "focus": "",
+        "retry": {
+          "bottom": 359,
+          "height": 44,
+          "ownsCenter": true,
+          "right": 723,
+          "selector": "#btn-modal-retry",
+          "visible": true,
+          "width": 608,
+          "x": 115,
+          "y": 315
+        },
+        "review": true,
+        "reviewText": "점수 0 · 최대 콤보 0 · 다시 볼 마디: 1, 2, 3, 4. 대기 연습에서 빛나는 패드를 모두 쳐보세요.",
+        "text": "연습 완료\n\nComposer: Oh My Band\n\nD\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n0%\n진행도\n0 / 45\n연습 모드\n템포 연습 (Tempo)\n\n점수 0 · 최대 콤보 0 · 다시 볼 마디: 1, 2, 3, 4. 대기 연습에서 빛나는 패드를 모두 쳐보세요.\n\n다시 연습\n틀린 마디 확인 · 대기 모드로 재도전\n곡 선택"
+      },
+      "tabInside": true,
+      "retry": {
+        "focus": "btn-play-pause-tempo",
+        "inert": false,
+        "progress": "0/45"
+      },
+      "pianoLayout": {
+        "documentWidth": 844,
+        "scale": 1,
+        "width": 844
+      }
+    }
+  ]
+}

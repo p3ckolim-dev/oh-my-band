@@ -1,0 +1,11 @@
+{
+  "fixture": "invalid kick wav in isolated server, other samples unchanged",
+  "failure": {
+    "retry": true,
+    "text": "음원 준비 실패: kick. 기본 대체음 사용 중. 음원을 다시 준비해 주세요. 음원 다시 준비"
+  },
+  "recovery": {
+    "retry": false,
+    "text": "드럼 음원 준비 완료 · 화면 패드와 키보드로 연주하세요."
+  }
+}

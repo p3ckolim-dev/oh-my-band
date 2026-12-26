@@ -1,0 +1,752 @@
+{
+  "conditions": {
+    "browser": "Orca Chromium desktop",
+    "network": "localhost, no throttle",
+    "CPU": "no throttle",
+    "cache": "reload, cache may be warm; transferSize=0 is cached or unavailable",
+    "trials": 1,
+    "song": "Basic 8-Beat Rock, 90 BPM, wait mode",
+    "input": "trusted mouse on mobile viewport emulation; not physical touch",
+    "physicalLatency": null,
+    "audioOutputDrift": null,
+    "audioDropouts": null
+  },
+  "records": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "initial": [
+        {
+          "bytes": 575616,
+          "duration": 5.5,
+          "name": "/oh-my-band/assets/index-r4DpWK7-.js"
+        },
+        {
+          "bytes": 45287,
+          "duration": 4.59999942779541,
+          "name": "/oh-my-band/assets/index-Ddx5zWm9.css"
+        }
+      ],
+      "ready": {
+        "at": 3508,
+        "requests": [
+          {
+            "bytes": 87644,
+            "duration": 7.800000190734863,
+            "name": "/oh-my-band/audio/drums/kick.wav"
+          },
+          {
+            "bytes": 530916,
+            "duration": 10.299999237060547,
+            "name": "/oh-my-band/audio/drums/tom.wav"
+          },
+          {
+            "bytes": 112872,
+            "duration": 7.299999237060547,
+            "name": "/oh-my-band/audio/drums/hihat.wav"
+          },
+          {
+            "bytes": 323768,
+            "duration": 10.5,
+            "name": "/oh-my-band/audio/drums/snare.wav"
+          },
+          {
+            "bytes": 2212780,
+            "duration": 63.30000019073486,
+            "name": "/oh-my-band/audio/drums/crash.wav"
+          }
+        ],
+        "target": "KICK + HIHAT"
+      },
+      "result": "👑\n연습 완료! 🎉\n\nComposer: Oh My Band\n\nS\nGRADE\n연주한 곡\n기본 8비트 락 (Basic 8-Beat Rock)\n최종 정확도\n100%\n진행도\n45 / 45\n연습 모드\n대기 연습 (Wait)\n\n점수 4500 · 최대 콤보 45 · 모든 노트를 연주했어요!\n\n🔄 다시 연습\n🏠 로비로 이동",
+      "retry": {
+        "played": "연주 대기",
+        "progress": "0/45"
+      },
+      "metrics": {
+        "audio": [
+          {
+            "at": 4889.10000038147,
+            "clock": 2.72,
+            "scheduled": 0
+          },
+          {
+            "at": 5909.900000572205,
+            "clock": 3.744,
+            "scheduled": 0
+          },
+          {
+            "at": 6914,
+            "clock": 4.746666666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 7911.60000038147,
+            "clock": 5.744,
+            "scheduled": 0
+          },
+          {
+            "at": 8925.400000572205,
+            "clock": 6.757333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 13962.300000190735,
+            "clock": 11.797333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 14965.400000572205,
+            "clock": 12.8,
+            "scheduled": 0
+          },
+          {
+            "at": 16628.5,
+            "clock": 14.464,
+            "scheduled": 0
+          },
+          {
+            "at": 17634.699999809265,
+            "clock": 15.466666666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 18631.300000190735,
+            "clock": 16.464,
+            "scheduled": 0
+          },
+          {
+            "at": 19631.199999809265,
+            "clock": 17.466666666666665,
+            "scheduled": 0
+          },
+          {
+            "at": 20652.800000190735,
+            "clock": 18.485333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 21662.5,
+            "clock": 19.498666666666665,
+            "scheduled": 0
+          },
+          {
+            "at": 22678.60000038147,
+            "clock": 20.512,
+            "scheduled": 0
+          },
+          {
+            "at": 23685.300000190735,
+            "clock": 21.52,
+            "scheduled": 0
+          },
+          {
+            "at": 24684.60000038147,
+            "clock": 22.517333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 25685.800000190735,
+            "clock": 23.52,
+            "scheduled": 0
+          },
+          {
+            "at": 26686.400000572205,
+            "clock": 24.522666666666666,
+            "scheduled": 0
+          },
+          {
+            "at": 27678.400000572205,
+            "clock": 25.514666666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 28697.400000572205,
+            "clock": 26.533333333333335,
+            "scheduled": 0
+          },
+          {
+            "at": 29703.5,
+            "clock": 27.536,
+            "scheduled": 0
+          },
+          {
+            "at": 30714.60000038147,
+            "clock": 28.549333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 31719.300000190735,
+            "clock": 29.552,
+            "scheduled": 0
+          },
+          {
+            "at": 32712.60000038147,
+            "clock": 30.544,
+            "scheduled": 0
+          },
+          {
+            "at": 33720.400000572205,
+            "clock": 31.552,
+            "scheduled": 0
+          },
+          {
+            "at": 34721.10000038147,
+            "clock": 32.55466666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 35729.60000038147,
+            "clock": 33.562666666666665,
+            "scheduled": 0
+          },
+          {
+            "at": 36743.199999809265,
+            "clock": 34.576,
+            "scheduled": 0
+          },
+          {
+            "at": 37740.10000038147,
+            "clock": 35.57333333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 38756.199999809265,
+            "clock": 36.592,
+            "scheduled": 0
+          },
+          {
+            "at": 39755.900000572205,
+            "clock": 37.589333333333336,
+            "scheduled": 0
+          },
+          {
+            "at": 40754.300000190735,
+            "clock": 38.586666666666666,
+            "scheduled": 0
+          },
+          {
+            "at": 41776.300000190735,
+            "clock": 39.61066666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 42789.199999809265,
+            "clock": 40.624,
+            "scheduled": 0
+          },
+          {
+            "at": 43789.800000190735,
+            "clock": 41.62133333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 44792.900000572205,
+            "clock": 42.629333333333335,
+            "scheduled": 0
+          },
+          {
+            "at": 45789.10000038147,
+            "clock": 43.62133333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 46803.199999809265,
+            "clock": 44.63466666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 47826.10000038147,
+            "clock": 45.65866666666667,
+            "scheduled": 0
+          },
+          {
+            "at": 48831.300000190735,
+            "clock": 46.666666666666664,
+            "scheduled": 0
+          },
+          {
+            "at": 49848.699999809265,
+            "clock": 47.68533333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 50851.5,
+            "clock": 48.688,
+            "scheduled": 0
+          },
+          {
+            "at": 51858.400000572205,
+            "clock": 49.690666666666665,
+            "scheduled": 0
+          },
+          {
+            "at": 52874.400000572205,
+            "clock": 50.70933333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 53874.5,
+            "clock": 51.70666666666666,
+            "scheduled": 0
+          },
+          {
+            "at": 54868.10000038147,
+            "clock": 52.704,
+            "scheduled": 0
+          },
+          {
+            "at": 55878.300000190735,
+            "clock": 53.712,
+            "scheduled": 0
+          },
+          {
+            "at": 56890.10000038147,
+            "clock": 54.72533333333333,
+            "scheduled": 0
+          },
+          {
+            "at": 57894.199999809265,
+            "clock": 55.728,
+            "scheduled": 0
+          },
+          {
+            "at": 58896.60000038147,
+            "clock": 56.730666666666664,
+            "scheduled": 0
+          }
+        ],
+        "frames": [
+          16.5,
+          16.899999999999977,
+          16.600000000000023,
+          18.5,
+          16.299999999999955,
+          15.100000000000023,
+          18.59999999999991,
+          15.5,
+          16.5,
+          16,
+          1002.2000000000003,
+          1000.3999999999996,
+          599.7000000000003,
+          33.69999999999982,
+          16.700000000000273,
+          16.699999999999818,
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991,
+          16.300000000000182,
+          16.899999999999636,
+          16.90000000000009,
+          14.900000000000091,
+          1002,
+          1016.5,
+          1000.8000000000002,
+          1000.0999999999995,
+          1016.6000000000004,
+          1000.7999999999993,
+          1016.1000000000004,
+          1001.2000000000007,
+          1000.2999999999993,
+          1017,
+          1000.3000000000011,
+          431.7999999999993,
+          18.299999999999272,
+          16.600000000000364,
+          16.700000000000728,
+          16.600000000000364,
+          16.69999999999891,
+          16.700000000000728,
+          16.69999999999891,
+          15.200000000000728,
+          18.100000000000364,
+          16.600000000000364,
+          50,
+          1017.0999999999985,
+          1000.2999999999993,
+          1000.2000000000007,
+          1000.2999999999993,
+          1017,
+          1016.9000000000015,
+          1016.9000000000015,
+          1000.1999999999971,
+          1000.5,
+          1000.3000000000029,
+          1000.2999999999993,
+          1000.2000000000007,
+          1017,
+          1000.2999999999993,
+          1015,
+          1002.2999999999993,
+          1000.2000000000007,
+          1000.3999999999978,
+          1000.3000000000029,
+          1016.9000000000015,
+          1000.2999999999956,
+          1000.3000000000029,
+          1015.5,
+          1001.6999999999971,
+          1000.3000000000029,
+          1017,
+          1016.9000000000015,
+          1000.3999999999942,
+          1000.2000000000044,
+          1000.2999999999956,
+          1017,
+          1016.9000000000015,
+          1015.3000000000029,
+          1002,
+          1000.1999999999971,
+          1017,
+          1016.8000000000029,
+          1000.5,
+          1000.1999999999971,
+          1000.4000000000015,
+          1015.5999999999985,
+          1001.5999999999985,
+          1000.2000000000044,
+          1000.4000000000015,
+          1014.8999999999942,
+          1002.3000000000029,
+          416.6999999999971,
+          16.60000000000582,
+          31.799999999995634,
+          35.099999999998545,
+          16.60000000000582,
+          16.69999999999709,
+          16.599999999998545,
+          14.700000000004366,
+          18.69999999999709,
+          15,
+          33.099999999998545,
+          17.700000000004366
+        ],
+        "inputs": [
+          {
+            "at": 2114.4000005722046,
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 3115.300000190735,
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 4887.900000572205,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 5909.699999809265,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 6913.60000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 7911.199999809265,
+            "pad": "tom",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 8925,
+            "pad": "crash",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 9928.199999809265,
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 13962,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 14965.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 16628.300000190735,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 17634.5,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 18631,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 19631.10000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 20652.699999809265,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 21662.400000572205,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 22678.400000572205,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 23685.199999809265,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 24684.5,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 25685.60000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 26686.300000190735,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 27678.300000190735,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 28697.300000190735,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 29703.5,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 30714.400000572205,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 31719.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 32712.60000038147,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 33720.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 34721,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 35729.60000038147,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 36743.10000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 37740,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 38756.199999809265,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 39755.800000190735,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 40754.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 41776.300000190735,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 42789.10000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 43789.699999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 44792.800000190735,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 45789,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 46803.10000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 47826,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 48831.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 49848.60000038147,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 50851.5,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 51858.199999809265,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 52874.300000190735,
+            "pad": "hihat",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 53874.400000572205,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 54868.10000038147,
+            "pad": "snare",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 55878.10000038147,
+            "pad": "tom",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 56890,
+            "pad": "tom",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 57894.10000038147,
+            "pad": "crash",
+            "trusted": true,
+            "type": "mouse"
+          },
+          {
+            "at": 58896.5,
+            "pad": "kick",
+            "trusted": true,
+            "type": "mouse"
+          }
+        ],
+        "longTasks": []
+      },
+      "modalFocus": {
+        "backgroundInert": true,
+        "focus": ""
+      }
+    }
+  ]
+}

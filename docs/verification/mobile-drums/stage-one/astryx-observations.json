@@ -1,0 +1,116 @@
+[
+  {
+    "action": "hover",
+    "observed": {
+      "button": {
+        "color": "rgb(255, 255, 255)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "false",
+      "focus": false,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "14px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  },
+  {
+    "action": "focus",
+    "observed": {
+      "button": {
+        "color": "rgb(255, 255, 255)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "false",
+      "focus": true,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "14px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  },
+  {
+    "action": "pin",
+    "observed": {
+      "button": {
+        "color": "rgb(255, 255, 255)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "true",
+      "focus": true,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "14px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  },
+  {
+    "action": "escape",
+    "observed": {
+      "button": {
+        "color": "rgb(255, 255, 255)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "false",
+      "focus": true,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "14px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  },
+  {
+    "action": "mobile viewport click pin, mouse emulation",
+    "observed": {
+      "button": {
+        "color": "rgb(158, 158, 158)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "true",
+      "focus": true,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "16px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  },
+  {
+    "action": "outside pointer click",
+    "observed": {
+      "button": {
+        "color": "rgb(158, 158, 158)",
+        "font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "radius": "9999px"
+      },
+      "expanded": "false",
+      "focus": false,
+      "tooltip": {
+        "background": "rgb(255, 255, 255)",
+        "font": "16px",
+        "padding": "0px"
+      },
+      "tooltipPresent": true,
+      "url": "https://astryx.atmeta.com/components/InfoTip"
+    }
+  }
+]

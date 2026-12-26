@@ -1,5 +1,15 @@
 # Oh My Band 🥁🎹 - Design System Specification (Stitch Style Guide)
 
+## Stage one: performance-first screen (2026-12-25)
+
+The stage-one overrides in `src/css/stage-one.css` supersede the decorative rules below for the lobby and shared controls. Use neutral surfaces, a clear heading, two native instrument buttons, named song start buttons, visible preparation/error status, and native disclosures for optional settings and long instructions. Keep five drum pads and licensed audio attribution. Short help uses a named button with hover/focus preview and press-to-pin behavior; its surface stays in the header and outside dismissal consumes the gesture before instrument input. Honor reduced motion. Use system fonts and the existing Vite/vanilla JS application; no React or StyleX migration.
+
+The PR #2 revision separates the control/feedback row from the drum panels, keeps the first song and primary retry visible in small landscape, and uses local SVG instrument icons. Mobile help prioritizes tapping; desktop help prioritizes keys. Sample errors and recovery appear before lobby content. Offer mistake review from the original mistake-measure state, including corrected mistakes at 100% accuracy. Native button/input keys take precedence over global shortcuts.
+
+Load the sheet/abcjs and drum modules on demand. Keep the existing audio material; the drum logic uses the WebAudio clock independently of canvas frames, and its existing metronome tone is scheduled with a short lookahead. The latest sample-preparation generation owns buffer and status updates. Browser readiness, transfer budgets, synthetic input, physical latency and foreground FPS are separate evidence categories; the current canonical build and limitations are in the verification record.
+
+Observed in the actual browser: [Astryx home](https://astryx.atmeta.com/) and [InfoTip](https://astryx.atmeta.com/components/InfoTip). Neutral backgrounds, strong type hierarchy, rounded controls, named information buttons, hover/focus previews, pinned expanded state, Escape focus return and outside dismissal informed this adaptation. This is a small local implementation, not a claim to use or fully conform to the Astryx component library. Evidence and scope limitations are recorded in `docs/verification/mobile-drums/REPORT.ko.md`.
+
 This document serves as the single source of truth for the **Oh My Band** styling system. It outlines the design tokens, layouts, interface standards, and interaction rules that are automatically enforced across all pages and views to deliver a cohesive, premium, high-fidelity dark glassmorphic studio experience.
 
 ---
