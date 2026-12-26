@@ -1,0 +1,42 @@
+{
+  "protocol": "omb-samul-offline-v1",
+  "workerHash": "dc43fa7a3ff7c1f2464b9d13e04e4aab3317f572e1d9ad13f75d1305a1dffbf8",
+  "files": [
+    {
+      "path": "app.webmanifest",
+      "bytes": 370,
+      "sha256": "8bd03c8b855f0a9c84b7059f87f671add2b21edf2bb26018f443e158d84fc1cf"
+    },
+    {
+      "path": "assets/index-BOmHufLL.css",
+      "bytes": 59749,
+      "sha256": "b26094956f9b4ca505a2a262f15611c10bfee48688695cd23c95d033d0ebfac4"
+    },
+    {
+      "path": "assets/index-CiSQiXWa.js",
+      "bytes": 61428,
+      "sha256": "3d4a571bc538cf42f6adb3a398724f29e551e81c5696ca786b0fc12357642f9f"
+    },
+    {
+      "path": "assets/samul-entry-pwp-DzNr.js",
+      "bytes": 19289,
+      "sha256": "8a8eb1b2411ab696bf4d8bad7a65f36a6c980a3bc7b557e51f9fb64285726c5b"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 9523,
+      "sha256": "ceeac38434be7a3b4d0f68b8cd8aa2b9ae78c260d6343087c6e095f8031ce4ff"
+    },
+    {
+      "path": "index.html",
+      "bytes": 36580,
+      "sha256": "087fe56e95d59239fd32a181d23be1fdd7c1ce897b003aaeab4a95531a69d3f8"
+    },
+    {
+      "path": "offline-icon.svg",
+      "bytes": 284,
+      "sha256": "6b66afec4fc236655149430446969a8784d4672e871f84a16622756a930b7e83"
+    }
+  ],
+  "version": "61c422f1f6498fce13549e50d65ea71c3dd5a802eaeb89895cb49e075e212647"
+}
